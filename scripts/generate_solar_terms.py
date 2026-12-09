@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Generate a versioned local JSON solar-term dataset from a local DE440s file."""
+import argparse, json
+from pathlib import Path
+from engine.solar_terms import SUPPORTED_FIRST_YEAR, SUPPORTED_LAST_YEAR, SkyfieldDE440sProvider
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ephemeris", required=True, help="Path to local de440s.bsp")
+    parser.add_argument("--start-year", type=int, default=2026)
+    parser.add_argument("--end-year", type=int, default=2026)
+    parser.add_argument("--output", default="data/solar_terms.json")
+    args = parser.parse_args()
+    if args.start_year > args.end_year:
+        parser.error("--start-year must be <= --end-year")
+    if args.start_year < SUPPORTED_FIRST_YEAR or args.end_year > SUPPORTED_LAST_YEAR:
+        parser.error(f"Supported range is {SUPPORTED_FIRST_YEAR}-{SUPPORTED_LAST_YEAR}")
+    provider = SkyfieldDE440sProvider(args.ephemeris)
+    try:
+        events = [event for year in range(args.start_year,args.end_year+1) for event in provider.generate_year(year)]
+    finally:
+        provider.close()
+    payload = {
+        "dataset_version":"solar-terms-de440s-v1",
+        "ephemeris":"JPL DE440s",
+        "calculation_library":"Skyfield",
+        "coordinate_convention":"apparent_geocentric_true_ecliptic_equinox_of_date",
+        "first_year":args.start_year,"last_year":args.end_year,"event_count":len(events),
+        "events":[{
+            "term_name":e.term_name,"longitude_degrees":e.longitude_degrees,
+            "category":e.category,"month_branch":e.month_branch,
+            "instant_utc":e.instant_utc.isoformat(),"ephemeris_id":e.ephemeris_id,
+            "coordinate_convention":e.coordinate_convention
+        } for e in sorted(events,key=lambda e:e.instant_utc)]
+    }
+    output=Path(args.output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(f"Wrote {len(events)} events to {output}")
+
+if __name__ == "__main__":
+    main()
