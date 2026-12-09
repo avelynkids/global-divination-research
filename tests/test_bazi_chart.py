@@ -27,7 +27,7 @@ class FourPillarIntegrationTests(unittest.TestCase):
 
     def test_local_timezone_is_normalized_to_utc_for_term_comparison(self):
         result = calculate_four_pillars(date(2026,2,4),time(4,2),"Asia/Hong_Kong",self.events)
-        self.assertEqual(result["birth_instant_utc"],"2026-02-03T20:03:00+00:00")
+        self.assertEqual(result["birth_instant_utc"],"2026-02-03T20:02:00+00:00")
         self.assertEqual(result["day_boundary_rule"],"zi_zheng")
 
 
