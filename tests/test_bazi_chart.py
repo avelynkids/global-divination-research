@@ -11,6 +11,7 @@ class FourPillarIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.events = [
             SolarTermEvent("立春",315,"jie","寅",datetime(2026,2,3,20,2,tzinfo=UTC)),
+            SolarTermEvent("立春",315,"jie","寅",datetime(2025,2,3,14,0,tzinfo=UTC)),
             SolarTermEvent("驚蟄",345,"jie","卯",datetime(2026,3,5,2,0,tzinfo=UTC)),
             SolarTermEvent("小寒",285,"jie","丑",datetime(2026,1,5,3,0,tzinfo=UTC)),
             SolarTermEvent("大雪",255,"jie","子",datetime(2025,12,7,9,0,tzinfo=UTC)),
