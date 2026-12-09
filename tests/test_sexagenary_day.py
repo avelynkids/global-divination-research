@@ -21,11 +21,14 @@ class SexagenaryDayTests(unittest.TestCase):
         from datetime import timedelta
         self.assertEqual(sexagenary_day(d + timedelta(days=60)), sexagenary_day(d))
 
+    def test_dates_after_2099_are_supported(self):
+        self.assertEqual(gregorian_jdn(date(2100, 1, 1)), 2488069)
+
     def test_out_of_supported_range_is_rejected(self):
         with self.assertRaises(ValueError):
             sexagenary_day(date(1800, 12, 31))
         with self.assertRaises(ValueError):
-            sexagenary_day(date(2100, 1, 1))
+            sexagenary_day(date(2150, 1, 1))
 
 
 if __name__ == "__main__":
