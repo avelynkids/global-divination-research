@@ -144,6 +144,15 @@ def load_solar_term_events(json_path):
         raise ValueError("Unsupported solar-term dataset version")
     if payload.get("ephemeris") != "JPL DE440s":
         raise ValueError("Unexpected ephemeris identifier")
+    if payload.get("calculation_library") != "Skyfield":
+        raise ValueError("Unexpected astronomy library")
+    if payload.get("calculation_library_version") != "1.55":
+        raise ValueError("Unexpected Skyfield version; regenerate with pinned Skyfield 1.55")
+    if payload.get("time_scale_policy") != "Skyfield built-in Delta-T and leap-second tables":
+        raise ValueError("Unexpected time-scale policy")
+    ephemeris_hash = payload.get("ephemeris_sha256", "")
+    if len(ephemeris_hash) != 64 or any(c not in "0123456789abcdef" for c in ephemeris_hash.lower()):
+        raise ValueError("Missing or invalid ephemeris SHA-256")
     if payload.get("coordinate_convention") != "apparent_geocentric_true_ecliptic_equinox_of_date":
         raise ValueError("Unexpected solar coordinate convention")
     raw_events = payload.get("events")
@@ -167,4 +176,14 @@ def load_solar_term_events(json_path):
         raise ValueError("Solar-term events are not in chronological order")
     if len({(event.term_name, event.instant_utc) for event in events}) != len(events):
         raise ValueError("Duplicate solar-term events found")
+    first_year = payload.get("first_year")
+    last_year = payload.get("last_year")
+    if not isinstance(first_year, int) or not isinstance(last_year, int) or first_year > last_year:
+        raise ValueError("Invalid dataset year range")
+    for year in range(first_year, last_year + 1):
+        year_events = [event for event in events if event.instant_utc.year == year]
+        if len(year_events) != 24 or len({event.term_name for event in year_events}) != 24:
+            raise ValueError(f"Year {year} does not contain exactly 24 unique solar terms")
+        if sum(event.category == "jie" for event in year_events) != 12:
+            raise ValueError(f"Year {year} does not contain exactly 12 Jie terms")
     return events
