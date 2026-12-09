@@ -46,6 +46,13 @@
 - 測試：tests/test_solar_terms.py、tests/test_calendar_pillars.py、tests/test_birth_time.py。
 - 天文計算尚未以 DE440s 實際執行並與官方年曆完成交叉驗證，年柱、月柱仍為候選實作。
 
+## 四柱整合（精確出生時間）
+
+- 統一入口：engine/bazi_chart.py。
+- 此入口先將出生地當地民用時間依 IANA 時區轉成 UTC，再以節氣事件求年柱、月柱；日柱依子正規則，時柱依五鼠遁。
+- 必須提供已生成並驗證的節氣事件；未提供時不會猜測年柱、月柱。
+- 測試：tests/test_bazi_chart.py。
+
 ## 年柱與月柱研究
 
 - 研究文件：`docs/solar-term-engine-research.md`。
