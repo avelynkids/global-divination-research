@@ -32,7 +32,7 @@ class SyntheticSolarTermTests(unittest.TestCase):
         import json
         import tempfile
         from pathlib import Path
-        payload = {"dataset_version":"wrong","ephemeris":"JPL DE440s",
+        payload = {"dataset_version":"wrong","ephemeris":"JPL DE442s",
                    "coordinate_convention":"apparent_geocentric_true_ecliptic_equinox_of_date",
                    "event_count":0,"events":[]}
         with tempfile.TemporaryDirectory() as directory:
