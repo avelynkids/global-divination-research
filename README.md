@@ -47,7 +47,7 @@
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions 工作流程：.github/workflows/python-tests.yml。以 Actions 頁面實際執行紀錄為準；目前尚未取得該工作流程成功執行的回報。
+GitHub Actions：.github/workflows/python-tests.yml 可手動執行單元測試；.github/workflows/solar-term-validation.yml 可下載公開 JPL DE442s、生成 2025–2026 節氣並與 HKO 2026 兩個節氣時刻交叉核對。這兩個工作流程尚未取得成功執行回報，必須以 Actions 執行結果為準。
 
 ## 免費工具原則
 
