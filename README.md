@@ -37,7 +37,7 @@
 - 程式使用本機星曆檔，不會自動下載星曆或時間資料。
 - 生成工具：scripts/generate_solar_terms.py。
 - 本機執行方式：docs/solar-term-local-setup.md。
-- 尚未產生 data/solar_terms.json，也尚未完成 HKO 2026 官方節氣時刻實際比對。
+- 尚未產生 data/solar_terms.json，也尚未完成 HKO 2026 官方節氣時刻實際比對。Skyfield 1.55 內建 ΔT 預測延伸至 2027 年 1 月；DE442s 的星曆範圍較長，不等於遠期 UTC 時刻精度已驗證。
 
 ## 測試
 
