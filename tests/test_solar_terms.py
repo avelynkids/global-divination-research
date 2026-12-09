@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timedelta, timezone
-from engine.solar_terms import generate_solar_terms_for_year, signed_angle_difference, bisect_longitude_crossing
+from engine.solar_terms import generate_solar_terms_for_year, signed_angle_difference, bisect_longitude_crossing, load_solar_term_events
 UTC = timezone.utc
 
 class SyntheticSolarTermTests(unittest.TestCase):
