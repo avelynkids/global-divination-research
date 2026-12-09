@@ -38,6 +38,12 @@
 - 測試：`tests/test_sexagenary_day.py`。
 - 初始支援範圍：1801–2099 年公曆日期；超出範圍拒絕。
 
+## 年柱與月柱研究
+
+- 研究文件：`docs/solar-term-engine-research.md`。
+- 候選方案：Skyfield + JPL DE440s 預先計算 24 節氣瞬間，再以立春定年界、十二節定月界。
+- 尚未產生節氣資料集，也未通過官方年曆逐項驗證；因此年柱、月柱仍未實作。
+
 ## 目前研究資料
 
 - `data/stems.json`：十天干基本資料。
