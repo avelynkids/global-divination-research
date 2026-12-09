@@ -29,6 +29,6 @@ jobs:
             --start-year 2025 --end-year 2026 \
             --output /tmp/solar_terms.json
       - name: Compare selected events with HKO 2026 Almanac
-        run: python scripts/validate_hko_2026.py /tmp/solar_terms.json
+        run: PYTHONPATH=. python scripts/validate_hko_2026.py /tmp/solar_terms.json
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
