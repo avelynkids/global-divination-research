@@ -1,6 +1,6 @@
 """Solar-term calculation using apparent geocentric solar ecliptic longitude.
 
-Skyfield is imported only when the DE440s provider is constructed. No network
+Skyfield is imported only when the DE442s provider is constructed. No network
 download is performed by this module; the caller supplies a local BSP file.
 """
 from __future__ import annotations
@@ -38,7 +38,7 @@ class SolarTermEvent:
     category: str
     month_branch: str | None
     instant_utc: datetime
-    ephemeris_id: str = "DE440s"
+    ephemeris_id: str = "DE442s"
     coordinate_convention: str = "apparent_geocentric_true_ecliptic_equinox_of_date"
 
 
@@ -71,7 +71,7 @@ def bisect_longitude_crossing(longitude_at, target_degrees, left_utc, right_utc,
     return left_utc + (right_utc - left_utc) / 2
 
 
-def generate_solar_terms_for_year(year, longitude_at, ephemeris_id="DE440s"):
+def generate_solar_terms_for_year(year, longitude_at, ephemeris_id="DE442s"):
     if not SUPPORTED_FIRST_YEAR <= year <= SUPPORTED_LAST_YEAR:
         raise ValueError(f"Supported solar-term years are {SUPPORTED_FIRST_YEAR}-{SUPPORTED_LAST_YEAR}")
     start = datetime(year, 1, 1, tzinfo=UTC)
@@ -103,7 +103,7 @@ def generate_solar_terms_for_year(year, longitude_at, ephemeris_id="DE440s"):
     return sorted(found.values(), key=lambda event: event.instant_utc)
 
 
-class SkyfieldDE440sProvider:
+class SkyfieldDE442sProvider:
     """Local-file Skyfield provider. It never downloads ephemeris files."""
     def __init__(self, ephemeris_path):
         path = Path(ephemeris_path)
@@ -140,9 +140,9 @@ def load_solar_term_events(json_path):
     """Load generated JSON events and reject malformed or inconsistent datasets."""
     path = Path(json_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if payload.get("dataset_version") != "solar-terms-de440s-v1":
+    if payload.get("dataset_version") != "solar-terms-de442s-v1":
         raise ValueError("Unsupported solar-term dataset version")
-    if payload.get("ephemeris") != "JPL DE440s":
+    if payload.get("ephemeris") != "JPL DE442s":
         raise ValueError("Unexpected ephemeris identifier")
     if payload.get("calculation_library") != "Skyfield":
         raise ValueError("Unexpected astronomy library")
@@ -169,7 +169,7 @@ def load_solar_term_events(json_path):
             category=raw["category"],
             month_branch=raw.get("month_branch"),
             instant_utc=instant.astimezone(UTC),
-            ephemeris_id=raw.get("ephemeris_id", "DE440s"),
+            ephemeris_id=raw.get("ephemeris_id", "DE442s"),
             coordinate_convention=raw.get("coordinate_convention", ""),
         ))
     if events != sorted(events, key=lambda event: event.instant_utc):
