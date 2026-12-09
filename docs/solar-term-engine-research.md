@@ -1,7 +1,7 @@
 # 年柱、月柱與節氣計算規格
 
 更新日期：2026-12-09
-狀態：天文事件演算法已實作；Skyfield/DE442s 執行環境與官方逐項驗證仍待完成
+狀態：DE442s 事件生成已在 GitHub Actions 實際執行；HKO 2026 兩個指定節氣樣本通過分鐘級交叉檢查；完整資料集驗收仍未完成。
 
 ## 1. 傳統曆法規則層
 
@@ -71,11 +71,12 @@
 - 完整四柱支援日期還需確保資料集包含出生時刻之前的最近一次立春及十二節事件；若缺少前一年事件，計算必須拒絕。
 
 ## 5. 官方交叉驗證資料
-- 香港天文台《2026 年天文年曆》使用 UTC+8，並說明天文資料基於英國 HM Nautical Almanac Office 及美國 USNO 資料。其 2026 年立春為 2 月 4 日 04:02（香港時間），雨水為 2 月 18 日 23:52（香港時間）。
+- 香港天文台《2026 年天文年曆》使用 UTC+8，並說明天文資料基於英國 HM Nautical Almanac Office 及美國 USNO 資料。其 2026 年主要節氣表列出大寒、雨水、春分等時刻；月曆另列出立春、小寒等其餘節氣。
 - 台灣中央氣象署開放資料集 A0087-003 將節氣定義為太陽在黃道每運動 15°到達的特定點，提供公曆日期及節氣時分；資料說明指出閏秒調整可能造成節氣時間分鐘欄位相差 1 分鐘。
 
 官方來源：
 - HKO 2026 年曆：https://www.hko.gov.hk/en/gts/astron2026/files/HKO_almanac_2026.pdf
+- HKO 2026 年 2 月月曆（列立春、雨水）：https://www.hko.gov.hk/en/gts/astron2026/files/2026cal02.pdf
 - HKO 二十四節氣黃經說明：https://www.hko.gov.hk/en/gts/time/24solarterms.htm
 - CWA 節氣日期集 A0087-003 說明：https://opendata.cwa.gov.tw/opendatadoc/Astronomy/A0087-003.pdf
 - CWA 2022《天文日曆》日干支 JDN 範例：https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf
@@ -84,21 +85,37 @@
 - JPL DE442s 範圍與大小：https://rhodesmill.org/skyfield/planets.html
 - JPL NAIF DE442s 官方目錄及 merge 摘要：https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/ 及 https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442s.mrg
 
-驗收政策：先以 HKO 2026 立春、雨水等公布時刻比對到分鐘；再擴充不同年份、不同季節的官方節氣樣本。CWA 資料集只有分鐘欄位，不能作為亞分鐘精度的真值。任何超過官方公布解析度的差異都需記錄，不可自行調整算法以迎合單一年份。
+驗收政策：先以 HKO 公布的節氣時刻比對到官方資料解析度；再擴充不同年份、不同季節的官方節氣樣本。HKO/CWA 只公布到分鐘的資料，不能作為亞分鐘精度的真值。任何超過官方公布解析度的差異都需記錄，不可自行調整算法以迎合單一年份。
 
-## 6. HKO 2026 交叉驗證樣本\n\nHKO《2026 年天文年曆》標示時標為 UTC+8，且說明天文資料依英國 HM Nautical Almanac Office 與美國 USNO 資料計算。選定兩個官方時間作為初步交叉檢查：立春 2026-02-04 04:02 HKT（UTC 2026-02-03 20:02）、雨水 2026-02-18 23:52 HKT（UTC 2026-02-18 15:52）。原始資料只到分鐘，因此驗收容差設為 60 秒；這不是秒級精度宣稱。\n\n驗證腳本：scripts/validate_hko_2026.py。可透過 GitHub Actions 的 Validate DE442s solar terms 工作流程手動執行。\n\n## 7. 程式檔案
+## 6. HKO 2026 交叉驗證樣本
+
+HKO《2026 年天文年曆》及 2026 年 2 月月曆標示時標為香港時間（UTC+8）。初步驗證選取立春與雨水兩個樣本：
+- 立春：HKO 2026-02-04 04:02 HKT；轉換為 UTC 為 2026-02-03 20:02。
+- 雨水：HKO 2026-02-18 23:52 HKT；轉換為 UTC 為 2026-02-18 15:52。
+
+原始資料只到分鐘，因此驗收容差設為 60 秒；這不是秒級精度宣稱。GitHub Actions 實際執行結果：
+- 立春：DE442s/Skyfield 計算 2026-02-03T20:02:08.018189Z，與 HKO 分鐘值相差 8.018 秒。
+- 雨水：DE442s/Skyfield 計算 2026-02-18T15:51:55.530397Z，與 HKO 分鐘值相差 4.470 秒。
+- 兩項均在 60 秒容差內。這只代表兩個抽樣點通過，不代表 2026 全部 24 節氣或其他年份已完成驗證。
+
+驗證腳本：scripts/validate_hko_2026.py。
+成功執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48266735051
+
+## 7. 程式檔案
 - engine/solar_terms.py：24 節氣定義、角度跨界處理、二分根求解及 Skyfield DE442s provider。
 - engine/calendar_pillars.py：立春年界、十二節月界、五虎遁月干。
 - engine/birth_time.py：IANA 時區本地時間轉 UTC，拒絕不存在時間及未指定 fold 的重複時間。
 - engine/bazi_chart.py：已知出生時間下的四柱整合入口。
-- scripts/generate_solar_terms.py：從本機星曆檔產生可版本化 JSON 資料，記錄 Skyfield 版本及星曆 SHA-256。
+- scripts/generate_solar_terms.py：從本機星曆檔產生可版本化 JSON 資料，記錄 Skyfield 版本及星曆 SHA-256；直接執行時會將專案根目錄加入 Python 模組搜尋路徑。
+- scripts/validate_hko_2026.py：將指定 HKO 2026 節氣時刻與生成資料比對。
 - tests/test_solar_terms.py：合成角度函式的 24 節氣及根求解測試。
 - tests/test_calendar_pillars.py：年柱、月柱及立春邊界測試。
 - tests/test_birth_time.py：時區及 DST 歧義測試。
 - tests/test_bazi_chart.py：四柱整合測試。
 
 ## 8. 尚未完成的驗收項目
-- 本工作環境未預裝 Skyfield，且不能連接 PyPI 安裝套件；因此目前只能執行不依賴 Skyfield 的演算法測試，不能聲稱已實際生成 DE442s 節氣事件。
-- 尚未產生正式 data/solar_terms.json。
-- 必須在可安裝固定版本 Skyfield 並已取得 JPL DE442s 檔案的免費本機環境，執行生成腳本，並將 2026 立春（04:02 HKT）及雨水（23:52 HKT）等事件與 HKO 官方資料逐項核對。
-- 年柱、月柱模組在官方交叉驗證完成前，狀態仍為候選實作，不得作為正式命盤輸出。
+- GitHub Actions 已成功下載 JPL DE442s、安裝固定版本 Skyfield 1.55，並實際產生 2025–2026 共 48 個節氣事件。此次生成檔只寫入 runner 的 /tmp/solar_terms.json，未提交為正式資料檔。
+- 同一次 workflow 的 HKO 檢核目前只比對 2026 立春與雨水兩項，均通過 60 秒容差；尚未逐項核對 2026 全部 24 節氣，也尚未核對 2025 年樣本。
+- 同一次 workflow 的 Python 單元測試 39 項全部通過。
+- 尚未產生正式 data/solar_terms.json。必須先擴充不同月份／季節及年份的官方對照樣本，確認資料生成、載入、年份邊界與 UTC 時標處理，再決定是否將生成資料納入版本控制。
+- 年柱、月柱模組在完整官方交叉驗證與資料邊界測試完成前，狀態仍為候選實作，不得標示為正式驗收。
