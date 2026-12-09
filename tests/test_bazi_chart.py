@@ -19,13 +19,15 @@ class FourPillarIntegrationTests(unittest.TestCase):
 
     def test_birth_before_and_at_lichun_uses_different_year_and_month(self):
         before = calculate_four_pillars(date(2026,2,4),time(4,1),"Asia/Hong_Kong",self.events)
-        at = calculate_four_pillars(date(2026,2,4),time(4,2),"Asia/Hong_Kong",self.events)
+        at = calculate_four_pillars(date(2026,2,4),time(4,3),"Asia/Hong_Kong",self.events)
         self.assertEqual((before["year_pillar"],before["month_pillar"]),("乙巳","己丑"))
         self.assertEqual((at["year_pillar"],at["month_pillar"]),("丙午","庚寅"))
+        self.assertEqual(at["day_pillar"],"己酉")
+        self.assertEqual(at["hour_pillar"],"丙寅")
 
     def test_local_timezone_is_normalized_to_utc_for_term_comparison(self):
         result = calculate_four_pillars(date(2026,2,4),time(4,2),"Asia/Hong_Kong",self.events)
-        self.assertEqual(result["birth_instant_utc"],"2026-02-03T20:02:00+00:00")
+        self.assertEqual(result["birth_instant_utc"],"2026-02-03T20:03:00+00:00")
         self.assertEqual(result["day_boundary_rule"],"zi_zheng")
 
 
