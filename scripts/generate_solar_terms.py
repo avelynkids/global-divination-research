@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate a versioned local JSON solar-term dataset from a local DE440s file."""
+"""Generate a versioned local JSON solar-term dataset from a local DE442s file."""
 import argparse, json, hashlib, skyfield
 from pathlib import Path
-from engine.solar_terms import SUPPORTED_FIRST_YEAR, SUPPORTED_LAST_YEAR, SkyfieldDE440sProvider
+from engine.solar_terms import SUPPORTED_FIRST_YEAR, SUPPORTED_LAST_YEAR, SkyfieldDE442sProvider
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ephemeris", required=True, help="Path to local de440s.bsp")
+    parser.add_argument("--ephemeris", required=True, help="Path to local de442s.bsp")
     parser.add_argument("--start-year", type=int, default=2026)
     parser.add_argument("--end-year", type=int, default=2026)
     parser.add_argument("--output", default="data/solar_terms.json")
@@ -17,14 +17,14 @@ def main():
         parser.error(f"Supported range is {SUPPORTED_FIRST_YEAR}-{SUPPORTED_LAST_YEAR}")
     ephemeris_path = Path(args.ephemeris)
     ephemeris_sha256 = hashlib.sha256(ephemeris_path.read_bytes()).hexdigest()
-    provider = SkyfieldDE440sProvider(ephemeris_path)
+    provider = SkyfieldDE442sProvider(ephemeris_path)
     try:
         events = [event for year in range(args.start_year,args.end_year+1) for event in provider.generate_year(year)]
     finally:
         provider.close()
     payload = {
-        "dataset_version":"solar-terms-de440s-v1",
-        "ephemeris":"JPL DE440s",
+        "dataset_version":"solar-terms-de442s-v1",
+        "ephemeris":"JPL DE442s",
         "calculation_library":"Skyfield",
         "calculation_library_version":".".join(str(x) for x in skyfield.VERSION),
         "ephemeris_sha256":ephemeris_sha256,
