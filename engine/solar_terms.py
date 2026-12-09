@@ -105,12 +105,12 @@ class SkyfieldDE440sProvider:
         if not path.is_file():
             raise FileNotFoundError(f"Local JPL ephemeris file not found: {path}")
         try:
-            from skyfield.api import load
+            from skyfield.api import load, load_file
             from skyfield.framelib import ecliptic_frame
         except ImportError as exc:
             raise RuntimeError("Install the free skyfield Python package first") from exc
-        self._ts = load.timescale()
-        self._ephemeris = load(str(path))
+        self._ts = load.timescale(builtin=True)
+        self._ephemeris = load_file(str(path))
         self._earth = self._ephemeris["earth"]
         self._sun = self._ephemeris["sun"]
         self._ecliptic_frame = ecliptic_frame
