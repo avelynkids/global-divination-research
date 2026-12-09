@@ -7,7 +7,7 @@
 - 根目錄 index.html 是出生資料輸入介面原型。
 - **目前網頁尚未輸出完整命盤**；表單只確認出生資料，不會把候選結果冒充正式排盤。
 - Python 引擎已有日柱、時柱、時區處理及年柱／月柱候選模組。
-- 年柱、月柱需要實際生成並驗證節氣資料集；尚未完成 DE442s 實際執行與官方年曆逐項交叉驗證。
+- 已在 GitHub Actions 使用 JPL DE442s 實際生成 2025–2026 節氣事件；HKO 2026 立春、雨水兩個樣本初步比對通過（差異 8.018 秒、4.470 秒）。這仍是有限樣本驗證，尚非完整 24 節氣或多年度驗收。
 - 出生資料目前只在瀏覽器頁面記憶體中處理，不傳送伺服器、不寫入資料庫。
 
 ## 第一版已定案規則
@@ -26,7 +26,7 @@
 | 時柱 | engine/hour_pillar.py | 已實作；五鼠遁 |
 | 日柱／時柱整合 | engine/bazi_day_hour.py | 已建立 |
 | IANA 時區轉換 | engine/birth_time.py | 已實作；處理 DST 缺時及重複時刻 |
-| 節氣事件求解 | engine/solar_terms.py | 候選實作；待 DE442s 實際執行驗證 |
+| 節氣事件求解 | engine/solar_terms.py | 已以 DE442s 產生 2025–2026 樣本；官方交叉驗證仍屬初步 |
 | 年柱／月柱 | engine/calendar_pillars.py | 候選實作；待節氣資料驗證 |
 | 四柱整合 | engine/bazi_chart.py | 候選入口；需要已驗證節氣事件 |
 
@@ -37,7 +37,7 @@
 - 程式使用本機星曆檔，不會自動下載星曆或時間資料。
 - 生成工具：scripts/generate_solar_terms.py。
 - 本機執行方式：docs/solar-term-local-setup.md。
-- 尚未產生 data/solar_terms.json，也尚未完成 HKO 2026 官方節氣時刻實際比對。Skyfield 1.55 內建 ΔT 預測延伸至 2027 年 1 月；DE442s 的星曆範圍較長，不等於遠期 UTC 時刻精度已驗證。
+- 尚未產生正式 data/solar_terms.json；本次 Actions 產物僅寫入暫存路徑。HKO 2026 立春、雨水兩個樣本已通過 60 秒容差，但其餘 22 個節氣及其他年份尚待比對。Skyfield 1.55 內建 ΔT 預測延伸至 2027 年 1 月；DE442s 的星曆範圍較長，不等於遠期 UTC 時刻精度已驗證。
 
 ## 測試
 
@@ -47,7 +47,7 @@
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions：.github/workflows/python-tests.yml 可手動執行單元測試；.github/workflows/solar-term-validation.yml 可下載公開 JPL DE442s、生成 2025–2026 節氣並與 HKO 2026 兩個節氣時刻交叉核對。這兩個工作流程尚未取得成功執行回報，必須以 Actions 執行結果為準。
+GitHub Actions：Python tests 最近一次成功執行 49 項測試；Validate DE442s solar terms 工作流程亦已成功下載 JPL DE442s、生成 2025–2026 節氣，並通過 HKO 2026 立春與雨水兩個樣本的 60 秒容差檢查。這只驗證有限樣本，不代表所有節氣、年份或整體年柱／月柱模組已正式驗收。
 
 ## 免費工具原則
 
