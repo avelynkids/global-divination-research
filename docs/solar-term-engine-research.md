@@ -1,83 +1,93 @@
-# 年柱、月柱與節氣計算研究
+# 年柱、月柱與節氣計算規格
 
 更新日期：2026-12-09
-狀態：研究規格草案，尚未進入正式計算驗收
+狀態：天文事件演算法已實作；Skyfield/DE440s 執行環境與官方逐項驗證仍待完成
 
-## 1. 傳統規則依據
+## 1. 傳統曆法規則層
 
-### 年干支與月干支的推排
+### 年界
+第一版以立春交節瞬間作為干支年界。交立春瞬間（含）起使用新干支年；交節前仍屬上一干支年。這是本專案採用的子平排盤規格，不宣稱所有歷史命理流派完全一致。
 
-明代萬民英《三命通會》卷二〈論遁月時〉明言「遁月從年」，並列出五虎遁歌訣：
-- 甲己之年丙作首
-- 乙庚之歲戊為頭
-- 丙辛之歲尋庚上
-- 丁壬壬位順行流
-- 戊癸之年甲寅起
+### 月界
+第一版以十二「節」的實際交節瞬間作為月柱切換點，不以農曆初一或公曆每月一日換月。十二節與月支對應：
 
-此段支持「月干由年干起算」的傳統規則。來源轉錄可參照：
-https://wk.100ke.info/zh-hant/三命通會/卷二
-https://taodial.com/zh-hant/learn/classics/san-ming-tong-hui/read/015/
+| 節氣 | 太陽視黃經 | 月支 |
+|---|---:|---|
+| 立春 | 315° | 寅 |
+| 驚蟄 | 345° | 卯 |
+| 清明 | 15° | 辰 |
+| 立夏 | 45° | 巳 |
+| 芒種 | 75° | 午 |
+| 小暑 | 105° | 未 |
+| 立秋 | 135° | 申 |
+| 白露 | 165° | 酉 |
+| 寒露 | 195° | 戌 |
+| 立冬 | 225° | 亥 |
+| 大雪 | 255° | 子 |
+| 小寒 | 285° | 丑 |
 
-### 十二節換月
+香港天文台的「主要節氣／次要節氣」是其二十四節氣資料的另一套分組術語，不等同子平法「十二節／十二中氣」。本引擎以黃經角度與明確名稱表定義，避免混用分類詞彙。
 
-《淵海子平評註》卷一〈論節候歌〉所列正月立春、二月驚蟄、三月清明、四月立夏等節候次序，可作為月令與節令對應的文獻線索；該資料為圖書館掃描本的 OCR/整理內容，正式引用前仍須人工核對原頁字形與版次：
-https://upload.wikimedia.org/wikipedia/commons/f/fa/NTL-9900014379_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_v.1.pdf#page=52
+### 月干
+月干依五虎遁，由該時刻所屬干支年的年干起算：
+- 甲、己年：丙寅起
+- 乙、庚年：戊寅起
+- 丙、辛年：庚寅起
+- 丁、壬年：壬寅起
+- 戊、癸年：甲寅起
 
-本專案候選月界採十二「節」：立春、驚蟄、清明、立夏、芒種、小暑、立秋、白露、寒露、立冬、大雪、小寒。交節前後以實際交節瞬間判定，不以農曆初一或公曆每月一日換月。
+年柱以 1984 甲子為循環錨點，依六十甲子順推。立春前使用上一個立春所確定的干支年。
 
-### 年柱界線
+## 2. 天文定義
 
-第一版候選採立春交節瞬間換年。交立春前屬前一干支年，交立春後屬新干支年。此項須再以所選子平文獻版本與跨年節氣案例完成審查，不將春節日期當作立春日期。
+本專案的節氣瞬間定義為：地心觀測、視位置（apparent）、太陽在「當日真黃道與真春分點」座標系統中的視黃經，向東到達指定 15° 倍數的時刻。
 
-## 2. 天文資料來源
+使用 Skyfield：
+1. 讀取本機 JPL DE440s BSP 星曆檔。
+2. 計算地心位置 earth.at(t).observe(sun).apparent()。
+3. 轉換至 ecliptic_frame（當日真黃道與春分點）。
+4. 以六小時步進掃描跨越點，再以二分法將數值根求至 0.25 秒內。
+5. 所有事件儲存為 UTC ISO 8601 時間戳；出生地時區只用於把出生民用時間轉為 UTC，不改變全球同一個交節瞬間。
 
-### 官方曆書與交叉核對
+0.25 秒是數值根求解的停止條件，不代表整體天文事件或 UTC 換算具有 0.25 秒的實際準確度。計算結果亦受星曆、Skyfield 版本、內建 ΔT／閏秒資料及歷史／未來時間尺度模型影響。
 
-- 香港天文台二十四節氣資料說明，其天文資料以英國 HM Nautical Almanac Office 及美國 USNO 提供的天文資料為基礎，公布時間為香港時間 UTC+8：https://www.hko.gov.hk/en/gts/astronomy/Solar_Term.htm
-- 台灣中央氣象署《天文日曆》刊載節氣與儒略日等資料；產品說明指出天文數據參考美國海軍天文台 MICA 軟體及日本國立天文台曆象資料：https://www.cwa.gov.tw/Data/data_catalog/8-4-1.pdf
-- 2022 年《天文日曆》可用作逐年節氣時刻的官方核對樣本：https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf
+此座標慣例是本專案固定規格；若將來改用平黃道、J2000 黃道或不同視位置定義，必須升版並重新驗收。
 
-官方年曆是驗證資料，不應被誤當成一套涵蓋所有歷史年份的永久節氣資料庫。
+## 3. 免費依賴與資料範圍
+- Skyfield 1.55：MIT 授權 Python 套件，版本固定於 requirements.txt。
+- JPL DE440s：NASA/JPL 免費公開星曆檔，約 32 MB，涵蓋約 1849-12-26 至 2150-01-22。
+- 程式使用 Skyfield 的本機檔案載入介面，不會自動下載星曆或時間資料。
+- 本引擎只保守限制星曆計算範圍為 1850–2149；這不代表歷史時區、ΔT、出生地民用時間或預測未來時區規則均已驗證。
+- 完整四柱支援日期還需確保資料集包含出生時刻之前的最近一次立春及十二節事件；若缺少前一年事件，計算必須拒絕。
 
-## 3. 候選天文計算方案
+## 4. 官方交叉驗證資料
+- 香港天文台《2026 年天文年曆》使用 UTC+8，並說明天文資料基於英國 HM Nautical Almanac Office 及美國 USNO 資料。其 2026 年立春為 2 月 4 日 04:02（香港時間），雨水為 2 月 18 日 23:52（香港時間）。
+- 台灣中央氣象署開放資料集 A0087-003 將節氣定義為太陽在黃道每運動 15°到達的特定點，提供公曆日期及節氣時分；資料說明指出閏秒調整可能造成節氣時間分鐘欄位相差 1 分鐘。
 
-候選採用 Skyfield（MIT License）搭配 NASA/JPL DE440s 行星星曆：
-- Skyfield 為免費開源 Python 天文計算套件，MIT 授權。
-- DE440s 覆蓋約 1849–2150 年，檔案約 32 MB。
-- 以地心觀測的視太陽黃經求解每 15° 的交點，得到 24 節氣瞬間。
-- 儲存時統一使用 UTC ISO 8601 時間戳；排盤時再依出生地 IANA 時區轉換比較。
-- 將 12 個「節」事件作為月柱切換點，立春事件同時作為年柱切換點。
+官方來源：
+- HKO 2026 年曆：https://www.hko.gov.hk/en/gts/astron2026/files/HKO_almanac_2026.pdf
+- HKO 二十四節氣黃經說明：https://www.hko.gov.hk/en/gts/time/24solarterms.htm
+- CWA 節氣日期集 A0087-003 說明：https://opendata.cwa.gov.tw/opendatadoc/Astronomy/A0087-003.pdf
+- CWA 2022《天文日曆》日干支 JDN 範例：https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf
+- Skyfield 座標系統文件：https://rhodesmill.org/skyfield/coordinates.html
+- Skyfield 本機星曆檔載入文件：https://rhodesmill.org/skyfield/api.html
+- JPL DE440s 範圍與大小：https://rhodesmill.org/skyfield/planets.html
 
-參考：
-- Skyfield MIT 授權與套件說明：https://pypi.org/project/skyfield/
-- Skyfield 星曆選擇與 DE440s 範圍：https://rhodesmill.org/skyfield/planets
-- Skyfield 天文事件計算文件：https://rhodesmill.org/skyfield/almanac.html
-- JPL 行星星曆資料說明：https://ssd.jpl.nasa.gov/planets/eph_export.html
+驗收政策：先以 HKO 2026 立春、雨水等公布時刻比對到分鐘；再擴充不同年份、不同季節的官方節氣樣本。CWA 資料集只有分鐘欄位，不能作為亞分鐘精度的真值。任何超過官方公布解析度的差異都需記錄，不可自行調整算法以迎合單一年份。
 
-## 4. 為何不直接採用簡化太陽公式
+## 5. 程式檔案
+- engine/solar_terms.py：24 節氣定義、角度跨界處理、二分根求解及 Skyfield DE440s provider。
+- engine/calendar_pillars.py：立春年界、十二節月界、五虎遁月干。
+- engine/birth_time.py：IANA 時區本地時間轉 UTC，拒絕不存在時間及未指定 fold 的重複時間。
+- engine/bazi_chart.py：已知出生時間下的四柱整合入口。
+- scripts/generate_solar_terms.py：從本機星曆檔產生可版本化 JSON 資料，記錄 Skyfield 版本及星曆 SHA-256。
+- tests/test_solar_terms.py：合成角度函式的 24 節氣及根求解測試。
+- tests/test_calendar_pillars.py：年柱、月柱及立春邊界測試。
+- tests/test_birth_time.py：時區及 DST 歧義測試。
+- tests/test_bazi_chart.py：四柱整合測試。
 
-USNO 提供的簡化太陽座標公式精度約為 1 角分，適合一般近似用途；但太陽黃經每分鐘約變化 0.01° 左右，1 角分可能對應數分鐘的交節時間差。對出生時刻接近交節邊界的命盤，這可能造成月柱或年柱誤判。因此此簡化公式不作為正式排盤的唯一依據，只能作為獨立粗略交叉檢查。
-
-來源：https://aa.usno.navy.mil/faq/sun_approx
-
-## 5. 版本及測試規格
-
-每筆節氣事件資料至少保存：
-- term_id、term_name、solar_longitude_degrees
-- instant_utc
-- ephemeris_name、ephemeris_version
-- calculation_library、library_version
-- time_scale / apparent-geocentric convention
-- source_validation_refs、validation_status
-
-測試至少包含：
-1. 以 HKO/CWA 官方年度曆書核對指定年份的 24 節氣時刻。
-2. 每個節氣交點前一秒、交點瞬間、後一秒的分類測試。
-3. 立春前後年柱切換測試。
-4. 十二節前後月柱切換測試。
-5. UTC 與出生地時區轉換測試，包括跨日、夏令時間及歷史時區。
-6. 同一輸入、同一星曆及規則版本必須得到相同結果。
-
-## 6. 暫不宣稱完成
-
-目前尚未生成 DE440s 節氣資料檔，亦未完成 Skyfield 計算與官方年曆逐項交叉驗證。因此年柱、月柱仍未實作。不得用固定公曆日期或網路萬年曆結果代替精確交節瞬間。
+## 6. 尚未完成的驗收項目
+- 本工作環境未預裝 Skyfield，且不能連接 PyPI 安裝套件；因此目前只能執行不依賴 Skyfield 的演算法測試，不能聲稱已實際生成 DE440s 節氣事件。
+- 尚未產生正式 data/solar_terms.json。
+- 必須在可安裝固定版本 Skyfield 並已取得 JPL DE440s 檔案的免費本機環境，執行生成腳本，並將 2026 立春（04:02 HKT）及雨水（23:52 HKT）等事件與 HKO 官方資料逐項核對。
+- 年柱、月柱模組在官方交叉驗證完成前，狀態仍為候選實作，不得作為正式命盤輸出。
