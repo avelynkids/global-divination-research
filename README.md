@@ -24,7 +24,7 @@
 - 規則文件：`docs/day-boundary.md`；純函式：`engine/day_boundary.py`；測試：`tests/test_day_boundary.py`。
 - 日干支候選算法已按中央氣象署 2022 年《天文日曆》的 JDN 減 10 取 60 餘數規則實作；2022-10-10 丙申官方錨點測試通過。這不代表年柱、月柱、時柱或完整四柱已驗收。
 
-## 時柱計算
+## 日柱與時柱整合\n\n- 統一入口：`engine/bazi_day_hour.py`。\n- 測試：`tests/test_bazi_day_hour.py`，覆蓋 23:59 與次日 00:00 的子時跨日案例。\n- 詳細規格：`docs/day-hour-integration.md`。\n\n## 時柱計算
 
 - 規格：`docs/hour-pillar-calculation.md`。
 - 實作：`engine/hour_pillar.py`，依五鼠遁由日干起時干。
