@@ -40,4 +40,4 @@ def hour_branch(birth_time: time) -> str:
     hour = birth_time.hour
     if hour == 23 or hour == 0:
         return "子"
-    return ("丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥")[hour - 1]
+    return ("丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥")[(hour - 1) // 2]
