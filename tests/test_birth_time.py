@@ -1,8 +1,11 @@
 import unittest
 from datetime import date, time, datetime, timezone
-from engine.birth_time import local_birth_datetime_to_utc
+from engine.birth_time import local_birth_datetime_to_utc, timezone_database_version
 
 class BirthTimezoneTests(unittest.TestCase):
+    def test_tzdb_version_is_recorded(self):
+        self.assertTrue(timezone_database_version())
+
     def test_taiwan_is_utc_plus_eight(self):
         self.assertEqual(local_birth_datetime_to_utc(date(2026,1,1),time(8,0),"Asia/Taipei"),datetime(2026,1,1,0,0,tzinfo=timezone.utc))
     def test_nonexistent_dst_time_is_rejected(self):
