@@ -22,7 +22,7 @@ class SexagenaryDayTests(unittest.TestCase):
         self.assertEqual(sexagenary_day(d + timedelta(days=60)), sexagenary_day(d))
 
     def test_dates_after_2099_are_supported(self):
-        self.assertEqual(gregorian_jdn(date(2100, 1, 1)), 2488069)
+        self.assertEqual(gregorian_jdn(date(2100, 1, 1)), 2488070)
 
     def test_out_of_supported_range_is_rejected(self):
         with self.assertRaises(ValueError):
