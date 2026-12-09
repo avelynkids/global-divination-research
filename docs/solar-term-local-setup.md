@@ -1,0 +1,13 @@
+# 節氣引擎本機執行方式
+
+本專案不會自動下載第三方天文資料。以下套件及星曆均免費，但需要自行下載一次。
+
+1. 安裝 Python 3.10+。
+2. 在專案根目錄執行 python -m pip install -r requirements.txt。
+3. 從 NASA/JPL 官方星曆目錄下載 de440s.bsp（約 32 MB）：https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/
+4. 將檔案放在本機路徑，例如 ./ephemeris/de440s.bsp（不要把大型 BSP 檔提交到 GitHub）。
+5. 先產生單年資料：python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de440s.bsp --start-year 2026 --end-year 2026
+6. 單年測試及官方資料核對通過後，再產生完整支援範圍：python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de440s.bsp --start-year 1850 --end-year 2149 --output data/solar_terms.json
+7. 執行測試：python -m unittest discover -s tests -v
+
+DE440s 約 32 MB；完整事件 JSON 預計遠小於星曆檔。下載和計算皆在本機完成，不需付費 API、雲端服務或常駐伺服器。
