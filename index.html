@@ -56,8 +56,8 @@
       <div id="empty-state" class="empty"><div class="symbol">四柱</div><strong>命盤結果區</strong><span>填寫出生資料後，這裡會顯示資料確認摘要與排盤狀態。</span></div>
       <div id="result-state" class="hidden">
         <h2>資料已接收</h2><p class="sub">這是輸入資料確認，不代表已完成命盤計算。</p>
-        <div class="pillars"><div class="pillar"><span>年柱</span><b>待算</b></div><div class="pillar"><span>月柱</span><b>待算</b></div><div class="pillar"><span>日柱</span><b>待算</b></div><div class="pillar"><span>時柱</span><b>待算</b></div></div>
-        <div class="notice"><strong>尚未產生命盤</strong><br>四柱曆法引擎尚未完成版本選定與測試。為避免節氣交接、時區、日界及歷史夏令時間造成錯盤，目前不會顯示猜測的干支結果。</div>
+        <div class="pillars"><div class="pillar"><span>年柱</span><b>待算</b></div><div class="pillar"><span>月柱</span><b>待算</b></div><div class="pillar"><span>日柱</span><b id="day-pillar-value">待算</b></div><div class="pillar"><span>時柱</span><b>待算</b></div></div>
+        <div class="notice" id="calculation-notice"><strong>部分計算結果</strong><br>日柱使用中央氣象署公布的儒略日序換算規則計算；年柱、月柱與時柱尚未完成，不能視為完整命盤。</div>
         <div id="summary" class="summary"></div>
       </div>
     </section>
@@ -74,6 +74,32 @@
   const uncertainty = document.getElementById('uncertainty');
   const branchSelect = document.getElementById('birth-branch');
   const uncertaintyField = document.getElementById('uncertainty-field');
+
+  function gregorianJdn(year, month, day) {
+    const a = Math.floor((14 - month) / 12);
+    const y = year + 4800 - a;
+    const m = month + 12 * a - 3;
+    return day + Math.floor((153 * m + 2) / 5) + 365 * y +
+      Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  }
+  function calculateDayPillar(dateText) {
+    const [year, month, day] = dateText.split('-').map(Number);
+    if (year < 1801 || year > 2099) return null;
+    const jdn = gregorianJdn(year, month, day);
+    const remainder = (jdn - 10) % 60;
+    const sequence = remainder === 0 ? 60 : remainder;
+    const stems = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const branches = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const index = sequence - 1;
+    return stems[index % 10] + branches[index % 12];
+  }
+  function approximateRangeCrossesMidnight(timeText, uncertaintyValue) {
+    if (uncertaintyValue === 'unknown') return true;
+    const [hours, minutes] = timeText.split(':').map(Number);
+    const center = hours * 60 + minutes;
+    const error = Number(uncertaintyValue);
+    return center - error < 0 || center + error >= 1440;
+  }
   function syncPrecision() {
     const p = precision.find(x => x.checked).value;
     clock.classList.toggle('hidden', p === 'unknown' || p === 'branch');
@@ -95,6 +121,12 @@
     const precisionText = {exact:'確切時間', approximate:'約略時間（±'+(uncertainty.value === 'unknown' ? '不確定' : uncertainty.value+' 分鐘')+'）', branch:'只知道時辰', unknown:'出生時間不詳'}[p];
     document.getElementById('empty-state').classList.add('hidden');
     document.getElementById('result-state').classList.remove('hidden');
+    const crossesMidnight = p === 'approximate' && approximateRangeCrossesMidnight(timeText, uncertainty.value);
+    const dayPillar = crossesMidnight ? null : calculateDayPillar(date);
+    document.getElementById('day-pillar-value').textContent = dayPillar || '待確認';
+    document.getElementById('calculation-notice').innerHTML = dayPillar
+      ? '<strong>已計算日柱：'+dayPillar+'</strong><br>依中央氣象署 2022 年《天文日曆》的 JDN 減 10、除以 60 取餘數規則。年柱、月柱與時柱尚未完成，不能視為完整命盤。'
+      : '<strong>日柱暫不能確定</strong><br>'+(crossesMidnight ? '出生時間誤差範圍跨越 00:00 換日界線，日柱可能不同。' : '目前支援 1801 至 2099 年公曆日期。')+'請先確認時間範圍。';
     document.getElementById('summary').innerHTML =
       '<p><b>出生日期：</b>'+date+'</p>'+
       '<p><b>出生時間：</b>'+timeText+'</p>'+
