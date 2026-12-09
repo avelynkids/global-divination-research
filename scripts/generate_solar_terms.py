@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate a versioned local JSON solar-term dataset from a local DE440s file."""
-import argparse, json
+import argparse, json, hashlib, skyfield
 from pathlib import Path
 from engine.solar_terms import SUPPORTED_FIRST_YEAR, SUPPORTED_LAST_YEAR, SkyfieldDE440sProvider
 
@@ -15,7 +15,9 @@ def main():
         parser.error("--start-year must be <= --end-year")
     if args.start_year < SUPPORTED_FIRST_YEAR or args.end_year > SUPPORTED_LAST_YEAR:
         parser.error(f"Supported range is {SUPPORTED_FIRST_YEAR}-{SUPPORTED_LAST_YEAR}")
-    provider = SkyfieldDE440sProvider(args.ephemeris)
+    ephemeris_path = Path(args.ephemeris)
+    ephemeris_sha256 = hashlib.sha256(ephemeris_path.read_bytes()).hexdigest()
+    provider = SkyfieldDE440sProvider(ephemeris_path)
     try:
         events = [event for year in range(args.start_year,args.end_year+1) for event in provider.generate_year(year)]
     finally:
@@ -24,6 +26,9 @@ def main():
         "dataset_version":"solar-terms-de440s-v1",
         "ephemeris":"JPL DE440s",
         "calculation_library":"Skyfield",
+        "calculation_library_version":".".join(str(x) for x in skyfield.VERSION),
+        "ephemeris_sha256":ephemeris_sha256,
+        "time_scale_policy":"Skyfield built-in Delta-T and leap-second tables",
         "coordinate_convention":"apparent_geocentric_true_ecliptic_equinox_of_date",
         "first_year":args.start_year,"last_year":args.end_year,"event_count":len(events),
         "events":[{
