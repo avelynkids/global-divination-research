@@ -14,7 +14,8 @@ def timezone_database_version() -> str:
     for base in TZPATH:
         version_file = Path(base) / "tzdata.zi"
         if version_file.is_file():
-            first_line = version_file.open(encoding="utf-8").readline().strip()
+            with version_file.open(encoding="utf-8") as handle:
+                first_line = handle.readline().strip()
             if first_line.startswith("# version "):
                 return first_line.removeprefix("# version ")
     return "system-tzdb-version-unknown"
