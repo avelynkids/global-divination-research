@@ -6,7 +6,14 @@ HKO publishes the times to the nearest minute in UTC+8. A tolerance of
 not an assertion of second-level agreement.
 """
 import argparse
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+# Support direct execution from the scripts directory in local and CI runs.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from engine.solar_terms import load_solar_term_events
 
