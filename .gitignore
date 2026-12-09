@@ -1,0 +1,9 @@
+# Local astronomical data (download separately; do not commit)
+ephemeris/
+*.bsp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
