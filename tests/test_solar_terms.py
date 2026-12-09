@@ -27,6 +27,20 @@ class SyntheticSolarTermTests(unittest.TestCase):
         events = generate_solar_terms_for_year(2026, self.longitude_at, "SYNTHETIC")
         for event in events:
             self.assertLess(abs(signed_angle_difference(self.longitude_at(event.instant_utc), event.longitude_degrees)), 1e-6)
+
+    def test_generated_json_loader_rejects_bad_metadata(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        payload = {"dataset_version":"wrong","ephemeris":"JPL DE440s",
+                   "coordinate_convention":"apparent_geocentric_true_ecliptic_equinox_of_date",
+                   "event_count":0,"events":[]}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "terms.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_solar_term_events(path)
+
     def test_year_range_is_enforced(self):
         with self.assertRaises(ValueError):
             generate_solar_terms_for_year(1849, self.longitude_at)
