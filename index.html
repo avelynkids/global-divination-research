@@ -56,7 +56,7 @@
       <div id="empty-state" class="empty"><div class="symbol">四柱</div><strong>命盤結果區</strong><span>填寫出生資料後，這裡會顯示資料確認摘要與排盤狀態。</span></div>
       <div id="result-state" class="hidden">
         <h2>資料已接收</h2><p class="sub">這是輸入資料確認，不代表已完成命盤計算。</p>
-        <div class="pillars"><div class="pillar"><span>年柱</span><b>待算</b></div><div class="pillar"><span>月柱</span><b>待算</b></div><div class="pillar"><span>日柱</span><b id="day-pillar-value">待算</b></div><div class="pillar"><span>時柱</span><b>待算</b></div></div>
+        <div class="pillars"><div class="pillar"><span>年柱</span><b>待算</b></div><div class="pillar"><span>月柱</span><b>待算</b></div><div class="pillar"><span>日柱</span><b id="day-pillar-value">待算</b></div><div class="pillar"><span>時柱</span><b id="hour-pillar-value">待算</b></div></div>
         <div class="notice" id="calculation-notice"><strong>部分計算結果</strong><br>日柱使用中央氣象署公布的儒略日序換算規則計算；年柱、月柱與時柱尚未完成，不能視為完整命盤。</div>
         <div id="summary" class="summary"></div>
       </div>
@@ -100,6 +100,33 @@
     const error = Number(uncertaintyValue);
     return center - error < 0 || center + error >= 1440;
   }
+
+  function hourBranchFromTime(timeText) {
+    const [hour] = timeText.split(':').map(Number);
+    if (hour === 23 || hour === 0) return '子';
+    const branches = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    return branches[Math.floor((hour + 1) / 2) % 12];
+  }
+  function approximateRangeCrossesHourBoundary(timeText, uncertaintyValue) {
+    if (uncertaintyValue === 'unknown') return true;
+    const [hours, minutes] = timeText.split(':').map(Number);
+    const center = hours * 60 + minutes;
+    const error = Number(uncertaintyValue);
+    const lower = center - error;
+    const upper = center + error;
+    const boundaries = [60,180,300,420,540,660,780,900,1020,1140,1260,1380,1440];
+    return boundaries.some(boundary => lower <= boundary && boundary <= upper);
+  }
+  function calculateHourPillar(dayPillar, branch) {
+    if (!dayPillar || !branch) return null;
+    const stems = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const branches = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const ziStart = {'甲':'甲','己':'甲','乙':'丙','庚':'丙','丙':'戊','辛':'戊','丁':'庚','壬':'庚','戊':'壬','癸':'壬'};
+    const start = stems.indexOf(ziStart[dayPillar[0]]);
+    const branchIndex = branches.indexOf(branch);
+    if (start < 0 || branchIndex < 0) return null;
+    return stems[(start + branchIndex) % 10] + branch;
+  }
   function syncPrecision() {
     const p = precision.find(x => x.checked).value;
     clock.classList.toggle('hidden', p === 'unknown' || p === 'branch');
@@ -122,10 +149,17 @@
     document.getElementById('empty-state').classList.add('hidden');
     document.getElementById('result-state').classList.remove('hidden');
     const crossesMidnight = p === 'approximate' && approximateRangeCrossesMidnight(timeText, uncertainty.value);
+    const crossesHourBoundary = p === 'approximate' && approximateRangeCrossesHourBoundary(timeText, uncertainty.value);
     const dayPillar = crossesMidnight ? null : calculateDayPillar(date);
+    let hourBranch = null;
+    if (p === 'branch') hourBranch = branchSelect.value.replace('時','');
+    else if (p === 'exact' || p === 'approximate') hourBranch = hourBranchFromTime(timeText);
+    const hourPillar = dayPillar && !crossesHourBoundary && p !== 'unknown'
+      ? calculateHourPillar(dayPillar, hourBranch) : null;
     document.getElementById('day-pillar-value').textContent = dayPillar || '待確認';
+    document.getElementById('hour-pillar-value').textContent = hourPillar || '待確認';
     document.getElementById('calculation-notice').innerHTML = dayPillar
-      ? '<strong>已計算日柱：'+dayPillar+'</strong><br>依中央氣象署 2022 年《天文日曆》的 JDN 減 10、除以 60 取餘數規則。年柱、月柱與時柱尚未完成，不能視為完整命盤。'
+      ? '<strong>已計算日柱：'+dayPillar+(hourPillar ? '；時柱：'+hourPillar : '')+'</strong><br>日柱依中央氣象署 2022 年《天文日曆》的 JDN 規則；時柱依五鼠遁。年柱、月柱尚未完成，不能視為完整命盤。'+(crossesHourBoundary ? '出生時間誤差跨越時辰分界，時柱暫不確定。' : '')
       : '<strong>日柱暫不能確定</strong><br>'+(crossesMidnight ? '出生時間誤差範圍跨越 00:00 換日界線，日柱可能不同。' : '目前支援 1801 至 2099 年公曆日期。')+'請先確認時間範圍。';
     document.getElementById('summary').innerHTML =
       '<p><b>出生日期：</b>'+date+'</p>'+
