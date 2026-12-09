@@ -14,7 +14,7 @@ class CalendarPillarTests(unittest.TestCase):
         for stem, pillar in expected.items():
             self.assertEqual(month_pillar_for_year_stem_and_branch(stem, "寅"), pillar)
     def test_hko_2026_lichun_instant_boundary(self):
-        lichun = datetime(2026, 2, 3, 20, 2, tzinfo=UTC)  # 4 Feb 04:02 HKT
+        lichun = datetime(2026, 2, 3, 20, 2, tzinfo=UTC)  # HKO publishes 4 Feb 04:02 HKT to the minute; this is a synthetic boundary fixture, not a second-precision claim.
         events = [
             SolarTermEvent("立春",315,"jie","寅",lichun),
             SolarTermEvent("小寒",285,"jie","丑",datetime(2026,1,5,3,0,tzinfo=UTC)),
