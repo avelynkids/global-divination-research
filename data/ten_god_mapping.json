@@ -1,0 +1,689 @@
+{
+  "rule_version": "TEN-GOD-MAP-1.0.0",
+  "status": "candidate_pending_local_test_and_source_collation",
+  "description": "10×10 十神對照矩陣。此檔是驗收資料，不是引擎第二套計算邏輯。",
+  "naming": {
+    "七殺": [
+      "偏官"
+    ],
+    "偏印": [
+      "梟神",
+      "倒食"
+    ],
+    "正印": [
+      "印綬"
+    ]
+  },
+  "entries": [
+    {
+      "day_master": "甲",
+      "target_stem": "甲",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "乙",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "丙",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "丁",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "戊",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "己",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "庚",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "辛",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "壬",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "甲",
+      "target_stem": "癸",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "甲",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "乙",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "丙",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "丁",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "戊",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "己",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "庚",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "辛",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "壬",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "乙",
+      "target_stem": "癸",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "甲",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "乙",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "丙",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "丁",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "戊",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "己",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "庚",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "辛",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "壬",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "丙",
+      "target_stem": "癸",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "甲",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "乙",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "丙",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "丁",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "戊",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "己",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "庚",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "辛",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "壬",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "丁",
+      "target_stem": "癸",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "甲",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "乙",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "丙",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "丁",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "戊",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "己",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "庚",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "辛",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "壬",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "戊",
+      "target_stem": "癸",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "己",
+      "target_stem": "甲",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "己",
+      "target_stem": "乙",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "己",
+      "target_stem": "丙",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "己",
+      "target_stem": "丁",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "己",
+      "target_stem": "戊",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "己",
+      "target_stem": "己",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "己",
+      "target_stem": "庚",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "己",
+      "target_stem": "辛",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "己",
+      "target_stem": "壬",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "己",
+      "target_stem": "癸",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "甲",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "乙",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "丙",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "丁",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "戊",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "己",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "庚",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "辛",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "壬",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "庚",
+      "target_stem": "癸",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "甲",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "乙",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "丙",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "丁",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "戊",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "己",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "庚",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "辛",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "壬",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "辛",
+      "target_stem": "癸",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "甲",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "乙",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "丙",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "丁",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "戊",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "己",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "庚",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "辛",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "壬",
+      "ten_god": "比肩",
+      "aliases": []
+    },
+    {
+      "day_master": "壬",
+      "target_stem": "癸",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "甲",
+      "ten_god": "傷官",
+      "aliases": []
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "乙",
+      "ten_god": "食神",
+      "aliases": []
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "丙",
+      "ten_god": "正財",
+      "aliases": []
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "丁",
+      "ten_god": "偏財",
+      "aliases": []
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "戊",
+      "ten_god": "正官",
+      "aliases": []
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "己",
+      "ten_god": "七殺",
+      "aliases": [
+        "偏官"
+      ]
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "庚",
+      "ten_god": "正印",
+      "aliases": [
+        "印綬"
+      ]
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "辛",
+      "ten_god": "偏印",
+      "aliases": [
+        "梟神",
+        "倒食"
+      ]
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "壬",
+      "ten_god": "劫財",
+      "aliases": []
+    },
+    {
+      "day_master": "癸",
+      "target_stem": "癸",
+      "ten_god": "比肩",
+      "aliases": []
+    }
+  ]
+}
