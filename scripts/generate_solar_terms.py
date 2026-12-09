@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """Generate a versioned local JSON solar-term dataset from a local DE442s file."""
-import argparse, json, hashlib, skyfield
+import argparse, json, hashlib, skyfield, sys
 from pathlib import Path
+
+# When executed as python scripts/generate_solar_terms.py, Python places
+# scripts/ (not the repository root) at sys.path[0]. Add the project root so
+# the sibling engine package is importable in local and CI environments.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from engine.solar_terms import SUPPORTED_FIRST_YEAR, SUPPORTED_LAST_YEAR, SkyfieldDE442sProvider
 
 def main():
