@@ -38,6 +38,14 @@
 - 測試：`tests/test_sexagenary_day.py`。
 - 初始支援範圍：1801–2099 年公曆日期；超出範圍拒絕。
 
+## 年柱與月柱計算
+
+- 規格：docs/solar-term-engine-research.md。
+- 實作：engine/solar_terms.py、engine/calendar_pillars.py、engine/birth_time.py。
+- 資料生成：scripts/generate_solar_terms.py，需本機 Skyfield 與 DE440s，程式不自動下載。
+- 測試：tests/test_solar_terms.py、tests/test_calendar_pillars.py、tests/test_birth_time.py。
+- 天文計算尚未以 DE440s 實際執行並與官方年曆完成交叉驗證，年柱、月柱仍為候選實作。
+
 ## 年柱與月柱研究
 
 - 研究文件：`docs/solar-term-engine-research.md`。
