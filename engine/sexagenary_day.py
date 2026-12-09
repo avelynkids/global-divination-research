@@ -13,8 +13,8 @@ def gregorian_jdn(value: date) -> int:
     """Return the integer Julian Day Number for a Gregorian calendar date."""
     if not isinstance(value, date) or isinstance(value, datetime):
         raise TypeError("value must be datetime.date")
-    if not 1801 <= value.year <= 2099:
-        raise ValueError("Supported Gregorian date range is 1801-01-01 through 2099-12-31")
+    if not 1801 <= value.year <= 2149:
+        raise ValueError("Supported Gregorian date range is 1801-01-01 through 2149-12-31")
 
     a = (14 - value.month) // 12
     y = value.year + 4800 - a
