@@ -151,7 +151,7 @@ def load_solar_term_events(json_path):
     if payload.get("time_scale_policy") != "Skyfield built-in Delta-T and leap-second tables":
         raise ValueError("Unexpected time-scale policy")
     ephemeris_hash = payload.get("ephemeris_sha256", "")
-    if len(ephemeris_hash) != 64 or any(c not in "0123456789abcdef" for c in ephemeris_hash.lower()):
+    if not isinstance(ephemeris_hash, str) or len(ephemeris_hash) != 64 or any(c not in "0123456789abcdef" for c in ephemeris_hash.lower()):
         raise ValueError("Missing or invalid ephemeris SHA-256")
     if payload.get("coordinate_convention") != "apparent_geocentric_true_ecliptic_equinox_of_date":
         raise ValueError("Unexpected solar coordinate convention")
@@ -163,6 +163,13 @@ def load_solar_term_events(json_path):
         instant = datetime.fromisoformat(raw["instant_utc"])
         if instant.tzinfo is None:
             raise ValueError("Solar-term event timestamp must include a UTC offset")
+        expected = next((item for item in TERM_DEFINITIONS if item[1] == raw.get("term_name")), None)
+        if expected is None:
+            raise ValueError("Unknown solar-term name")
+        if float(raw["longitude_degrees"]) != expected[0] or raw["category"] != expected[2] or raw.get("month_branch") != expected[3]:
+            raise ValueError(f"Solar-term definition mismatch for {raw['term_name']}")
+        if raw.get("ephemeris_id") != "DE442s" or raw.get("coordinate_convention") != payload["coordinate_convention"]:
+            raise ValueError("Event provenance does not match dataset metadata")
         events.append(SolarTermEvent(
             term_name=raw["term_name"],
             longitude_degrees=float(raw["longitude_degrees"]),
