@@ -7,7 +7,7 @@
 - 根目錄 index.html 是出生資料輸入介面原型。
 - **目前網頁尚未輸出完整命盤**；表單只確認出生資料，不會把候選結果冒充正式排盤。
 - Python 引擎已有日柱、時柱、時區處理及年柱／月柱候選模組。
-- 年柱、月柱需要實際生成並驗證節氣資料集；尚未完成 DE440s 實際執行與官方年曆逐項交叉驗證。
+- 年柱、月柱需要實際生成並驗證節氣資料集；尚未完成 DE442s 實際執行與官方年曆逐項交叉驗證。
 - 出生資料目前只在瀏覽器頁面記憶體中處理，不傳送伺服器、不寫入資料庫。
 
 ## 第一版已定案規則
@@ -26,14 +26,14 @@
 | 時柱 | engine/hour_pillar.py | 已實作；五鼠遁 |
 | 日柱／時柱整合 | engine/bazi_day_hour.py | 已建立 |
 | IANA 時區轉換 | engine/birth_time.py | 已實作；處理 DST 缺時及重複時刻 |
-| 節氣事件求解 | engine/solar_terms.py | 候選實作；待 DE440s 實際執行驗證 |
+| 節氣事件求解 | engine/solar_terms.py | 候選實作；待 DE442s 實際執行驗證 |
 | 年柱／月柱 | engine/calendar_pillars.py | 候選實作；待節氣資料驗證 |
 | 四柱整合 | engine/bazi_chart.py | 候選入口；需要已驗證節氣事件 |
 
 ## 節氣計算
 
 - 規格：docs/solar-term-engine-research.md。
-- Skyfield 固定版本 1.55（MIT）；星曆採 NASA/JPL DE440s。
+- Skyfield 固定版本 1.55（MIT）；星曆採 NASA/JPL DE442s。
 - 程式使用本機星曆檔，不會自動下載星曆或時間資料。
 - 生成工具：scripts/generate_solar_terms.py。
 - 本機執行方式：docs/solar-term-local-setup.md。
