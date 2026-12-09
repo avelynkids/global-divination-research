@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="全球命理研究與開發：八字排盤研究網站原型。">
+  <title>八字排盤｜全球命理研究與開發</title>
+  <style>
+    :root{color-scheme:light;--ink:#17251f;--muted:#68756e;--line:#dce4dd;--paper:#f4f6f2;--card:#fff;--accent:#285b45;--soft:#eaf1eb;--gold:#a77b36}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+    .shell{max-width:1040px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.brand{font-size:13px;letter-spacing:.08em;color:var(--muted)}.status{font-size:12px;border:1px solid var(--line);padding:6px 10px;border-radius:99px;background:#fff}
+    h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.04em;margin:0 0 12px}.lead{max-width:680px;color:var(--muted);margin:0 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:18px;align-items:start}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 30px rgba(25,45,32,.04)}h2{font-size:18px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}
+    .field{margin:0 0 16px}.field label,.legend{display:block;font-size:13px;font-weight:650;margin-bottom:7px}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+    input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #cbd6cd;border-radius:10px;background:white;color:var(--ink);min-height:46px}input:focus,select:focus{outline:3px solid #dcebe0;border-color:var(--accent)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);padding:11px;border-radius:11px;margin:8px 0;cursor:pointer}.choice input{width:auto;min-height:0;margin-top:4px;accent-color:var(--accent)}.choice strong{font-size:13px;display:block}.choice small{font-size:12px;color:var(--muted)}
+    .hidden{display:none!important}.btn{border:0;background:var(--accent);color:white;font-weight:650;border-radius:11px;padding:13px 18px;font-size:14px;width:100%;cursor:pointer;margin-top:4px}.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #b8d5c2;outline-offset:2px}
+    .result{min-height:330px;display:flex;flex-direction:column}.empty{margin:auto;text-align:center;max-width:270px;color:var(--muted)}.empty .symbol{font-size:36px;margin-bottom:12px;color:var(--gold)}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:7px}
+    .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0}.pillar{background:#f6f8f5;border:1px solid var(--line);border-radius:11px;text-align:center;padding:12px 4px}.pillar span{display:block;color:var(--muted);font-size:11px}.pillar b{font-size:23px;display:block;margin-top:6px;color:#aab5ad}
+    .notice{background:#f8f4e9;border:1px solid #eadfc5;border-radius:12px;padding:13px;font-size:13px;color:#65512c;margin-top:16px}.summary{font-size:13px;color:var(--muted);margin-top:14px}.summary b{color:var(--ink)}
+    footer{font-size:12px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.shell{padding:20px 14px 42px}.panel{padding:18px}.top{margin-bottom:24px}}
+    @media(max-width:420px){.two{grid-template-columns:1fr}.pillars{gap:5px}.pillar{padding:10px 2px}.pillar b{font-size:19px}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <div class="top"><div class="brand">GLOBAL DIVINATION RESEARCH & DEVELOPMENT</div><div class="status">研究原型 · v0.1</div></div>
+  <h1>八字排盤</h1>
+  <p class="lead">輸入出生資料，建立可追溯的命盤計算紀錄。系統會區分確切時間、約略時間與時辰不詳，不會擅自替你補出生時刻。</p>
+  <div class="layout">
+    <section class="panel">
+      <h2>出生資料</h2><p class="sub">資料目前只在此頁面暫存，不會傳送到伺服器或寫入資料庫。</p>
+      <form id="birth-form">
+        <div class="field"><label for="birth-date">出生日期</label><input id="birth-date" type="date" required><div class="hint">請輸入出生地當地民用日期。</div></div>
+        <fieldset style="border:0;padding:0;margin:0 0 16px"><legend class="legend">出生時間掌握程度</legend>
+          <label class="choice"><input type="radio" name="precision" value="exact" checked><span><strong>確切時間</strong><small>有出生證明或可靠紀錄</small></span></label>
+          <label class="choice"><input type="radio" name="precision" value="approximate"><span><strong>約略時間</strong><small>知道大概時間，但可能有誤差</small></span></label>
+          <label class="choice"><input type="radio" name="precision" value="branch"><span><strong>只知道時辰</strong><small>只知道十二時辰其中一個</small></span></label>
+          <label class="choice"><input type="radio" name="precision" value="unknown"><span><strong>不知道出生時間</strong><small>只使用可由日期確定的資料</small></span></label>
+        </fieldset>
+        <div id="clock-fields">
+          <div class="two">
+            <div class="field"><label for="birth-time">出生時間</label><input id="birth-time" type="time" value="12:00"></div>
+            <div class="field" id="uncertainty-field"><label for="uncertainty">誤差範圍</label><select id="uncertainty"><option value="15">約 ±15 分鐘</option><option value="30" selected>約 ±30 分鐘</option><option value="60">約 ±1 小時</option><option value="120">約 ±2 小時</option><option value="unknown">不確定</option></select></div>
+          </div>
+        </div>
+        <div id="branch-field" class="field hidden"><label for="birth-branch">出生時辰</label><select id="birth-branch"><option value="">請選擇時辰</option><option>子時</option><option>丑時</option><option>寅時</option><option>卯時</option><option>辰時</option><option>巳時</option><option>午時</option><option>未時</option><option>申時</option><option>酉時</option><option>戌時</option><option>亥時</option></select><div class="hint">子初換日、子正換日等日界規則尚待選定與驗證，暫不自動推算。</div></div>
+        <div class="field"><label for="birth-place">出生地</label><input id="birth-place" type="text" placeholder="例如：台灣台北市" required><div class="hint">目前只記錄地點文字，尚未自動轉換經緯度。</div></div>
+        <div class="field"><label for="timezone">出生地時區</label><select id="timezone"><option value="Asia/Taipei" selected>台灣時間 UTC+8（Asia/Taipei）</option><option value="Asia/Hong_Kong">香港時間 UTC+8（Asia/Hong_Kong）</option><option value="Asia/Shanghai">中國標準時間 UTC+8（Asia/Shanghai）</option><option value="Asia/Tokyo">日本時間 UTC+9（Asia/Tokyo）</option><option value="UTC">UTC</option><option value="America/Los_Angeles">美國洛杉磯（America/Los_Angeles）</option><option value="America/New_York">美國紐約（America/New_York）</option><option value="Europe/London">英國倫敦（Europe/London）</option><option value="other">其他／尚未設定</option></select><div class="hint">時區資料會影響出生時刻標準化；夏令時間及歷史時區仍須由計算引擎處理。</div></div>
+        <button class="btn" type="submit">建立排盤資料</button>
+      </form>
+    </section>
+    <section class="panel result" aria-live="polite">
+      <div id="empty-state" class="empty"><div class="symbol">四柱</div><strong>命盤結果區</strong><span>填寫出生資料後，這裡會顯示資料確認摘要與排盤狀態。</span></div>
+      <div id="result-state" class="hidden">
+        <h2>資料已接收</h2><p class="sub">這是輸入資料確認，不代表已完成命盤計算。</p>
+        <div class="pillars"><div class="pillar"><span>年柱</span><b>待算</b></div><div class="pillar"><span>月柱</span><b>待算</b></div><div class="pillar"><span>日柱</span><b>待算</b></div><div class="pillar"><span>時柱</span><b>待算</b></div></div>
+        <div class="notice"><strong>尚未產生命盤</strong><br>四柱曆法引擎尚未完成版本選定與測試。為避免節氣交接、時區、日界及歷史夏令時間造成錯盤，目前不會顯示猜測的干支結果。</div>
+        <div id="summary" class="summary"></div>
+      </div>
+    </section>
+  </div>
+  <footer>目前版本不會儲存出生資料、不呼叫外部 API、不使用隨機起卦。正式排盤將採固定曆法與流派版本，並提供計算依據及不確定性說明。</footer>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('birth-form');
+  const precision = [...document.querySelectorAll('input[name="precision"]')];
+  const clock = document.getElementById('clock-fields');
+  const branch = document.getElementById('branch-field');
+  const timeInput = document.getElementById('birth-time');
+  const uncertainty = document.getElementById('uncertainty');
+  const branchSelect = document.getElementById('birth-branch');
+  const uncertaintyField = document.getElementById('uncertainty-field');
+  function syncPrecision() {
+    const p = precision.find(x => x.checked).value;
+    clock.classList.toggle('hidden', p === 'unknown' || p === 'branch');
+    branch.classList.toggle('hidden', p !== 'branch');
+    timeInput.required = p === 'exact' || p === 'approximate';
+    branchSelect.required = p === 'branch';
+    uncertaintyField.classList.toggle('hidden', p !== 'approximate');
+  }
+  precision.forEach(x => x.addEventListener('change', syncPrecision));
+  syncPrecision();
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const p = precision.find(x => x.checked).value;
+    const date = document.getElementById('birth-date').value;
+    const place = document.getElementById('birth-place').value.trim();
+    const zone = document.getElementById('timezone').value;
+    const timeText = p === 'unknown' ? '未知' : p === 'branch' ? branchSelect.value : timeInput.value;
+    const precisionText = {exact:'確切時間', approximate:'約略時間（±'+(uncertainty.value === 'unknown' ? '不確定' : uncertainty.value+' 分鐘')+'）', branch:'只知道時辰', unknown:'出生時間不詳'}[p];
+    document.getElementById('empty-state').classList.add('hidden');
+    document.getElementById('result-state').classList.remove('hidden');
+    document.getElementById('summary').innerHTML =
+      '<p><b>出生日期：</b>'+date+'</p>'+
+      '<p><b>出生時間：</b>'+timeText+'</p>'+
+      '<p><b>時間精確度：</b>'+precisionText+'</p>'+
+      '<p><b>出生地：</b>'+escapeHtml(place)+'</p>'+
+      '<p><b>時區：</b>'+zone+'</p>'+
+      '<p><b>排盤規則目標：</b>子平法；第一版以《子平真詮》月令格局法為分析主體</p>';
+  });
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+})();
+</script>
+</body>
+</html>
