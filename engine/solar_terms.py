@@ -6,6 +6,7 @@ download is performed by this module; the caller supplies a local BSP file.
 from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import json
 from pathlib import Path
 from typing import Callable
 
@@ -54,6 +55,10 @@ def bisect_longitude_crossing(longitude_at, target_degrees, left_utc, right_utc,
         raise ValueError("left_utc must be earlier than right_utc")
     f_left = signed_angle_difference(longitude_at(left_utc), target_degrees)
     f_right = signed_angle_difference(longitude_at(right_utc), target_degrees)
+    if f_left == 0.0:
+        return left_utc
+    if f_right == 0.0:
+        return right_utc
     if not (f_left <= 0.0 <= f_right):
         raise ValueError("The supplied interval does not bracket a forward crossing")
     while (right_utc - left_utc).total_seconds() > tolerance_seconds:
@@ -128,3 +133,38 @@ class SkyfieldDE440sProvider:
 
     def close(self):
         self._ephemeris.close()
+
+
+
+def load_solar_term_events(json_path):
+    """Load generated JSON events and reject malformed or inconsistent datasets."""
+    path = Path(json_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("dataset_version") != "solar-terms-de440s-v1":
+        raise ValueError("Unsupported solar-term dataset version")
+    if payload.get("ephemeris") != "JPL DE440s":
+        raise ValueError("Unexpected ephemeris identifier")
+    if payload.get("coordinate_convention") != "apparent_geocentric_true_ecliptic_equinox_of_date":
+        raise ValueError("Unexpected solar coordinate convention")
+    raw_events = payload.get("events")
+    if not isinstance(raw_events, list) or len(raw_events) != payload.get("event_count"):
+        raise ValueError("Solar-term event count does not match dataset metadata")
+    events = []
+    for raw in raw_events:
+        instant = datetime.fromisoformat(raw["instant_utc"])
+        if instant.tzinfo is None:
+            raise ValueError("Solar-term event timestamp must include a UTC offset")
+        events.append(SolarTermEvent(
+            term_name=raw["term_name"],
+            longitude_degrees=float(raw["longitude_degrees"]),
+            category=raw["category"],
+            month_branch=raw.get("month_branch"),
+            instant_utc=instant.astimezone(UTC),
+            ephemeris_id=raw.get("ephemeris_id", "DE440s"),
+            coordinate_convention=raw.get("coordinate_convention", ""),
+        ))
+    if events != sorted(events, key=lambda event: event.instant_utc):
+        raise ValueError("Solar-term events are not in chronological order")
+    if len({(event.term_name, event.instant_utc) for event in events}) != len(events):
+        raise ValueError("Duplicate solar-term events found")
+    return events
