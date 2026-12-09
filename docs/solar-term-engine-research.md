@@ -1,7 +1,7 @@
 # 年柱、月柱與節氣計算規格
 
 更新日期：2026-12-09
-狀態：天文事件演算法已實作；Skyfield/DE440s 執行環境與官方逐項驗證仍待完成
+狀態：天文事件演算法已實作；Skyfield/DE442s 執行環境與官方逐項驗證仍待完成
 
 ## 1. 傳統曆法規則層
 
@@ -53,7 +53,7 @@
 本專案的節氣瞬間定義為：地心觀測、視位置（apparent）、太陽在「當日真黃道與真春分點」座標系統中的視黃經，向東到達指定 15° 倍數的時刻。
 
 使用 Skyfield：
-1. 讀取本機 JPL DE440s BSP 星曆檔。
+1. 讀取本機 JPL DE442s BSP 星曆檔。
 2. 計算地心位置 earth.at(t).observe(sun).apparent()。
 3. 轉換至 ecliptic_frame（當日真黃道與春分點）。
 4. 以六小時步進掃描跨越點，再以二分法將數值根求至 0.25 秒內。
@@ -65,7 +65,7 @@
 
 ## 4. 免費依賴與資料範圍
 - Skyfield 1.55：MIT 授權 Python 套件，版本固定於 requirements.txt。
-- JPL DE440s：NASA/JPL 免費公開星曆檔，約 32 MB，涵蓋約 1849-12-26 至 2150-01-22。
+- JPL DE442s：NASA/NAIF 公開星曆檔，約 31 MB；其官方 merge 摘要標示涵蓋 1849-12-26 至 2150-01-22（TDB）。
 - 程式使用 Skyfield 的本機檔案載入介面，不會自動下載星曆或時間資料。
 - 本引擎只保守限制星曆計算範圍為 1850–2149；這不代表歷史時區、ΔT、出生地民用時間或預測未來時區規則均已驗證。1850 年立春之前的出生日期因缺少 1849 年立春／大雪等前置事件，不在此批資料集可完整排盤的範圍內。
 - 完整四柱支援日期還需確保資料集包含出生時刻之前的最近一次立春及十二節事件；若缺少前一年事件，計算必須拒絕。
@@ -81,12 +81,13 @@
 - CWA 2022《天文日曆》日干支 JDN 範例：https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf
 - Skyfield 座標系統文件：https://rhodesmill.org/skyfield/coordinates.html
 - Skyfield 本機星曆檔載入文件：https://rhodesmill.org/skyfield/api.html
-- JPL DE440s 範圍與大小：https://rhodesmill.org/skyfield/planets.html
+- JPL DE442s 範圍與大小：https://rhodesmill.org/skyfield/planets.html
+- JPL NAIF DE442s 官方目錄及 merge 摘要：https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/ 及 https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442s.mrg
 
 驗收政策：先以 HKO 2026 立春、雨水等公布時刻比對到分鐘；再擴充不同年份、不同季節的官方節氣樣本。CWA 資料集只有分鐘欄位，不能作為亞分鐘精度的真值。任何超過官方公布解析度的差異都需記錄，不可自行調整算法以迎合單一年份。
 
 ## 6. 程式檔案
-- engine/solar_terms.py：24 節氣定義、角度跨界處理、二分根求解及 Skyfield DE440s provider。
+- engine/solar_terms.py：24 節氣定義、角度跨界處理、二分根求解及 Skyfield DE442s provider。
 - engine/calendar_pillars.py：立春年界、十二節月界、五虎遁月干。
 - engine/birth_time.py：IANA 時區本地時間轉 UTC，拒絕不存在時間及未指定 fold 的重複時間。
 - engine/bazi_chart.py：已知出生時間下的四柱整合入口。
@@ -97,7 +98,7 @@
 - tests/test_bazi_chart.py：四柱整合測試。
 
 ## 7. 尚未完成的驗收項目
-- 本工作環境未預裝 Skyfield，且不能連接 PyPI 安裝套件；因此目前只能執行不依賴 Skyfield 的演算法測試，不能聲稱已實際生成 DE440s 節氣事件。
+- 本工作環境未預裝 Skyfield，且不能連接 PyPI 安裝套件；因此目前只能執行不依賴 Skyfield 的演算法測試，不能聲稱已實際生成 DE442s 節氣事件。
 - 尚未產生正式 data/solar_terms.json。
-- 必須在可安裝固定版本 Skyfield 並已取得 JPL DE440s 檔案的免費本機環境，執行生成腳本，並將 2026 立春（04:02 HKT）及雨水（23:52 HKT）等事件與 HKO 官方資料逐項核對。
+- 必須在可安裝固定版本 Skyfield 並已取得 JPL DE442s 檔案的免費本機環境，執行生成腳本，並將 2026 立春（04:02 HKT）及雨水（23:52 HKT）等事件與 HKO 官方資料逐項核對。
 - 年柱、月柱模組在官方交叉驗證完成前，狀態仍為候選實作，不得作為正式命盤輸出。
