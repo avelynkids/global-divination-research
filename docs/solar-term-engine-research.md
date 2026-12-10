@@ -255,8 +255,12 @@ GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 - HKO 2026 參考值逐項比對：24/24 通過 60 秒容差。
 - HKO 全年參考值：192/192 通過 60 秒容差；另有 2024 前置節點 2/2 通過。合計 194/194；最大絕對差異為 30.430 秒（2014 寒露）。
 - Python 單元測試：40 項全部通過。
-- 生成資料先寫入 GitHub Actions runner 的 `/tmp/solar_terms.json`，再上傳為 30 天保留的非正式驗證附件 `solar-terms-2013-2028-de442s-validation`，未提交為正式資料檔。
-- 附件 SHA-256：`eabf174605e74f2b90a252eabbafc7ad6aeeb6ff182ceb504e3c0b9868d0cdcc`。
+- 2013–2028 驗證資料先寫入 GitHub Actions runner 的 `/tmp/solar_terms.json`，再上傳為 30 天保留的非正式驗證附件 `solar-terms-2013-2028-de442s-validation`。
+- 初始排盤範圍候選資料另生成 1969–2026 共 1,392 個事件（58 年 × 24），包含 1969 前置年度；結構檢查通過，但 1969–2012 等未逐年官方比對部分仍是候選資料。
+- 候選資料附件：`solar-terms-1969-2026-de442s-candidate`，保留 30 天。
+- 候選 JSON SHA-256：`9eddfa662ab6fbbf44dc271becc3177394944aadc42b7cb4b4782d931df21879`。
+- GitHub artifact ZIP SHA-256：`48f8a4525ec11dee90b255dc727174b16ab131127155bad1e75b93c9047b00cd`。
+- 以上兩個附件均非正式資料檔，尚未核准網站正式載入。
 
 ### 6.7 結果解讀與限制
 
@@ -265,7 +269,7 @@ GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 仍未完成：
 - 2017–2024 全部年度逐項官方交叉驗證（目前僅核對 2024 立春、大雪兩個前置節點）。
 - 2029 年以後的前瞻 ΔT／UTC 精度驗證。
-- 2012 年前置立春、大雪核對；因此 2013 年初的出生資料尚不應被視為完整支援。
+- 1969 年前置立春、大雪及 1970 年初邊界核對；候選資料包含 1969，但未完成這兩個節點的獨立官方比對。2013 年初也包含 2012 年前置事件，但 2012 年同樣未逐項官方驗證。
 - 多年度、跨世紀抽樣及年份邊界測試。
 - 獨立於 HKO 的第二資料來源逐項交叉驗證。
 - ΔT、閏秒及 UTC 轉換政策在 2027 年以後與歷史遠期的精度驗收。
