@@ -11,7 +11,7 @@ for (const item of fixture.entries) {
     item.day_master + " -> " + item.target_stem
   );
 }
-for (const value of ["", "甲木", "子", null]) {
+for (const value of ["", "甲木", "子", null, "toString", "constructor", "__proto__"]) {
   assert.throws(() => tenGodForStems(value, "甲"), RangeError);
   assert.throws(() => tenGodForStems("甲", value), RangeError);
 }
