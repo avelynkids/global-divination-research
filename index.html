@@ -95,8 +95,16 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
       return response.json();
     });
   }
-  const timezoneDatabasePromise = loadJson('./web/tzdb-2026f.json');
-  const solarTermDatasetPromise = loadJson('./data/candidate/solar_terms_1969_2026.json');
+  let timezoneDatabasePromise = null;
+  let solarTermDatasetPromise = null;
+  function getTimezoneDatabase() {
+    if (!timezoneDatabasePromise) timezoneDatabasePromise = loadJson('./web/tzdb-2026f.json');
+    return timezoneDatabasePromise;
+  }
+  function getSolarTermDataset() {
+    if (!solarTermDatasetPromise) solarTermDatasetPromise = loadJson('./data/candidate/solar_terms_1969_2026.json');
+    return solarTermDatasetPromise;
+  }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -156,7 +164,7 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
 
     let timezoneDatabase;
     try {
-      timezoneDatabase = await timezoneDatabasePromise;
+      timezoneDatabase = await getTimezoneDatabase();
       if (!timezoneDatabase.zones || !timezoneDatabase.zones[zone]) {
         throw new Error('此 IANA 時區不在固定 tzdb 2026f 資料表內，請確認時區識別碼。');
       }
@@ -170,7 +178,7 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
     let solarTermDataset = null;
     if (selectedPrecision === 'exact') {
       try {
-        solarTermDataset = await solarTermDatasetPromise;
+        solarTermDataset = await getSolarTermDataset();
         fullChart = calculateFourPillarsExact({
           dateText,
           timeText,
