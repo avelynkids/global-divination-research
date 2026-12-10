@@ -7,7 +7,7 @@
 - 根目錄 index.html 是出生資料輸入介面原型。
 - **目前網頁尚未輸出完整命盤**；表單只確認出生資料，不會把候選結果冒充正式排盤。
 - Python 引擎已有日柱、時柱、時區處理及年柱／月柱候選模組。
-- 已在 GitHub Actions 使用 JPL DE442s 生成 2013–2026 共 336 個節氣事件；HKO 2013–2016、2025–2026 六個年度的 144 項參考及 2024 年立春、大雪兩個必要前置節點通過 60 秒容差。這是連續兩個年度的分鐘級官方交叉驗證，尚非更長年份範圍或完整支援範圍驗收。
+- 已在 GitHub Actions 使用 JPL DE442s 生成 2013–2026 共 336 個節氣事件；HKO 2013–2016、2025–2026 六個年度的 144 項參考及 2024 年立春、大雪兩個必要前置節點通過 60 秒容差。這是六個選取年度的分鐘級官方交叉驗證，尚非更長年份範圍或完整支援範圍驗收。
 - 出生資料目前只在瀏覽器頁面記憶體中處理，不傳送伺服器、不寫入資料庫。
 
 ## 第一版已定案規則
@@ -37,7 +37,7 @@
 - 程式使用本機星曆檔，不會自動下載星曆或時間資料。
 - 生成工具：scripts/generate_solar_terms.py。
 - 本機執行方式：docs/solar-term-local-setup.md。
-- 尚未產生正式 data/solar_terms.json；本次 Actions 生成檔只寫入暫存路徑。HKO 2025–2026 全部 48 節氣及 2024 立春、大雪兩個前置節點通過 60 秒容差；其他年份與遠期 UTC 時刻精度仍待驗證。Skyfield 1.55 內建 ΔT 預測延伸至 2027 年 1 月；DE442s 的星曆範圍較長，不等於遠期 UTC 時刻精度已驗證。
+- 尚未產生正式 data/solar_terms.json；本次 Actions 生成檔只寫入暫存路徑。HKO 六個選取年度的 144 項參考及 2024 立春、大雪兩個前置節點通過 60 秒容差；其他年份與遠期 UTC 時刻精度仍待驗證。Skyfield 1.55 內建 ΔT 預測延伸至 2027 年 1 月；DE442s 的星曆範圍較長，不等於遠期 UTC 時刻精度已驗證。
 
 ## 測試
 
@@ -47,7 +47,7 @@
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions：Validate DE442s solar terms 已成功下載 JPL DE442s、生成 2013–2026 共 336 個節氣事件，並通過 HKO 六個選取年度 144 項及 2024 兩個前置節點的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。這仍是六個選取年度的官方交叉驗證，不代表所有年份或年柱／月柱模組已正式驗收。執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48442908935
+GitHub Actions：Validate DE442s solar terms 已成功下載 JPL DE442s、生成 2013–2026 共 336 個節氣事件，並通過 HKO 六個選取年度 144 項及 2024 兩個前置節點的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。這仍是六個選取年度的官方交叉驗證，不代表所有年份或年柱／月柱模組已正式驗收。執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48443342890
 
 ## 免費工具原則
 
