@@ -69,7 +69,7 @@
 </main>
 <script type="module">
 import { resolveDayHour } from './web/pillar-utils.mjs';
-import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/bazi-engine.mjs';
+import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/bazi-engine.mjs';
 
 (() => {
   const form = document.getElementById('birth-form');
@@ -312,7 +312,7 @@ import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/b
       system:{
         school:'子平真詮核心版本（專案規格）',
         rule_set_version:'zi_ping_core_v1',
-        engine_version:'bazi-engine-v1',
+        engine_version:BAZI_ENGINE_VERSION,
         day_boundary_rule:'zi_zheng',
         year_boundary_rule:'立春交節瞬間（含）',
         month_boundary_rule:'十二節實際交節瞬間（含）',
