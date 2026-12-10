@@ -27,9 +27,13 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+          scripts = re.findall(r"<script(?:\\s+[^>]*)?>(.*?)</script>", html, flags=re.S)
           if len(scripts) != 1:
               raise SystemExit(f"Expected one inline script, found {len(scripts)}")
           Path("/tmp/index-inline.js").write_text(scripts[0], encoding="utf-8")
           PY
           node --check /tmp/index-inline.js
+      - name: Validate browser day/hour parity against Python engine
+        run: |
+          python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json
+          node scripts/validate_browser_pillar_parity.mjs /tmp/pillar-parity-cases.json
