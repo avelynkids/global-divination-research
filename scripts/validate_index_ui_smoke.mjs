@@ -124,6 +124,10 @@ try {
   assert.equal(exactRecord.result.year_pillar, "壬寅");
   assert.equal(exactRecord.input.geographic_coordinates, null);
   assert.equal(exactRecord.system.school, "子平真詮核心版本（專案規格）");
+  assert.equal(exactRecord.result.day_hour_trace.day_pillar, "丙申");
+  assert.equal(exactRecord.calculation_trace.year_month_boundaries.year_boundary_term, "立春");
+  assert.equal(exactRecord.calculation_trace.day_hour.hour_branch, "午");
+  assert.match(exactRecord.data_provenance.delta_t_model_note, /Skyfield 1.55/);
   assert.equal(exactRecord.data_provenance.timezone_database_version, "2026f");
 
   elements["birth-time"].value = "23:00:01";
