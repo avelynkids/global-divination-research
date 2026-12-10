@@ -45,6 +45,7 @@ class CalendarPillarTests(unittest.TestCase):
         at_lichun = year_month_pillars_at(datetime(2025,2,3,14,10,tzinfo=UTC), events)
         self.assertEqual((at_lichun.year_pillar,at_lichun.month_pillar),("乙巳","戊寅"))
 
+    # Synthetic instants test event-history selection, not historical ephemeris accuracy.
     def test_1970_january_requires_1969_lichun_and_daxue_prehistory(self):
         events = [
             SolarTermEvent("立春",315,"jie","寅",datetime(1969,2,4,0,0,tzinfo=UTC)),
@@ -57,6 +58,7 @@ class CalendarPillarTests(unittest.TestCase):
         at_xiaohan = year_month_pillars_at(datetime(1970,1,5,0,0,tzinfo=UTC), events)
         self.assertEqual((at_xiaohan.year_pillar,at_xiaohan.month_pillar),("己酉","丁丑"))
 
+    # Synthetic instants test event-history selection, not historical ephemeris accuracy.
     def test_2013_january_requires_2012_lichun_and_daxue_prehistory(self):
         events = [
             SolarTermEvent("立春",315,"jie","寅",datetime(2012,2,4,0,0,tzinfo=UTC)),
