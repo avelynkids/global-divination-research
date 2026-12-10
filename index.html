@@ -326,9 +326,9 @@ import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/b
         calculation_library_version:solarTermDataset.calculation_library_version,
         time_scale_policy:solarTermDataset.time_scale_policy,
         coordinate_convention:solarTermDataset.coordinate_convention,
-        solar_term_dataset_sha256:solarTermChecksum.trim().split(/\\s+/)[0],
+        solar_term_dataset_sha256:solarTermChecksum.trim().split(/\s+/)[0],
         timezone_database_version:timezoneDatabase.tzdb_version,
-        timezone_database_sha256:timezoneChecksum.trim().split(/\\s+/)[0]
+        timezone_database_sha256:timezoneChecksum.trim().split(/\s+/)[0]
       },
       result:fullChart ? {
         year_pillar:fullChart.yearPillar,
