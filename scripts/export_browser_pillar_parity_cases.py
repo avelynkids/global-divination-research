@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Export Python day/hour results for deterministic browser-module parity tests."""
+import json
+from datetime import date, time
+
+from engine.hour_pillar import BRANCHES, STEMS, branch_for_local_time, hour_pillar
+from engine.sexagenary_day import sexagenary_day
+
+dates = [
+    date(1801, 1, 1),
+    date(1900, 3, 1),
+    date(2000, 2, 29),
+    date(2022, 10, 9),
+    date(2022, 10, 10),
+    date(2022, 10, 11),
+    date(2099, 12, 31),
+    date(2100, 1, 1),
+    date(2149, 12, 31),
+]
+payload = {
+    "days": [{"date": value.isoformat(), "expected": sexagenary_day(value)} for value in dates],
+    "hours": [
+        {"day_stem": stem, "branch": branch, "expected": hour_pillar(stem, branch)}
+        for stem in STEMS for branch in BRANCHES
+    ],
+    "clock_branches": [
+        {"time": time(hour, minute).strftime("%H:%M"), "expected": branch_for_local_time(time(hour, minute))}
+        for hour in range(24) for minute in (0, 59)
+    ],
+}
+print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
