@@ -20,15 +20,30 @@
     .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0}.pillar{background:#f6f8f5;border:1px solid var(--line);border-radius:11px;text-align:center;padding:12px 4px}.pillar span{display:block;color:var(--muted);font-size:11px}.pillar b{font-size:23px;display:block;margin-top:6px;color:#aab5ad}
     .notice{background:#f8f4e9;border:1px solid #eadfc5;border-radius:12px;padding:13px;font-size:13px;color:#65512c;margin-top:16px}.summary{font-size:13px;color:var(--muted);margin-top:14px}.summary b{color:var(--ink)}
     footer{font-size:12px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.ten-god-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.ten-god-panel h3{font-size:15px;margin:0 0 5px}.ten-god-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.ten-god-item{padding:9px 5px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#fff}.ten-god-item span{display:block;font-size:11px;color:var(--muted)}.ten-god-item strong{display:block;font-size:15px;margin-top:3px}@media(max-width:420px){.ten-god-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:760px){.layout{grid-template-columns:1fr}.shell{padding:20px 14px 42px}.panel{padding:18px}.top{margin-bottom:24px}}
+    .top-nav{display:flex;align-items:center;gap:16px}.top-nav a{font-size:13px;color:var(--muted);text-decoration:none}.top-nav a:hover{color:var(--accent);text-decoration:underline}
+    .intro{max-width:760px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:750;margin:0 0 9px}.intro h1{margin-bottom:12px}.intro .lead{max-width:760px}
+    .info-section{margin-top:24px}.info-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:12px}.info-heading p{font-size:12px;color:var(--muted);margin:0}.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.info-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.info-card h3{font-size:14px;margin:0 0 8px}.info-card p,.info-card li{font-size:12px;color:var(--muted);margin:0}.info-card ul{padding-left:18px;margin:8px 0 0}.info-card li+li{margin-top:5px}.scope-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}.scope-line:last-child{border-bottom:0}.scope-line strong{color:var(--ink);font-weight:650}.scope-line span{color:var(--muted);text-align:right}.inline-link{color:var(--accent);font-weight:650;text-decoration:none}.inline-link:hover{text-decoration:underline}
+    .site-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.site-footer p{margin:0;max-width:720px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.shell{padding:20px 14px 42px}.panel{padding:18px}.top{margin-bottom:24px}.info-grid{grid-template-columns:1fr}.info-heading{align-items:start;flex-direction:column}.top-nav{gap:10px;flex-wrap:wrap}.top-nav a{font-size:12px}}
     @media(max-width:420px){.two{grid-template-columns:1fr}.pillars{gap:5px}.pillar{padding:10px 2px}.pillar b{font-size:19px}}
   </style>
 </head>
 <body>
 <main class="shell">
-  <div class="top"><div class="brand">GLOBAL DIVINATION RESEARCH & DEVELOPMENT</div><div class="status">研究候選計算 · v0.3</div></div>
-  <h1>八字排盤</h1>
-  <p class="lead">輸入出生資料，建立可追溯的命盤計算紀錄。系統會區分確切時間、約略時間與時辰不詳，不會擅自替你補出生時刻。</p>
+  <header class="top">
+    <div class="brand">GLOBAL DIVINATION RESEARCH & DEVELOPMENT</div>
+    <nav class="top-nav" aria-label="主要導覽">
+      <a href="#calculator">八字排盤</a>
+      <a href="#method">計算範圍</a>
+      <a href="#privacy">資料與隱私</a>
+    </nav>
+    <div class="status">研究預覽 · v0.4</div>
+  </header>
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">SOURCE-TRACEABLE BAZI WORKBENCH</p>
+    <h1 id="page-title">八字排盤</h1>
+    <p class="lead">輸入出生資料，取得目前已實作欄位的候選計算結果與可匯出的計算紀錄。系統會區分確切時間、約略時間、只知道時辰及出生時間不詳；不會自行補齊未知資料。</p>
+  </section>
   <div class="layout">
     <section class="panel">
       <h2>出生資料</h2><p class="sub">資料目前只在此頁面暫存，不會傳送到伺服器或寫入資料庫。</p>
@@ -66,7 +81,62 @@
       </div>
     </section>
   </div>
-  <footer>目前版本不會儲存出生資料、不呼叫外部 API、不使用隨機起卦。本頁載入固定版本研究資料；出生資料只在瀏覽器本機計算，不會上傳。候選節氣資料尚未通過完整歷史驗收，結果不得作為正式命盤或專業決策依據。</footer>
+  <section class="info-section" id="method" aria-labelledby="method-heading">
+    <div class="info-heading">
+      <div><p class="eyebrow">TRANSPARENT SCOPE</p><h2 id="method-heading">本版計算範圍</h2></div>
+      <p>清楚標示已實作與尚未上線的功能</p>
+    </div>
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>出生年份與證據層級</h3>
+        <div class="scope-line"><strong>1970–2011</strong><span>官方日期級參考</span></div>
+        <div class="scope-line"><strong>2012–2026</strong><span>官方分鐘級參考</span></div>
+        <div class="scope-line"><strong>2027 年起</strong><span>超出本版候選資料範圍</span></div>
+        <p style="margin-top:9px">日期級參考不代表已驗證節氣發生時刻；年份區間及例外會隨計算紀錄匯出。</p>
+      </article>
+      <article class="info-card">
+        <h3>目前已實作</h3>
+        <ul>
+          <li>四柱候選計算及年、月節氣交界判定</li>
+          <li>出生時間精度與可能結果區間</li>
+          <li>四柱透干十神候選映射</li>
+          <li>計算資料版本、雜湊與 JSON 紀錄匯出</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h3>尚未提供</h3>
+        <ul>
+          <li>地支藏干十神及完整十神結構</li>
+          <li>《子平真詮》月令格局正式判定</li>
+          <li>格局成敗、救應及歲運分析</li>
+          <li>AI 命理解讀及其他命理系統</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section class="info-section" id="privacy" aria-labelledby="privacy-heading">
+    <div class="info-heading">
+      <div><p class="eyebrow">PRIVACY & PROVENANCE</p><h2 id="privacy-heading">資料與計算原則</h2></div>
+    </div>
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>出生資料留在本機</h3>
+        <p>出生資料只在目前瀏覽器頁面記憶體中處理，不上傳、不寫入網站資料庫。網站會載入公開的靜態曆法及時區資料。</p>
+      </article>
+      <article class="info-card">
+        <h3>不猜測缺失資料</h3>
+        <p>出生地文字不會被自動轉成座標，也不會推定真太陽時。時區須由使用者明確選擇；不確定時間會顯示可確定欄位及可能結果。</p>
+      </article>
+      <article class="info-card">
+        <h3>研究預覽，不是正式驗收</h3>
+        <p>目前結果仍屬候選計算，不能視為正式命盤或必然預測。網站不使用隨機抽取，不呼叫付費 API，也不提供醫療、法律或投資判斷。</p>
+      </article>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <p>全球命理研究與開發｜第一版以可追溯、可重現、可驗證為目標。正式上線前仍須完成資料授權、歷史資料驗收、藏干與月令格局規則審查及整站測試。</p>
+    <a class="inline-link" href="https://github.com/avelynkids/global-divination-research" target="_blank" rel="noreferrer">查看開發原始碼</a>
+  </footer>
 </main>
 <script type="module">
 import { resolveDayHour } from './web/pillar-utils.mjs';
