@@ -8,7 +8,7 @@ function parseLocalDateTime(dateText, timeText) {
   const hour = Number(timeMatch[1]);
   const minute = Number(timeMatch[2]);
   const second = Number(timeMatch[3] || 0);
-  if (year < 1970 || year > 2026) throw new RangeError("Supported birth years are 1970-2026");
+  if (year < 1969 || year > 2027) throw new RangeError("Supported local-time conversion coverage is 1969-2027");
   if (hour > 23 || minute > 59 || second > 59) throw new RangeError("Invalid local clock time");
   const wallMilliseconds = Date.UTC(year, month - 1, day, hour, minute, second);
   const check = new Date(wallMilliseconds);
