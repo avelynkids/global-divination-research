@@ -7,7 +7,7 @@
 - 根目錄 index.html 是出生資料輸入介面原型。
 - **目前網頁尚未輸出完整命盤**；表單只確認出生資料，不會把候選結果冒充正式排盤。
 - Python 引擎已有日柱、時柱、時區處理及年柱／月柱候選模組。
-- 已在 GitHub Actions 使用 JPL DE442s 生成 2013–2028 共 384 個節氣事件；HKO 2013–2016、2025–2028 八個年度的 192 項參考及 2024 年立春、大雪兩個必要前置節點通過 60 秒容差。這是九個選取年度的分鐘級官方交叉驗證，尚非更長年份範圍或完整支援範圍驗收。
+- 已在 GitHub Actions 使用 JPL DE442s 生成 2013–2028 共 384 個節氣事件；HKO 2013–2016、2024–2028 九個年度的 216 項參考通過 60 秒容差。這是九個選取年度的分鐘級官方交叉驗證，尚非更長年份範圍或完整支援範圍驗收。
 - 出生資料目前只在瀏覽器頁面記憶體中處理，不傳送伺服器、不寫入資料庫。
 
 ## 第一版已定案規則
@@ -26,7 +26,7 @@
 | 時柱 | engine/hour_pillar.py | 已實作；五鼠遁 |
 | 日柱／時柱整合 | engine/bazi_day_hour.py | 已建立 |
 | IANA 時區轉換 | engine/birth_time.py | 已實作；處理 DST 缺時及重複時刻 |
-| 節氣事件求解 | engine/solar_terms.py | DE442s 實際生成 2013–2028 樣本；HKO 九個年度全 216 項及 2024 前置節點 2 項分鐘級驗證通過 |
+| 節氣事件求解 | engine/solar_terms.py | DE442s 實際生成 2013–2028 樣本；HKO 九個年度全 216 項分鐘級驗證通過 |
 | 年柱／月柱 | engine/calendar_pillars.py | 候選實作；待節氣資料驗證 |
 | 四柱整合 | engine/bazi_chart.py | 候選入口；需要已驗證節氣事件 |
 
@@ -47,7 +47,7 @@
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions：Validate DE442s solar terms 已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項及 2024 兩個前置節點的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。這仍是八個選取年度的官方交叉驗證，不代表所有年份或年柱／月柱模組已正式驗收。執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
+GitHub Actions：Validate DE442s solar terms 已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項及 2024 兩個前置節點的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。這仍是九個選取年度的官方交叉驗證，不代表所有年份或年柱／月柱模組已正式驗收。執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
 
 ## 免費工具原則
 
