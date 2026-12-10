@@ -58,7 +58,7 @@ python -m http.server 8000
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions 已成功下載 JPL DE442s，生成 2013–2028 共 384 個事件；HKO 216 項、CWA 240 項、臺北市政府 2012 年 24 項分鐘級參考全部通過 60 秒容差；HKO 1969 年 24 項日期級參考全部相符。以實際 1969／2012 事件完成 1970／2013 年 1 月前置節氣排柱測試，並通過 2022-10-10 12:00 Asia/Taipei 四柱整合案例；Python 單元測試 44 項通過。完整紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48468710166。這仍不代表 1970–2011 年逐年官方分鐘級驗證或整套四柱模組已正式驗收。
+GitHub Actions 已成功下載 JPL DE442s，生成 2013–2028 共 384 個事件；HKO 216 項、CWA 240 項、臺北市政府 2012 年 24 項分鐘級參考全部通過 60 秒容差；HKO 1969 年 24 項日期級參考全部相符。以實際 1969／2012 事件完成 1970／2013 年 1 月前置節氣排柱測試，通過 2022-10-10 12:00 Asia/Taipei 四柱整合案例，並驗證 2022 年十二個節月交界；Python 單元測試 44 項通過。瀏覽器日柱／時柱模組另以 9 個日期、120 組日干×時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例對照 Python 引擎，並通過 JavaScript 語法檢查。完整節氣紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48469207181；前端／Python parity 紀錄待最新測試工作流程完成。這仍不代表 1970–2011 年逐年官方分鐘級驗證或整套四柱模組已正式驗收。
 
 ## 免費工具原則
 
