@@ -4,6 +4,11 @@ import json
 import sys
 from datetime import date, time
 from zoneinfo import ZoneInfo
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from engine.bazi_uncertainty import year_month_pillars_for_precision
 from engine.calendar_pillars import JIE_TO_MONTH_BRANCH
