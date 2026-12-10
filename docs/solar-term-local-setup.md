@@ -65,6 +65,9 @@ python -m unittest discover -s tests -v
 ```bash
 python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json
 node scripts/validate_browser_pillar_parity.mjs /tmp/pillar-parity-cases.json
+
+python scripts/export_browser_year_month_parity_cases.py /tmp/solar_terms_2013_2028.json > /tmp/year-month-parity-cases.json
+node scripts/validate_browser_year_month_parity.mjs /tmp/year-month-parity-cases.json
 ```
 
 對照案例包含 9 個公曆日期、120 組日干與時支、48 個鐘點，以及子時不詳、晚子時、跨午夜誤差、跨時辰誤差、出生時間不詳與無效日期等邊界案例。CI 同時抽取 `index.html` 的 inline module script 執行 `node --check`。
