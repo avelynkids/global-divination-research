@@ -3,3 +3,4 @@ numpy==2.4.6
 jplephem==2.24
 sgp4==2.27
 certifi==2026.11.20
+pypdf==7.3.1
