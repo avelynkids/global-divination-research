@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate 2025-2026 solar terms and 2024 prehistory against HKO minute references.
+"""Validate selected 2013-2016 and 2025-2026 years plus 2024 prehistory against HKO minute references.
 
 HKO publishes the times in Hong Kong Time (UTC+8), to the nearest minute.
 The 60-second threshold is a source-resolution tolerance, not a claim of
@@ -217,7 +217,7 @@ def main():
         raise SystemExit("\n".join(failures))
 
     print(
-        f"PASS: all 48 HKO 144 HKO annual references (2013-2016, 2025-2026) and 2 HKO 2024 prehistory "
+        f"PASS: all 144 HKO annual references (2013-2016, 2025-2026) and 2 HKO 2024 prehistory "
         f"boundaries are within {TOLERANCE_SECONDS}s; "
         f"maximum difference={max(differences):.3f}s."
     )
