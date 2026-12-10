@@ -49,6 +49,10 @@ jobs:
         run: |
           python scripts/export_browser_timezone_parity_cases.py /tmp/browser-tzdb-2026f.json > /tmp/browser-timezone-cases.json
           node scripts/validate_browser_timezone_parity.mjs /tmp/browser-timezone-cases.json /tmp/browser-tzdb-2026f.json
+      - name: Validate exact-time browser four-pillar parity against Python
+        run: |
+          python scripts/export_browser_full_chart_parity_cases.py /tmp/solar_terms.json /tmp/browser-tzdb-2026f.json > /tmp/full-chart-parity-cases.json
+          node scripts/validate_browser_full_chart_parity.mjs /tmp/full-chart-parity-cases.json
       - name: Compare 216 HKO annual references (2013-2016 and 2024-2028)
         run: python scripts/validate_hko_solar_terms.py /tmp/solar_terms.json
       - name: Compare 72 CWA annual references (2024-2026)
