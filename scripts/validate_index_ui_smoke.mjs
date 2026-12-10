@@ -38,20 +38,23 @@ function element(value = "") {
     classList:new ClassList(),
     addEventListener(name, callback) { this.listeners[name] = callback; },
     reportValidity() { return true; },
-    setCustomValidity() {}
+    setCustomValidity() {},
+    click() { this.wasClicked = true; },
+    remove() {}
   };
 }
 const ids = [
   "birth-form","clock-fields","branch-field","birth-time","uncertainty","birth-branch",
   "uncertainty-field","timezone","timezone-custom-field","timezone-custom","fold-field",
   "timezone-fold","empty-state","result-state","calculation-notice","summary","birth-date",
-  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value"
+  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record"
 ];
 const elements = Object.fromEntries(ids.map(id => [id, element()]));
 elements["timezone"].value = "Asia/Taipei";
 elements["birth-date"].value = "2022-10-10";
 elements["birth-place"].value = "Taipei";
 elements["birth-time"].value = "12:00";
+elements["export-record"].hidden = true;
 elements["uncertainty"].value = "30";
 elements["birth-branch"].value = "子時";
 const precision = ["exact","approximate","branch","unknown"].map(value => {
@@ -60,7 +63,14 @@ const precision = ["exact","approximate","branch","unknown"].map(value => {
   return item;
 });
 elements["birth-form"].reportValidity = () => true;
+const createdLinks = [];
 globalThis.document = {
+  body:{appendChild(link){createdLinks.push(link);}},
+  createElement(tag) {
+    if (tag !== "a") throw new Error("Unexpected element type: " + tag);
+    const link = element();
+    return link;
+  },
   getElementById(id) {
     if (!elements[id]) throw new Error("Unexpected element id: " + id);
     return elements[id];
@@ -99,6 +109,11 @@ try {
   assert.equal(elements["hour-pillar-value"].textContent, "甲午");
   assert.match(elements["calculation-notice"].innerHTML, /非正式驗收/);
   assert.match(elements["summary"].innerHTML, /2022-10-10T04:00:00.000Z/);
+  assert.equal(elements["export-record"].hidden, false);
+  elements["export-record"].listeners.click();
+  assert.equal(createdLinks.length, 1);
+  assert.match(createdLinks[0].download, /2022-10-10/);
+  assert.equal(createdLinks[0].wasClicked, true);
 
   elements["birth-time"].value = "23:00:01";
   await submit();
@@ -160,7 +175,7 @@ try {
   assert.equal(elements["year-pillar-value"].textContent, "多種可能");
   assert.equal(elements["month-pillar-value"].textContent, "多種可能");
 
-  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, and jie-boundary ambiguity.");
+  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, jie-boundary ambiguity, and local calculation-record export.");
 } finally {
   fs.unlinkSync(tempModule);
 }
