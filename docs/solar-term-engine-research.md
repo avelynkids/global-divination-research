@@ -241,7 +241,7 @@ HKO 公布值精度為分鐘，因此本項驗收採用 60 秒容差。該容差
 
 GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 
-成功執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48444342123
+成功執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48444650664
 
 本次執行結果：
 
@@ -255,7 +255,8 @@ GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 - HKO 2026 參考值逐項比對：24/24 通過 60 秒容差。
 - HKO 全年參考值：192/192 通過 60 秒容差；另有 2024 前置節點 2/2 通過。合計 194/194；最大絕對差異為 30.430 秒（2014 寒露）。
 - Python 單元測試：40 項全部通過。
-- 生成資料寫入 GitHub Actions runner 的 `/tmp/solar_terms.json`，未提交為正式資料檔。
+- 生成資料先寫入 GitHub Actions runner 的 `/tmp/solar_terms.json`，再上傳為 30 天保留的非正式驗證附件 `solar-terms-2013-2028-de442s-validation`，未提交為正式資料檔。
+- 附件 SHA-256：`eabf174605e74f2b90a252eabbafc7ad6aeeb6ff182ceb504e3c0b9868d0cdcc`。
 
 ### 6.7 結果解讀與限制
 
