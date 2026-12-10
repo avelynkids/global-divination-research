@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate selected 2013-2016 and 2025-2028 years plus 2024 prehistory against HKO minute references.
+"""Validate selected 2013-2016 and 2024-2028 years against HKO minute references.
 
 HKO publishes the times in Hong Kong Time (UTC+8), to the nearest minute.
 The 60-second threshold is a source-resolution tolerance, not a claim of
