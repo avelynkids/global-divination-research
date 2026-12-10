@@ -48,7 +48,7 @@
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions：先前執行已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。新增 CWA 2024–2026 72 項驗證器後，最新完整驗證工作流程的 HKO 216 項、CWA 72 項及 Python 單元測試均已通過。以上仍不代表所有年份或年柱／月柱模組已正式驗收。先前 HKO 執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
+GitHub Actions：先前執行已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項的 60 秒容差檢查；同次執行 43 項 Python 單元測試全部通過；新增的 1969／2012 前置事件案例是合成測試，只驗證邊界查找邏輯，不代表歷史節氣時刻已獲獨立驗證。新增 CWA 2024–2026 72 項驗證器後，最新完整驗證工作流程的 HKO 216 項、CWA 72 項及 Python 單元測試均已通過。以上仍不代表所有年份或年柱／月柱模組已正式驗收。先前 HKO 執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
 
 ## 免費工具原則
 
