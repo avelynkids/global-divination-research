@@ -20,6 +20,7 @@ python scripts/generate_solar_terms.py \
   --output /tmp/solar_terms_2013_2028.json
 
 python scripts/validate_hko_solar_terms.py /tmp/solar_terms_2013_2028.json
+python scripts/validate_four_pillar_reference_case.py /tmp/solar_terms_2013_2028.json
 python scripts/validate_cwa_solar_terms.py /tmp/solar_terms_2013_2028.json
 python scripts/validate_cwa_solar_terms.py /tmp/solar_terms_2013_2028.json \
   --references tests/fixtures/cwa_solar_terms_2017_2023.csv
