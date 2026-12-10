@@ -24,10 +24,10 @@ const GENERATES = Object.freeze({ 木: "火", 火: "土", 土: "金", 金: "水"
 const CONTROLS = Object.freeze({ 木: "土", 土: "水", 水: "火", 火: "金", 金: "木" });
 
 export function tenGodForStems(dayMaster, targetStem) {
+  if (!Object.hasOwn(STEMS, dayMaster)) throw new RangeError("dayMaster must be one of the ten heavenly stems");
+  if (!Object.hasOwn(STEMS, targetStem)) throw new RangeError("targetStem must be one of the ten heavenly stems");
   const master = STEMS[dayMaster];
   const target = STEMS[targetStem];
-  if (!master) throw new RangeError("dayMaster must be one of the ten heavenly stems");
-  if (!target) throw new RangeError("targetStem must be one of the ten heavenly stems");
 
   const samePolarity = master.polarity === target.polarity;
   if (master.element === target.element) return samePolarity ? "比肩" : "劫財";
@@ -39,7 +39,7 @@ export function tenGodForStems(dayMaster, targetStem) {
 }
 
 export function calculateVisibleStemTenGods(dayPillar, pillars = {}) {
-  if (typeof dayPillar !== "string" || dayPillar.length !== 2 || !STEMS[dayPillar[0]]) {
+  if (typeof dayPillar !== "string" || dayPillar.length !== 2 || !Object.hasOwn(STEMS, dayPillar[0])) {
     return {
       rule_version: TEN_GOD_RULE_VERSION,
       status: "day_master_unavailable",
