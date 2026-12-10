@@ -47,6 +47,7 @@ export function calculateFourPillarsExact({
     yearBoundaryUtc:yearMonth.yearBoundaryUtc,
     monthBoundaryTerm:yearMonth.monthBoundaryTerm,
     monthBoundaryUtc:yearMonth.monthBoundaryUtc,
+    dayHourTrace:dayHour,
     dayBoundaryRule,
     calculationStatus:"candidate_partial_validation_not_full_year_acceptance"
   };
