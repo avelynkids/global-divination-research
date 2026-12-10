@@ -2,6 +2,15 @@ name: Validate DE442s solar terms
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - fix/solar-term-hko-24-validation
+    paths:
+      - 'engine/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/solar-term-validation.yml'
+      - 'requirements.txt'
 
 permissions:
   contents: read
