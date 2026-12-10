@@ -7,7 +7,7 @@
 - 根目錄 index.html 是出生資料輸入介面原型。
 - **目前網頁尚未輸出完整命盤**；表單只確認出生資料，不會把候選結果冒充正式排盤。
 - Python 引擎已有日柱、時柱、時區處理及年柱／月柱候選模組。
-- 已在 GitHub Actions 使用 JPL DE442s 生成 2013–2028 共 384 個節氣事件；HKO 2013–2016、2024–2028 九個年度的 216 項參考通過 60 秒容差。這是九個選取年度的分鐘級官方交叉驗證，尚非更長年份範圍或完整支援範圍驗收。
+- 已在 GitHub Actions 使用 JPL DE442s 生成 2013–2028 共 384 個節氣事件；HKO 2013–2016、2024–2028 九個年度的 216 項參考通過 60 秒容差。另已加入 CWA 2024–2026 共 72 項年度日曆 PDF 參考及 CI 驗證器，最新執行結果待確認。兩組資料均為分鐘級交叉驗證，不代表完整支援年份範圍已驗收。
 - 出生資料目前只在瀏覽器頁面記憶體中處理，不傳送伺服器、不寫入資料庫。
 
 ## 第一版已定案規則
@@ -34,6 +34,7 @@
 
 - 規格：docs/solar-term-engine-research.md。
 - Skyfield 固定版本 1.55（MIT）；星曆採 NASA/JPL DE442s。
+- HKO 與 CWA 參考資料分開保存、分開驗證；來源間分鐘差異不互相覆寫。
 - 程式使用本機星曆檔，不會自動下載星曆或時間資料。
 - 生成工具：scripts/generate_solar_terms.py。
 - 本機執行方式：docs/solar-term-local-setup.md。
@@ -47,7 +48,7 @@
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions：Validate DE442s solar terms 已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。這仍是九個選取年度的官方交叉驗證，不代表所有年份或年柱／月柱模組已正式驗收。執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
+GitHub Actions：先前執行已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。新增 CWA 2024–2026 72 項驗證器後，最新執行結果待確認。以上仍不代表所有年份或年柱／月柱模組已正式驗收。先前 HKO 執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
 
 ## 免費工具原則
 
