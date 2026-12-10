@@ -1,8 +1,8 @@
 """Integrated day/hour pillar calculation for normalized local civil birth data."""
-from datetime import date, time
+from datetime import date, datetime, time
 
 from engine.day_boundary import effective_day_date
-from engine.hour_pillar import hour_pillar_for_time
+from engine.hour_pillar import BRANCHES, branch_for_local_time, hour_pillar, hour_pillar_for_time
 from engine.sexagenary_day import sexagenary_day
 
 
@@ -69,7 +69,7 @@ def resolve_day_hour_precision(
     """
     if day_boundary_rule != "zi_zheng":
         raise ValueError("Precision-aware interval resolution currently requires zi_zheng")
-    if not isinstance(birth_date, date):
+    if not isinstance(birth_date, date) or isinstance(birth_date, datetime):
         raise TypeError("birth_date must be datetime.date")
     if precision not in ("exact", "approximate", "branch", "unknown"):
         raise ValueError("precision must be exact, approximate, branch or unknown")
