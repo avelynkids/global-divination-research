@@ -45,8 +45,8 @@
     <p class="lead">輸入出生資料，取得目前已實作欄位的候選計算結果與可匯出的計算紀錄。系統會區分確切時間、約略時間、只知道時辰及出生時間不詳；不會自行補齊未知資料。</p>
   </section>
   <div class="layout">
-    <section class="panel">
-      <h2>出生資料</h2><p class="sub">資料目前只在此頁面暫存，不會傳送到伺服器或寫入資料庫。</p>
+    <section class="panel" id="calculator" aria-labelledby="birth-heading">
+      <h2 id="birth-heading">出生資料</h2><p class="sub">資料目前只在此頁面暫存，不會傳送到伺服器或寫入資料庫。</p>
       <form id="birth-form">
         <div class="field"><label for="birth-date">出生日期</label><input id="birth-date" type="date" min="1970-01-01" max="2026-12-31" required><div class="hint">請輸入出生地當地民用日期。</div></div>
         <fieldset style="border:0;padding:0;margin:0 0 16px"><legend class="legend">出生時間掌握程度</legend>
