@@ -100,8 +100,6 @@ HKO《2025 年天文年曆》、《2026 年天文年曆》及各月月曆所列�
 
 HKO 公布值精度為分鐘，因此本項驗收採用 60 秒容差。該容差只處理來源解析度，不是秒級準確度承諾，也不能取代更高精度的獨立天文資料驗證。
 
-### 6.2 HKO 2026 參考表
-
 以下兩表逐項轉錄 HKO 2025、2026 年曆及月曆所列時間；時間欄均為 HKT（UTC+8）。名稱及順序依本專案的 24 節氣定義表。
 
 ### 6.2 HKO 2025 參考表
@@ -165,11 +163,11 @@ HKO 公布值精度為分鐘，因此本項驗收採用 60 秒容差。該容差
 
 ### 6.4 驗證程序與結果
 
-驗證腳本：`scripts/validate_hko_2026.py`。
+驗證腳本：`scripts/validate_hko_solar_terms.py`。
 
 GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 
-成功執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48441654283
+成功執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48442083554
 
 本次執行結果：
 
