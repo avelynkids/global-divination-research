@@ -125,6 +125,39 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
     return solarTermChecksumPromise;
   }
 
+  function validationCoverageForYear(year) {
+    if (year >= 2012 && year <= 2026) {
+      return {
+        evidence_level:'official_minute_level_references',
+        year_range:'2012-2026',
+        unique_year_term_references:360,
+        sources:['Taipei City 2012','HKO 2013-2016','CWA 2017-2026'],
+        summary:'此出生年份位於 2012–2026 官方分鐘級參考範圍；比對採 60 秒來源解析度容差。結果仍屬候選計算，尚未完成正式資料授權與產品驗收。'
+      };
+    }
+    if (year >= 1970 && year <= 2011) {
+      return {
+        evidence_level:'official_date_only_references',
+        year_range:'1970-2011',
+        total_references:1008,
+        exact_date_matches:1007,
+        boundary_exceptions:[{
+          year:1979,
+          term_name:'大寒',
+          hko_date:'1979-01-21',
+          calculated_hkt:'1979-01-20T23:59:54.424439+08:00',
+          seconds_from_midnight:5.576
+        }],
+        summary:'此出生年份位於 HKO 日期級參考範圍（1970–2011）；全範圍 1,007/1,008 日期完全相符，1979 大寒有 1 項距午夜 5.576 秒的邊界例外。此範圍沒有逐年官方分鐘級時刻驗證，結果僅供研究候選。'
+      };
+    }
+    return {
+      evidence_level:'outside_initial_birth_scope',
+      year_range:'1970-2026',
+      summary:'此出生年份不在本版初始支援範圍（1970–2026）。'
+    };
+  }
+
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   }
@@ -281,10 +314,12 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
     document.getElementById('month-pillar-value').textContent = fullChart ? fullChart.monthPillar : (possibleYearMonth?.month_pillar || yearMonthPlaceholder);
     document.getElementById('day-pillar-value').textContent = fullChart ? fullChart.dayPillar : (partial.dayPillar || '待確認');
     document.getElementById('hour-pillar-value').textContent = fullChart ? fullChart.hourPillar : (partial.hourPillar || '待確認');
+    const validationCoverage = validationCoverageForYear(Number(dateText.slice(0,4)));
 
     currentCalculationRecord = {
       schema_version:'bazi-calculation-record-v1',
       record_status:'candidate_not_formally_accepted',
+      validation_coverage:validationCoverage,
       created_at_utc:new Date().toISOString(),
       input:{
         birth_date_local:dateText,
@@ -371,7 +406,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
         year_month_interval:yearMonthPossibilities,
         day_hour_precision:partial
       },
-      validation_note:'候選研究結果；不代表完整歷史官方逐年驗證、授權審查或正式產品驗收已完成。'
+      validation_note:'候選研究結果；證據層級依出生年份區間標示；不代表已完成商業授權或正式產品驗收。'
     };
     exportRecordButton.hidden = false;
 
@@ -381,6 +416,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
       const absolute = Math.abs(offset);
       const offsetText = 'UTC' + sign + String(Math.floor(absolute / 3600)).padStart(2,'0') + ':' + String(Math.floor((absolute % 3600) / 60)).padStart(2,'0') + (absolute % 60 ? ':' + String(absolute % 60).padStart(2,'0') : '');
       calculationNotice.innerHTML = '<strong>四柱候選計算完成（非正式驗收）</strong><br>' +
+        '證據層級：' + escapeHtml(validationCoverage.evidence_level) + '；' + escapeHtml(validationCoverage.summary) + '<br>' +
         '年柱、月柱依節氣瞬間判定；日柱依 CWA 2022《天文日曆》JDN 規則；時柱依五鼠遁。<br>' +
         '節氣資料：' + escapeHtml(solarTermDataset.ephemeris) + ' / ' + escapeHtml(solarTermDataset.calculation_library) + ' ' + escapeHtml(solarTermDataset.calculation_library_version) + '，' + solarTermDataset.event_count + ' 個事件；資料 SHA-256 ' + escapeHtml(solarTermChecksum.trim().split(/\s+/)[0]) + '。<br>' +
         '時區資料：IANA tzdb ' + escapeHtml(fullChart.timezoneDatabaseVersion) + '；資料 SHA-256 ' + escapeHtml(timezoneChecksum.trim().split(/\s+/)[0]) + '；UTC offset ' + offsetText + '；fold=' + fullChart.timezoneFold + '.<br>' +
@@ -390,6 +426,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
       summary.innerHTML =
         '<p><b>出生日期：</b>' + escapeHtml(dateText) + '</p>' +
         '<p><b>出生時間：</b>' + escapeHtml(timeText) + '</p>' +
+        '<p><b>證據層級：</b>' + escapeHtml(validationCoverage.evidence_level) + '</p>' +
         '<p><b>時間精確度：</b>' + escapeHtml(precisionText) + '</p>' +
         '<p><b>出生地：</b>' + escapeHtml(place) + '</p>' +
         '<p><b>IANA 時區：</b>' + escapeHtml(zone) + '</p>' +
@@ -416,6 +453,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
           ? '年柱／月柱存在多組可能值，不能任選其中一組。'
           : '此出生日期／時間區間沒有可用的有效當地時刻。';
       calculationNotice.innerHTML = '<strong>部分欄位計算（非正式驗收）</strong><br>' +
+        '證據層級：' + escapeHtml(validationCoverage.evidence_level) + '；' + escapeHtml(validationCoverage.summary) + '<br>' +
         escapeHtml(detail) + '<br>' + escapeHtml(possibilityText) + '<br>' +
         '節氣資料：' + escapeHtml(solarTermDataset.ephemeris) + ' / ' +
         escapeHtml(solarTermDataset.calculation_library) + ' ' +
