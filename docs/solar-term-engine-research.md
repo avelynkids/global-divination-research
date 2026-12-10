@@ -322,7 +322,7 @@ GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 - 2029 年以後的前瞻 ΔT／UTC 精度驗證，以及更遠歷史年份的時間尺度政策。
 - 跨世紀、不同年代的獨立天文資料抽樣；目前主要官方參考為 HKO、CWA 及臺北市政府資料。
 - 正式 `data/solar_terms.json` 的生成、版本化、審查與網站載入測試。
-- 瀏覽器 IANA 時區本地時間轉 UTC、正式節氣資料載入及出生資料表單端到端驗收；純計算函式 parity 已通過。
+- 正式核准節氣資料載入、完整出生資料表單端到端串接，以及約略／時辰／未知出生時間下四柱可確定欄位與可能值的完整分析；固定 tzdb 與精確時刻瀏覽器四柱純函式 parity 已通過。
 - HKO 資料正式產品使用授權審查，以及 CWA／臺北市資料的歸屬與重製條件審查。
 
 節氣計算在選定樣本中通過，不等於 1970–2026 每一年都已獲官方逐年驗證；也不等於完整四柱排盤已正式驗收。
@@ -369,8 +369,14 @@ HKO 1969 年公曆與農曆對照表列出 24 節氣日期，沒有交節時分�
 - scripts/validate_four_pillar_reference_case.py：以 2022 年真實節氣事件、CWA 日干支參考及臺北時區驗證一個完整四柱案例。
 - scripts/validate_2022_month_boundary_transitions.py：驗證 2022 年十二個節月交界的前後瞬間年柱／月柱切換。
 - web/pillar-utils.mjs：瀏覽器日柱、時柱及 year/month pure functions。
+- web/timezone-utils.mjs：使用固定 TZif 轉換表將本地民用時間轉 UTC，不依賴瀏覽器 Intl／作業系統時區版本。
+- web/bazi-engine.mjs：精確出生時間下的瀏覽器四柱整合函式。
+- web/tzdb-2026f.json：IANA tzdb 2026f，486 個時區、19,648 個 transition records，支援 1970–2026 出生年份及必要 UTC 邊界緩衝。
 - scripts/export_browser_pillar_parity_cases.py、scripts/validate_browser_pillar_parity.mjs：日柱／時柱 Python-to-JavaScript 對照。
 - scripts/export_browser_year_month_parity_cases.py、scripts/validate_browser_year_month_parity.mjs：年柱／月柱 Python-to-JavaScript 對照。
+- scripts/generate_browser_tzdb.py、scripts/validate_browser_tzdb.py：由系統 TZif 生成並驗證固定版本瀏覽器時區表。
+- scripts/export_browser_timezone_parity_cases.py、scripts/validate_browser_timezone_parity.mjs：IANA 時區轉換、DST gap/fold Python-to-JavaScript 對照。
+- scripts/export_browser_full_chart_parity_cases.py、scripts/validate_browser_full_chart_parity.mjs：精確時刻完整四柱 Python-to-JavaScript 對照。
 - tests/test_solar_terms.py：合成角度函式的 24 節氣及根求解測試。
 - tests/test_calendar_pillars.py：年柱、月柱及立春邊界測試。
 - tests/test_birth_time.py：時區及 DST 歧義測試。
@@ -378,9 +384,11 @@ HKO 1969 年公曆與農曆對照表列出 24 節氣日期，沒有交節時分�
 
 ### 7.1 Python／瀏覽器純計算函式一致性
 
-CI 已完成兩組跨執行環境對照：日柱／時柱 9 個公曆日期、120 組日干×時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例；年柱／月柱 26 個 UTC 時點，包含 2022 年十二個節交界前 1 秒及交節瞬間。所有結果及邊界追蹤均與 Python 引擎一致。
+CI 已完成跨執行環境對照：日柱／時柱 9 個公曆日期、120 組日干×時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例；年柱／月柱 26 個 UTC 時點，包含 2022 年十二個節交界前 1 秒及交節瞬間；IANA 時區轉換 9 個有效案例及 4 個 gap/fold 案例；精確時刻完整四柱 7 個案例。所有結果及邊界追蹤均與 Python 引擎一致。
 
-此項只證明純計算函式在相同標準化輸入下的 parity。瀏覽器尚未完成 IANA 時區本地時間轉 UTC、正式節氣資料載入、完整表單端到端串接；因此不得宣稱整個瀏覽器排盤流程已驗收。
+瀏覽器使用固定 IANA tzdb 2026f transition table（486 個時區、19,648 個轉換節點），生成器讀取系統 TZif 並驗證版本。執行時不呼叫 `Intl.DateTimeFormat` 或使用瀏覽器主機的 tzdb，因此在同一資料版本下，local-to-UTC、DST gap/fold 判定可重現。輸出保留 tzdb 版本、UTC offset 與 fold。
+
+此項已涵蓋固定 tzdb 下的 local-to-UTC 與精確時刻四柱純計算 parity，但尚未完成正式核准節氣資料載入、完整表單端到端串接、約略出生時間的四柱可能值分析；因此不得宣稱整個網站排盤流程已驗收。
 
 ## 8. 尚未完成的驗收項目
 
