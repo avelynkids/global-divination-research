@@ -100,7 +100,8 @@ export function monthPillarForYearStemAndBranch(yearStem, monthBranch) {
   return HEAVENLY_STEMS[(HEAVENLY_STEMS.indexOf(yinStem) + offset) % 10] + monthBranch;
 }
 
-function parseUtcMicroseconds(value) {
+export function utcInstantToEpochMicroseconds(value) {
+  if (typeof value === "bigint") return value;
   if (value instanceof Date) {
     const milliseconds = value.getTime();
     if (!Number.isFinite(milliseconds)) throw new TypeError("instantUtc must be a valid UTC instant");
@@ -115,13 +116,13 @@ function parseUtcMicroseconds(value) {
 }
 
 export function yearMonthPillarsAt(instantUtc, solarTermEvents) {
-  const target = parseUtcMicroseconds(instantUtc);
+  const target = utcInstantToEpochMicroseconds(instantUtc);
   if (!Array.isArray(solarTermEvents)) throw new TypeError("solarTermEvents must be an array");
   let precedingLichun = null;
   let precedingJie = null;
   for (const event of solarTermEvents) {
     let eventTime;
-    try { eventTime = parseUtcMicroseconds(event.instant_utc); }
+    try { eventTime = utcInstantToEpochMicroseconds(event.instant_utc); }
     catch { continue; }
     if (eventTime > target) continue;
     if (event.term_name === "立春" && (!precedingLichun || eventTime > precedingLichun.time)) {
