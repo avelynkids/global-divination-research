@@ -49,6 +49,7 @@
         <div id="branch-field" class="field hidden"><label for="birth-branch">出生時辰</label><select id="birth-branch"><option value="">請選擇時辰</option><option>子時</option><option>丑時</option><option>寅時</option><option>卯時</option><option>辰時</option><option>巳時</option><option>午時</option><option>未時</option><option>申時</option><option>酉時</option><option>戌時</option><option>亥時</option></select><div class="hint">第一版採子正換日：23:00–23:59 為晚子時，日柱仍屬當日；00:00 起換日。</div></div>
         <div class="field"><label for="birth-place">出生地</label><input id="birth-place" type="text" placeholder="例如：台灣台北市" required><div class="hint">目前只記錄地點文字，尚未自動轉換經緯度。</div></div>
         <div class="field"><label for="timezone">出生地時區</label><select id="timezone"><option value="Asia/Taipei" selected>台灣時間 UTC+8（Asia/Taipei）</option><option value="Asia/Hong_Kong">香港時間 UTC+8（Asia/Hong_Kong）</option><option value="Asia/Shanghai">中國標準時間 UTC+8（Asia/Shanghai）</option><option value="Asia/Tokyo">日本時間 UTC+9（Asia/Tokyo）</option><option value="UTC">UTC</option><option value="America/Los_Angeles">美國洛杉磯（America/Los_Angeles）</option><option value="America/New_York">美國紐約（America/New_York）</option><option value="Europe/London">英國倫敦（Europe/London）</option><option value="other">其他／尚未設定</option></select><div class="hint">時區資料會影響出生時刻標準化；夏令時間及歷史時區仍須由計算引擎處理。</div></div>
+        <div id="timezone-custom-field" class="field hidden"><label for="timezone-custom">IANA 時區識別碼</label><input id="timezone-custom" type="text" placeholder="例如：Europe/Paris"><div class="hint">請輸入 IANA 時區名稱；系統不會依出生地文字自行猜測時區。</div></div>
         <button class="btn" type="submit">建立排盤資料</button>
       </form>
     </section>
@@ -74,6 +75,9 @@
   const uncertainty = document.getElementById('uncertainty');
   const branchSelect = document.getElementById('birth-branch');
   const uncertaintyField = document.getElementById('uncertainty-field');
+  const timezoneSelect = document.getElementById('timezone');
+  const timezoneCustomField = document.getElementById('timezone-custom-field');
+  const timezoneCustomInput = document.getElementById('timezone-custom');
 
   function gregorianJdn(year, month, day) {
     const a = Math.floor((14 - month) / 12);
@@ -135,6 +139,14 @@
     branchSelect.required = p === 'branch';
     uncertaintyField.classList.toggle('hidden', p !== 'approximate');
   }
+  function syncTimezone() {
+    const custom = timezoneSelect.value === 'other';
+    timezoneCustomField.classList.toggle('hidden', !custom);
+    timezoneCustomInput.required = custom;
+  }
+  timezoneSelect.addEventListener('change', syncTimezone);
+  syncTimezone();
+
   precision.forEach(x => x.addEventListener('change', syncPrecision));
   syncPrecision();
   form.addEventListener('submit', event => {
@@ -143,7 +155,15 @@
     const p = precision.find(x => x.checked).value;
     const date = document.getElementById('birth-date').value;
     const place = document.getElementById('birth-place').value.trim();
-    const zone = document.getElementById('timezone').value;
+    const zone = timezoneSelect.value === 'other' ? timezoneCustomInput.value.trim() : timezoneSelect.value;
+    try {
+      new Intl.DateTimeFormat('en-US', {timeZone: zone}).format(new Date());
+      timezoneCustomInput.setCustomValidity('');
+    } catch {
+      timezoneCustomInput.setCustomValidity('請輸入有效的 IANA 時區識別碼。');
+      timezoneCustomInput.reportValidity();
+      return;
+    }
     const timeText = p === 'unknown' ? '未知' : p === 'branch' ? branchSelect.value : timeInput.value;
     const precisionText = {exact:'確切時間', approximate:'約略時間（±'+(uncertainty.value === 'unknown' ? '不確定' : uncertainty.value+' 分鐘')+'）', branch:'只知道時辰', unknown:'出生時間不詳'}[p];
     document.getElementById('empty-state').classList.add('hidden');
