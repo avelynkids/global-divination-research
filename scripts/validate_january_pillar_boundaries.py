@@ -22,8 +22,8 @@ def main():
     args = parser.parse_args()
 
     cases = [
-        (datetime(1969, 12, 31, 16, 0, tzinfo=timezone.utc), args.events_1969, ("己酉", "丙子"), "1970-01-01 UTC"),
-        (datetime(2012, 12, 31, 16, 0, tzinfo=timezone.utc), args.events_2012, ("壬辰", "壬子"), "2013-01-01 UTC"),
+        (datetime(1969, 12, 31, 16, 0, tzinfo=timezone.utc), args.events_1969, ("己酉", "丙子"), "1970-01-01 00:00 Asia/Taipei"),
+        (datetime(2012, 12, 31, 16, 0, tzinfo=timezone.utc), args.events_2012, ("壬辰", "壬子"), "2013-01-01 00:00 Asia/Taipei"),
     ]
     for instant, dataset, expected, label in cases:
         events = load_solar_term_events(dataset)
