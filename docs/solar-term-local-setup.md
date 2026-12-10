@@ -6,7 +6,7 @@
 2. 在專案根目錄執行 python -m pip install -r requirements.txt（目前固定 Skyfield 1.55）。
 3. 從 NASA/JPL 官方星曆目錄下載 de442s.bsp（約 32 MB）：https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442s.bsp
 4. 將檔案放在本機路徑，例如 ./ephemeris/de442s.bsp（不要把大型 BSP 檔提交到 GitHub）。
-5. 先產生相鄰兩年資料（測試跨年時需要前一年的立春及大雪事件）：python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de442s.bsp --start-year 2025 --end-year 2026
+5. 先產生目標年份及前一個完整曆年資料（年初排盤需要前一年的立春與大雪）（測試跨年時需要前一年的立春及大雪事件）：python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de442s.bsp --start-year 2024 --end-year 2026
 6. 單年測試及官方資料核對通過後，再產生完整星曆計算範圍：python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de442s.bsp --start-year 1850 --end-year 2149 --output data/solar_terms.json
 7. 執行測試：python -m unittest discover -s tests -v
 
