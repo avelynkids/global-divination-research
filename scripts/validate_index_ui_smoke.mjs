@@ -74,7 +74,12 @@ globalThis.fetch = async url => {
   const relative = String(url).replace(/^\.\//, "");
   const file = path.join(root, relative);
   if (!fs.existsSync(file)) return {ok:false,status:404,json:async()=>({})};
-  return {ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(file,"utf8"))};
+  return {
+    ok:true,
+    status:200,
+    json:async()=>JSON.parse(fs.readFileSync(file,"utf8")),
+    text:async()=>fs.readFileSync(file,"utf8")
+  };
 };
 
 function setPrecision(value) {
