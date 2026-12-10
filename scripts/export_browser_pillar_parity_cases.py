@@ -32,6 +32,9 @@ payload = {
     "clock_branches": [
         {"time": time(hour, minute).strftime("%H:%M"), "expected": branch_for_local_time(time(hour, minute))}
         for hour in range(24) for minute in (0, 59)
+    ] + [
+        {"time": clock_time.strftime("%H:%M:%S"), "expected": branch_for_local_time(clock_time)}
+        for clock_time in (time(0,59,59), time(1,0,0), time(22,59,59), time(23,0,0))
     ],
 }
 print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
