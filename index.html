@@ -61,6 +61,7 @@
         <div class="pillars"><div class="pillar"><span>年柱</span><b id="year-pillar-value">待確認</b></div><div class="pillar"><span>月柱</span><b id="month-pillar-value">待確認</b></div><div class="pillar"><span>日柱</span><b id="day-pillar-value">待算</b></div><div class="pillar"><span>時柱</span><b id="hour-pillar-value">待算</b></div></div>
         <div class="notice" id="calculation-notice"><strong>研究候選結果</strong><br>正式驗收尚未完成。候選資料不等於正式網站計算結果。</div>
         <div id="summary" class="summary"></div>
+        <button class="btn" id="export-record" type="button" hidden>匯出計算紀錄 JSON</button>
       </div>
     </section>
   </div>
@@ -88,6 +89,8 @@ import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/b
   const resultState = document.getElementById('result-state');
   const calculationNotice = document.getElementById('calculation-notice');
   const summary = document.getElementById('summary');
+  const exportRecordButton = document.getElementById('export-record');
+  let currentCalculationRecord = null;
 
   function loadJson(url) {
     return fetch(url).then(response => {
@@ -145,6 +148,8 @@ import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/b
     timezoneCustomInput.required = custom;
   }
   function showError(message) {
+    currentCalculationRecord = null;
+    exportRecordButton.hidden = true;
     emptyState.classList.add('hidden');
     resultState.classList.remove('hidden');
     ['year-pillar-value','month-pillar-value','day-pillar-value','hour-pillar-value'].forEach(id => {
@@ -160,6 +165,18 @@ import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/b
     element.addEventListener('change', resetFoldChoice);
   });
   foldSelect.addEventListener('change', () => foldSelect.setCustomValidity(''));
+  exportRecordButton.addEventListener('click', () => {
+    if (!currentCalculationRecord) return;
+    const blob = new Blob([JSON.stringify(currentCalculationRecord, null, 2)], {type:'application/json'});
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = 'bazi-calculation-record-' + currentCalculationRecord.input.birth_date_local + '.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(objectUrl);
+  });
   syncTimezone();
   syncPrecision();
 
@@ -264,6 +281,72 @@ import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/b
     document.getElementById('month-pillar-value').textContent = fullChart ? fullChart.monthPillar : (possibleYearMonth?.month_pillar || yearMonthPlaceholder);
     document.getElementById('day-pillar-value').textContent = fullChart ? fullChart.dayPillar : (partial.dayPillar || '待確認');
     document.getElementById('hour-pillar-value').textContent = fullChart ? fullChart.hourPillar : (partial.hourPillar || '待確認');
+
+    currentCalculationRecord = {
+      schema_version:'bazi-calculation-record-v1',
+      record_status:'candidate_not_formally_accepted',
+      created_at_utc:new Date().toISOString(),
+      input:{
+        birth_date_local:dateText,
+        birth_time_input:timeText,
+        time_precision:selectedPrecision,
+        uncertainty_minutes:selectedPrecision === 'approximate'
+          ? (uncertainty.value === 'unknown' ? null : Number(uncertainty.value))
+          : null,
+        earthly_branch:selectedPrecision === 'branch' ? branchSelect.value.replace('時','') : null,
+        birthplace_text:place,
+        iana_timezone:zone,
+        geographic_coordinates:null,
+        geographic_coordinates_note:'未進行地理編碼；本版以使用者選定的 IANA 民用時區轉換時間，未使用座標進行真太陽時校正。'
+      },
+      normalized_time:fullChart ? {
+        local:fullChart.birthTimeLocal,
+        utc:fullChart.birthTimeUtc,
+        utc_offset_seconds:fullChart.utcOffsetSeconds,
+        timezone_fold:fullChart.timezoneFold,
+        timezone_database_version:fullChart.timezoneDatabaseVersion
+      } : {
+        local_intervals:yearMonthPossibilities.intervals_local,
+        timezone_database_version:yearMonthPossibilities.timezone_database_version
+      },
+      system:{
+        school:'子平真詮核心版本（專案規格）',
+        rule_set_version:'zi_ping_core_v1',
+        engine_version:'bazi-engine-v1',
+        day_boundary_rule:'zi_zheng',
+        year_boundary_rule:'立春交節瞬間（含）',
+        month_boundary_rule:'十二節實際交節瞬間（含）',
+        month_stem_rule:'五虎遁'
+      },
+      data_provenance:{
+        solar_term_dataset_version:solarTermDataset.dataset_version,
+        solar_term_ephemeris:solarTermDataset.ephemeris,
+        ephemeris_sha256:solarTermDataset.ephemeris_sha256,
+        calculation_library:solarTermDataset.calculation_library,
+        calculation_library_version:solarTermDataset.calculation_library_version,
+        time_scale_policy:solarTermDataset.time_scale_policy,
+        coordinate_convention:solarTermDataset.coordinate_convention,
+        solar_term_dataset_sha256:solarTermChecksum.trim().split(/\\s+/)[0],
+        timezone_database_version:timezoneDatabase.tzdb_version,
+        timezone_database_sha256:timezoneChecksum.trim().split(/\\s+/)[0]
+      },
+      result:fullChart ? {
+        year_pillar:fullChart.yearPillar,
+        month_pillar:fullChart.monthPillar,
+        day_pillar:fullChart.dayPillar,
+        hour_pillar:fullChart.hourPillar,
+        year_boundary:{term:fullChart.yearBoundaryTerm,instant_utc:fullChart.yearBoundaryUtc},
+        month_boundary:{term:fullChart.monthBoundaryTerm,instant_utc:fullChart.monthBoundaryUtc},
+        calculation_status:fullChart.calculationStatus
+      } : {
+        day_pillar:partial.dayPillar || null,
+        hour_pillar:partial.hourPillar || null,
+        year_month_possibilities:yearMonthPossibilities,
+        day_hour_precision_result:partial
+      },
+      validation_note:'候選研究結果；不代表完整歷史官方逐年驗證、授權審查或正式產品驗收已完成。'
+    };
+    exportRecordButton.hidden = false;
 
     if (fullChart) {
       const offset = fullChart.utcOffsetSeconds;
