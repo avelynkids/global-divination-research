@@ -21,6 +21,23 @@ class HourPillarTests(unittest.TestCase):
         self.assertEqual(hour_pillar("甲", "丑"), "乙丑")
         self.assertEqual(hour_pillar("丙", "午"), "甲午")
 
+    def test_all_day_stems_advance_through_all_twelve_hour_branches(self):
+        stems = "甲乙丙丁戊己庚辛壬癸"
+        branches = "子丑寅卯辰巳午未申酉戌亥"
+        zi_starts = {
+            "甲": "甲", "己": "甲",
+            "乙": "丙", "庚": "丙",
+            "丙": "戊", "辛": "戊",
+            "丁": "庚", "壬": "庚",
+            "戊": "壬", "癸": "壬",
+        }
+        for day_stem, first_hour_stem in zi_starts.items():
+            start_index = stems.index(first_hour_stem)
+            for branch_index, branch in enumerate(branches):
+                expected = stems[(start_index + branch_index) % 10] + branch
+                with self.subTest(day_stem=day_stem, branch=branch):
+                    self.assertEqual(hour_pillar(day_stem, branch), expected)
+
     def test_clock_time_to_branch_boundaries(self):
         cases = [
             (time(0, 59), "子"), (time(1, 0), "丑"),
