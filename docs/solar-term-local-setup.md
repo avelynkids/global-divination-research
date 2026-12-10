@@ -1,13 +1,59 @@
 # 節氣引擎本機執行方式
 
-本專案不會自動下載第三方天文資料。以下套件及星曆均免費，但需要自行下載一次。
+本專案的節氣計算在本機執行，不需付費 API、雲端服務或常駐伺服器。以下流程區分「多年度驗證樣本」、「初始出生範圍候選資料」與「正式資料集」；三者不可混為一談。
+
+## 1. 環境準備
 
 1. 安裝 Python 3.10+。
-2. 在專案根目錄執行 python -m pip install -r requirements.txt（目前固定 Skyfield 1.55）。
-3. 從 NASA/JPL 官方星曆目錄下載 de442s.bsp（約 32 MB）：https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442s.bsp
-4. 將檔案放在本機路徑，例如 ./ephemeris/de442s.bsp（不要把大型 BSP 檔提交到 GitHub）。
-5. 本次多年度驗證範圍為 2013–2026；正式出生日期支援範圍仍需另行驗證並包含首年之前的立春、大雪前置事件：python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de442s.bsp --start-year 2013 --end-year 2026
-6. 單年測試及官方資料核對通過後，再產生完整星曆計算範圍：python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de442s.bsp --start-year 1850 --end-year 2149 --output data/solar_terms.json
-7. 執行測試：python -m unittest discover -s tests -v
+2. 在專案根目錄執行 `python -m pip install -r requirements.txt`（目前固定 Skyfield 1.55）。
+3. 從 NASA/JPL 官方星曆目錄下載 `de442s.bsp`（約 32 MB）：https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442s.bsp
+4. 將檔案放在本機路徑，例如 `./ephemeris/de442s.bsp`；不要把大型 BSP 檔提交到 GitHub。
 
-DE442s 約 32 MB；完整事件 JSON 預計遠小於星曆檔。1850 年立春之前的出生日期需要 1849 年的前置節氣，而 DE442s 覆蓋不足以生成該年完整資料，因此此資料集不承諾 1850 年立春前的完整四柱。下載和計算皆在本機完成，不需付費 API、雲端服務或常駐伺服器。
+## 2. 產生多年度驗證樣本
+
+目前官方分鐘級交叉驗證範圍為 2013–2016、2024–2028 九個選取年度。研究工作流程會連續生成 2013–2028 全部年度，以便檢查年度資料結構及跨年事件：
+
+```bash
+python scripts/generate_solar_terms.py \
+  --ephemeris ./ephemeris/de442s.bsp \
+  --start-year 2013 --end-year 2028 \
+  --output /tmp/solar_terms_2013_2028.json
+
+python scripts/validate_hko_solar_terms.py /tmp/solar_terms_2013_2028.json
+```
+
+這份樣本不是完整的 1970–2026 歷史驗收，也不代表 2017–2023 已逐年通過官方比對。
+
+## 3. 產生初始出生範圍候選資料
+
+初始網站出生年份目標為 1970–2026。為計算 1970 年年初的年柱、月柱，資料還需要包含 1969 年的前置節氣。因此候選資料的生成範圍為 1969–2026：
+
+```bash
+python scripts/generate_solar_terms.py \
+  --ephemeris ./ephemeris/de442s.bsp \
+  --start-year 1969 --end-year 2026 \
+  --output /tmp/solar_terms_candidate_1969_2026.json
+```
+
+目前 CI 已確認候選檔包含 1,392 個事件（58 年 × 24）。這只代表結構完整及可重現生成；1969–2012 的節氣尚未完成逐年官方交叉驗證，候選檔不得直接作為公開網站的正式排盤資料。
+
+## 4. 執行測試
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+目前 Python 單元測試 40 項通過。多年度官方驗證及單元測試的成功紀錄請見 README 所連結的 GitHub Actions。
+
+## 5. 正式資料集尚未核准
+
+目前不要將候選 JSON 複製或改名為 `data/solar_terms.json`，也不要讓公開網站載入候選資料。正式資料集仍須完成：
+
+- 1970–2026 初始出生範圍的歷史年度抽樣與邊界驗證，尤其 1969 年前置立春、大雪。
+- 2017–2023 的 HKO 或其他合格官方來源交叉驗證。
+- ΔT、UTC、閏秒及遠期時間尺度政策審查。
+- HKO、CWA 等資料來源的授權與使用條款審查。
+- Python 與瀏覽器 JavaScript 計算結果的一致性測試。
+- 年柱、月柱及四柱整合測試與正式驗收。
+
+DE442s 的星曆覆蓋範圍不等於 UTC 時刻精度已在整段範圍驗證。1850 年立春之前的出生日期需要 1849 年前置節氣；現有資料生成政策不承諾該邊界的完整四柱。
