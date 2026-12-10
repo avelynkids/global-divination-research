@@ -1,4 +1,8 @@
 name: Validate DE442s solar terms
+concurrency:
+  group: solar-term-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 
 on:
   workflow_dispatch:
