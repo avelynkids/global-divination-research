@@ -367,6 +367,7 @@ HKO 1969 年公曆與農曆對照表列出 24 節氣日期，沒有交節時分�
 - scripts/validate_hko_solar_term_dates.py：HKO 1969 年日期級節氣比對，使用 IANA 歷史時區。
 - scripts/validate_january_pillar_boundaries.py：以實際 1969／2012 年星曆事件驗證 1970／2013 年 1 月前置節氣排柱。
 - scripts/validate_four_pillar_reference_case.py：以 2022 年真實節氣事件、CWA 日干支參考及臺北時區驗證一個完整四柱案例。
+- scripts/validate_2022_month_boundary_transitions.py：驗證 2022 年十二個節月交界的前後瞬間年柱／月柱切換。
 - tests/test_solar_terms.py：合成角度函式的 24 節氣及根求解測試。
 - tests/test_calendar_pillars.py：年柱、月柱及立春邊界測試。
 - tests/test_birth_time.py：時區及 DST 歧義測試。
