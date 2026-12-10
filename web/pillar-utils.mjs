@@ -33,12 +33,19 @@ export function calculateDayPillar(dateText) {
   return HEAVENLY_STEMS[index % 10] + EARTHLY_BRANCHES[index % 12];
 }
 
-export function hourBranchFromTime(timeText) {
-  const match = /^(\d{2}):(\d{2})$/.exec(timeText || "");
-  if (!match) throw new TypeError("timeText must use HH:mm");
+function parseClockMinutes(timeText) {
+  const match = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(timeText || "");
+  if (!match) throw new TypeError("timeText must use HH:mm[:ss]");
   const hour = Number(match[1]);
   const minute = Number(match[2]);
-  if (hour > 23 || minute > 59) throw new RangeError("Invalid local clock time");
+  const second = Number(match[3] || 0);
+  if (hour > 23 || minute > 59 || second > 59) throw new RangeError("Invalid local clock time");
+  return hour * 60 + minute + second / 60;
+}
+
+export function hourBranchFromTime(timeText) {
+  const totalMinutes = parseClockMinutes(timeText);
+  const hour = Math.floor(totalMinutes / 60);
   if (hour === 23 || hour === 0) return "子";
   return EARTHLY_BRANCHES[Math.floor((hour + 1) / 2) % 12];
 }
@@ -52,21 +59,19 @@ export function calculateHourPillar(dayPillar, branch) {
 
 export function approximateRangeCrossesMidnight(timeText, uncertaintyValue) {
   if (uncertaintyValue === "unknown") return true;
-  const [hours, minutes] = timeText.split(":").map(Number);
-  const center = hours * 60 + minutes;
+  const center = parseClockMinutes(timeText);
   const error = Number(uncertaintyValue);
   return center - error < 0 || center + error >= 1440;
 }
 
 export function approximateRangeCrossesHourBoundary(timeText, uncertaintyValue) {
   if (uncertaintyValue === "unknown") return true;
-  const [hours, minutes] = timeText.split(":").map(Number);
-  const center = hours * 60 + minutes;
+  const center = parseClockMinutes(timeText);
   const error = Number(uncertaintyValue);
   const lower = center - error;
   const upper = center + error;
   const boundaries = [60,180,300,420,540,660,780,900,1020,1140,1260,1380,1440];
-  return boundaries.some(boundary => lower <= boundary && boundary <= upper);
+  return boundaries.some(boundary => lower < boundary && boundary <= upper);
 }
 
 
@@ -95,15 +100,30 @@ export function monthPillarForYearStemAndBranch(yearStem, monthBranch) {
   return HEAVENLY_STEMS[(HEAVENLY_STEMS.indexOf(yinStem) + offset) % 10] + monthBranch;
 }
 
+function parseUtcMicroseconds(value) {
+  if (value instanceof Date) {
+    const milliseconds = value.getTime();
+    if (!Number.isFinite(milliseconds)) throw new TypeError("instantUtc must be a valid UTC instant");
+    return BigInt(milliseconds) * 1000n;
+  }
+  const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d+))?(Z|[+-]\d{2}:\d{2})$/.exec(value || "");
+  if (!match) throw new TypeError("instantUtc must be an ISO-8601 UTC instant");
+  const milliseconds = Date.parse(match[1] + match[3]);
+  if (!Number.isFinite(milliseconds)) throw new TypeError("instantUtc must be a valid UTC instant");
+  const fraction = (match[2] || "").padEnd(6, "0").slice(0, 6);
+  return BigInt(milliseconds) * 1000n + BigInt(fraction || "0");
+}
+
 export function yearMonthPillarsAt(instantUtc, solarTermEvents) {
-  const target = instantUtc instanceof Date ? instantUtc.getTime() : Date.parse(instantUtc);
-  if (!Number.isFinite(target)) throw new TypeError("instantUtc must be a valid UTC instant");
+  const target = parseUtcMicroseconds(instantUtc);
   if (!Array.isArray(solarTermEvents)) throw new TypeError("solarTermEvents must be an array");
   let precedingLichun = null;
   let precedingJie = null;
   for (const event of solarTermEvents) {
-    const eventTime = Date.parse(event.instant_utc);
-    if (!Number.isFinite(eventTime) || eventTime > target) continue;
+    let eventTime;
+    try { eventTime = parseUtcMicroseconds(event.instant_utc); }
+    catch { continue; }
+    if (eventTime > target) continue;
     if (event.term_name === "立春" && (!precedingLichun || eventTime > precedingLichun.time)) {
       precedingLichun = {event, time:eventTime};
     }
@@ -114,7 +134,7 @@ export function yearMonthPillarsAt(instantUtc, solarTermEvents) {
   }
   if (!precedingLichun) throw new RangeError("Solar-term data does not include the preceding 立春");
   if (!precedingJie) throw new RangeError("Solar-term data does not include the preceding month-boundary 節");
-  const cycleYear = new Date(precedingLichun.time).getUTCFullYear();
+  const cycleYear = new Date(Number(precedingLichun.time / 1000n)).getUTCFullYear();
   const yearPillar = sexagenaryYearPillar(cycleYear);
   const monthBranch = JIE_TO_MONTH_BRANCH[precedingJie.event.term_name];
   const monthPillar = monthPillarForYearStemAndBranch(yearPillar[0], monthBranch);
@@ -123,8 +143,8 @@ export function yearMonthPillarsAt(instantUtc, solarTermEvents) {
     monthPillar,
     yearBoundaryTerm:"立春",
     monthBoundaryTerm:precedingJie.event.term_name,
-    yearBoundaryUtc:new Date(precedingLichun.time).toISOString(),
-    monthBoundaryUtc:new Date(precedingJie.time).toISOString()
+    yearBoundaryUtc:precedingLichun.event.instant_utc,
+    monthBoundaryUtc:precedingJie.event.instant_utc
   };
 }
 
