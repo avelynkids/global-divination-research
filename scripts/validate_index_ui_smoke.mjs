@@ -128,7 +128,8 @@ try {
   await submit();
   assert.equal(elements["day-pillar-value"].textContent, "丙申");
   assert.equal(elements["hour-pillar-value"].textContent, "戊子");
-  assert.equal(elements["year-pillar-value"].textContent, "待確認");
+  assert.equal(elements["year-pillar-value"].textContent, "壬寅");
+  assert.equal(elements["month-pillar-value"].textContent, "庚戌");
 
   setPrecision("approximate");
   elements["birth-time"].value = "23:30";
@@ -136,13 +137,30 @@ try {
   await submit();
   assert.equal(elements["day-pillar-value"].textContent, "待確認");
   assert.equal(elements["hour-pillar-value"].textContent, "待確認");
+  assert.equal(elements["year-pillar-value"].textContent, "壬寅");
+  assert.equal(elements["month-pillar-value"].textContent, "庚戌");
 
   setPrecision("unknown");
   await submit();
   assert.equal(elements["day-pillar-value"].textContent, "丙申");
   assert.equal(elements["hour-pillar-value"].textContent, "待確認");
+  assert.equal(elements["year-pillar-value"].textContent, "壬寅");
+  assert.equal(elements["month-pillar-value"].textContent, "庚戌");
 
-  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only Zi, approximate midnight, and unknown time.");
+  elements["birth-date"].value = "2022-03-05";
+  await submit();
+  assert.equal(elements["year-pillar-value"].textContent, "多種可能");
+  assert.equal(elements["month-pillar-value"].textContent, "多種可能");
+  assert.match(elements["calculation-notice"].innerHTML, /存在多組可能值/);
+  assert.match(elements["calculation-notice"].innerHTML, /驚蟄/);
+
+  setPrecision("branch");
+  elements["birth-branch"].value = "亥時";
+  await submit();
+  assert.equal(elements["year-pillar-value"].textContent, "多種可能");
+  assert.equal(elements["month-pillar-value"].textContent, "多種可能");
+
+  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, and jie-boundary ambiguity.");
 } finally {
   fs.unlinkSync(tempModule);
 }
