@@ -24,13 +24,15 @@ jobs:
       - name: Validate browser prototype JavaScript syntax
         run: |
           python - <<'PY'
-          import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html, flags=re.S)
-          if len(scripts) != 1:
-              raise SystemExit(f"Expected one inline script, found {len(scripts)}")
-          Path("/tmp/index-inline.mjs").write_text(scripts[0], encoding="utf-8")
+          start_marker = '<script type="module">'
+          end_marker = '</script>'
+          if html.count(start_marker) != 1 or html.count(end_marker) != 1:
+              raise SystemExit("Expected one module script in index.html")
+          start = html.index(start_marker) + len(start_marker)
+          end = html.index(end_marker, start)
+          Path("/tmp/index-inline.mjs").write_text(html[start:end], encoding="utf-8")
           PY
           node --check /tmp/index-inline.mjs
       - name: Validate browser day/hour parity against Python engine
