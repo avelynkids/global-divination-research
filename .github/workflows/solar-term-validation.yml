@@ -85,11 +85,20 @@ jobs:
             --output /tmp/solar_terms_1969.json
       - name: Validate 1969 HKO date-only references
         run: python scripts/validate_hko_solar_term_dates.py /tmp/solar_terms_1969.json
+      - name: Extract HKO historical date references (1970-2011) if fixture is missing
+        if: hashFiles('tests/fixtures/hko_solar_term_dates_1970_2011.csv') == ''
+        run: >-
+          python scripts/extract_hko_historical_solar_term_dates.py
+          --output /tmp/hko_solar_term_dates_1970_2011.csv
+      - name: Install HKO historical reference fixture if missing
+        if: hashFiles('tests/fixtures/hko_solar_term_dates_1970_2011.csv') == ''
+        run: cp /tmp/hko_solar_term_dates_1970_2011.csv tests/fixtures/hko_solar_term_dates_1970_2011.csv
       - name: Validate HKO historical solar-term dates (1970-2011)
         run: >-
           python scripts/validate_hko_historical_solar_term_dates.py
           data/candidate/solar_terms_1969_2026.json
-          --output /tmp/hko_solar_term_dates_1970_2011.csv
+          --references tests/fixtures/hko_solar_term_dates_1970_2011.csv
+          --output /tmp/hko_solar_term_dates_1970_2011_validation.csv
       - name: Generate 2012 prehistory solar terms
         run: |
           python scripts/generate_solar_terms.py \
@@ -177,14 +186,12 @@ jobs:
         if: github.ref_name == 'fix/solar-term-hko-24-validation'
         run: |
           sha256sum web/tzdb-2026f.json > web/tzdb-2026f.json.sha256
-          cp /tmp/hko_solar_term_dates_1970_2011.csv tests/fixtures/hko_solar_term_dates_1970_2011.csv
-          git add tests/fixtures/hko_solar_term_dates_1970_2011.csv
           sha256sum data/candidate/solar_terms_1969_2026.json > data/candidate/solar_terms_1969_2026.json.sha256
           git add web/tzdb-2026f.json.sha256 data/candidate/solar_terms_1969_2026.json.sha256
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Add SHA-256 manifests for browser calculation data"
+            git commit -m "Add historical HKO date references and SHA-256 manifests"
             git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push origin "HEAD:${BRANCH}"
           fi
         env:
