@@ -37,7 +37,7 @@ jobs:
             --ephemeris ephemeris/de442s.bsp \
             --start-year 2013 --end-year 2028 \
             --output /tmp/solar_terms.json
-      - name: Compare 192 HKO annual references plus 2 HKO 2024 prehistory boundaries
+      - name: Compare 216 HKO annual references (2013-2016 and 2024-2028)
         run: python scripts/validate_hko_solar_terms.py /tmp/solar_terms.json
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
