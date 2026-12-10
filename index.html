@@ -246,9 +246,7 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
         '<p><b>規則版本：</b>zi_ping_core_v1 / zi_zheng；計算狀態：' + escapeHtml(fullChart.calculationStatus) + '</p>';
     } else {
       let detail = '出生時間不精確，年柱與月柱暫不計算，以避免無法確認節氣交界前後。';
-      if (partial.branchCrossesDayBoundary) {
-        detail = '只知道子時，無法分辨 23:00–23:59 晚子時與 00:00–00:59 早子時；子正換日下日柱與時柱均不能唯一確定。';
-      } else if (partial.crossesMidnight) {
+      if (partial.crossesMidnight) {
         detail = '出生時間誤差範圍跨越 00:00 換日界線，日柱與時柱暫不能唯一確定。';
       } else if (partial.crossesHourBoundary) {
         detail = '出生時間誤差範圍跨越時辰分界；日柱可計算，時柱暫不能唯一確定。';
