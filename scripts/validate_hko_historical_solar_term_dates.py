@@ -66,16 +66,36 @@ def parse_hko_dates(pdf_bytes: bytes, year: int) -> dict[str, date]:
     text = (reader.pages[0].extract_text() or "").translate(
         str.maketrans("０１２３４５６７８９", "0123456789")
     )
-    if str(year) not in text[:200]:
+    if str(year) not in text:
         raise ValueError(f"HKO PDF title does not identify year {year}")
     parsed: dict[str, date] = {}
-    for name, pattern in TERM_PATTERN.items():
-        matches = pattern.findall(text)
-        if len(matches) != 1:
-            raise ValueError(f"HKO {year}: expected one {name} date, found {matches!r}")
-        day = int(matches[0])
-        month = TERM_MONTHS[name]
-        parsed[name] = date(year, month, day)
+    if year == 2011:
+        # The 2011 PDF uses a two-column layout: both term names precede the
+        # two day numbers, and its title is printed at the bottom of the page.
+        term_pairs = (
+            ("小寒", "大寒"), ("立春", "雨水"), ("驚蟄", "春分"),
+            ("清明", "穀雨"), ("立夏", "小滿"), ("芒種", "夏至"),
+            ("小暑", "大暑"), ("立秋", "處暑"), ("白露", "秋分"),
+            ("寒露", "霜降"), ("立冬", "小雪"), ("大雪", "冬至"),
+        )
+        for first, second in term_pairs:
+            pattern = re.compile(
+                re.escape(first) + r"\\s*[:：]\\s*" + re.escape(second)
+                + r"\\s*[:：]\\s*([0-9]{1,2})\\s*日\\s*([0-9]{1,2})\\s*日?"
+            )
+            matches = pattern.findall(text)
+            if len(matches) != 1:
+                raise ValueError(f"HKO 2011: expected one {first}/{second} date pair, found {matches!r}")
+            parsed[first] = date(year, TERM_MONTHS[first], int(matches[0][0]))
+            parsed[second] = date(year, TERM_MONTHS[second], int(matches[0][1]))
+    else:
+        for name, pattern in TERM_PATTERN.items():
+            matches = pattern.findall(text)
+            if len(matches) != 1:
+                raise ValueError(f"HKO {year}: expected one {name} date, found {matches!r}")
+            day = int(matches[0])
+            month = TERM_MONTHS[name]
+            parsed[name] = date(year, month, day)
     if len(parsed) != 24:
         raise ValueError(f"HKO {year}: expected 24 unique terms, got {len(parsed)}")
     return parsed
