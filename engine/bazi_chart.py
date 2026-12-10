@@ -48,5 +48,5 @@ def calculate_four_pillars(
         "timezone_database_version": timezone_database_version(),
         "utc_offset_seconds": int(local_aware.utcoffset().total_seconds()),
         "timezone_fold": local_aware.fold,
-        "calculation_status": "candidate_unvalidated_until_DE442s_official_crosscheck",
+        "calculation_status": "candidate_partial_validation_not_full_year_acceptance",
     }
