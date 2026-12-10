@@ -22,7 +22,7 @@ TOLERANCE_SECONDS = 60
 
 # Source: Hong Kong Observatory Almanac 2025 and 2026, including monthly
 # calendar pages. Each tuple is (month, day, hour, minute) in HKT.
-HKO_REFERENCES_HKT = {
+HKO_PREHISTORY_REFERENCES_HKT = {\n    2024: {\n        "立春": (2, 4, 16, 27),\n        "大雪": (12, 6, 23, 17),\n    },\n}\n\nHKO_REFERENCES_HKT = {
     2025: {
         "小寒": (1, 5, 10, 33),
         "大寒": (1, 20, 4, 0),
@@ -125,7 +125,7 @@ def main():
         raise SystemExit("\n".join(failures))
 
     print(
-        f"PASS: all 48 HKO 2025-2026 solar-term references are within "
+        f"PASS: all 48 HKO 2025-2026 annual references and 2 HKO 2024 prehistory boundaries are within "
         f"{TOLERANCE_SECONDS}s; maximum difference={max(differences):.3f}s."
     )
 
