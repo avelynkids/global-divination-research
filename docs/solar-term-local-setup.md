@@ -50,7 +50,7 @@ python scripts/generate_solar_terms.py \
 
 目前 CI 已確認候選檔包含 1,392 個事件（58 年 × 24）。這只代表結構完整及可重現生成；1969 年已完成 HKO 日期級核對，2012 年已完成臺北市官方 24 項分鐘級核對，但 1970–2011 年尚未逐年官方交叉驗證，候選檔不得直接作為公開網站的正式排盤資料。
 
-## 4. 執行測試
+## 4. 執行 Python 測試
 
 ```bash
 python -m unittest discover -s tests -v
@@ -58,7 +58,26 @@ python -m unittest discover -s tests -v
 
 目前 Python 單元測試 43 項通過；其中新增的 1969／2012 前置事件案例是合成測試，只驗證前置事件查找邏輯，不代表歷史天文時刻已獲官方交叉驗證。多年度官方驗證及單元測試的成功紀錄請見 README 所連結的 GitHub Actions。
 
-## 5. 正式資料集尚未核准
+## 5. 瀏覽器日柱／時柱模組與 Python 對照
+
+前端純函式位於 `web/pillar-utils.mjs`，由 `index.html` 載入。此模組只處理本地民用日期的日柱、鐘錶時辰及五鼠遁時柱；尚未計算年柱、月柱，也不處理 IANA 時區轉 UTC。年柱／月柱仍由 Python 星曆引擎計算。
+
+```bash
+python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json
+node scripts/validate_browser_pillar_parity.mjs /tmp/pillar-parity-cases.json
+```
+
+對照案例包含 9 個公曆日期、120 組日干與時支、48 個鐘點，以及子時不詳、晚子時、跨午夜誤差、跨時辰誤差、出生時間不詳與無效日期等邊界案例。CI 同時抽取 `index.html` 的 inline module script 執行 `node --check`。
+
+本機預覽網站時，ES module 必須透過 HTTP 載入：
+
+```bash
+python -m http.server 8000
+```
+
+再開啟 `http://localhost:8000`，不要直接以 `file://` 開啟。
+
+## 6. 正式資料集尚未核准
 
 目前不要將候選 JSON 複製或改名為 `data/solar_terms.json`，也不要讓公開網站載入候選資料。正式資料集仍須完成：
 
