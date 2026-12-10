@@ -11,15 +11,19 @@ on:
       - 'tests/**'
       - '.github/workflows/solar-term-validation.yml'
       - 'requirements.txt'
+      - 'web/**'
+      - 'index.html'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -90,6 +94,20 @@ jobs:
             --events-2012 /tmp/solar_terms_2012.json
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
+      - name: Commit pinned browser timezone database
+        if: github.ref_name == 'fix/solar-term-hko-24-validation'
+        run: |
+          cp /tmp/browser-tzdb-2026f.json web/tzdb-2026f.json
+          git add web/tzdb-2026f.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add pinned IANA timezone transition table (2026f)"
+            git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push origin "HEAD:${BRANCH}"
+          fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
       - name: Generate initial-scope candidate dataset
         if: github.event_name == 'workflow_dispatch'
         run: |
