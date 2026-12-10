@@ -24,13 +24,6 @@ TOLERANCE_SECONDS = 60
 # Each tuple is (month, day, hour, minute) in HKT.
 # 2024 references are the two prehistory boundaries needed for early 2025
 # births: preceding Lichun (year pillar) and preceding Daxue (month pillar).
-HKO_PREHISTORY_REFERENCES_HKT = {
-    2024: {
-        "立春": (2, 4, 16, 27),
-        "大雪": (12, 6, 23, 17),
-    },
-}
-
 HKO_REFERENCES_HKT = {
     2013: {
         "小寒": (1, 5, 12, 34), "大寒": (1, 20, 5, 52),
@@ -87,6 +80,20 @@ HKO_REFERENCES_HKT = {
         "寒露": (10, 8, 4, 33), "霜降": (10, 23, 7, 46),
         "立冬": (11, 7, 7, 48), "小雪": (11, 22, 5, 22),
         "大雪": (12, 7, 0, 41), "冬至": (12, 21, 18, 44),
+    },
+    2024: {
+        "小寒": (1, 6, 4, 49), "大寒": (1, 20, 22, 7),
+        "立春": (2, 4, 16, 27), "雨水": (2, 19, 12, 13),
+        "驚蟄": (3, 5, 10, 23), "春分": (3, 20, 11, 6),
+        "清明": (4, 4, 15, 2), "穀雨": (4, 19, 22, 0),
+        "立夏": (5, 5, 8, 10), "小滿": (5, 20, 21, 0),
+        "芒種": (6, 5, 12, 10), "夏至": (6, 21, 4, 51),
+        "小暑": (7, 6, 22, 20), "大暑": (7, 22, 15, 44),
+        "立秋": (8, 7, 8, 9), "處暑": (8, 22, 22, 55),
+        "白露": (9, 7, 11, 11), "秋分": (9, 22, 20, 44),
+        "寒露": (10, 8, 3, 0), "霜降": (10, 23, 6, 15),
+        "立冬": (11, 7, 6, 20), "小雪": (11, 22, 3, 56),
+        "大雪": (12, 6, 23, 17), "冬至": (12, 21, 17, 21),
     },
     2025: {
         "小寒": (1, 5, 10, 33),
@@ -202,29 +209,11 @@ def main():
     for year, references in HKO_REFERENCES_HKT.items():
         if set(references) != expected_names or len(references) != 24:
             failures.append(f"Internal HKO {year} reference table is not exactly 24 unique terms")
-    if set(HKO_PREHISTORY_REFERENCES_HKT) != {2024}:
-        failures.append("Expected exactly the 2024 prehistory reference set")
-    if set(HKO_PREHISTORY_REFERENCES_HKT[2024]) != {"立春", "大雪"}:
-        failures.append("2024 prehistory must include exactly 立春 and 大雪")
     if failures:
         raise SystemExit("\n".join(failures))
 
     events = load_solar_term_events(args.dataset)
     differences = []
-
-    for year, references in HKO_PREHISTORY_REFERENCES_HKT.items():
-        year_events = [event for event in events if event.instant_utc.year == year]
-        if len(year_events) != 24 or len({event.term_name for event in year_events}) != 24:
-            failures.append(
-                f"Prehistory year {year} must contain exactly 24 unique events; found {len(year_events)}"
-            )
-        actual_by_name = {
-            name: matches[0]
-            for name in {event.term_name for event in year_events}
-            if len(matches := [event for event in year_events if event.term_name == name]) == 1
-        }
-        for term_name, reference in references.items():
-            compare_reference(year, term_name, reference, actual_by_name, differences, failures)
 
     for year, references in HKO_REFERENCES_HKT.items():
         year_events = [event for event in events if event.instant_utc.year == year]
