@@ -41,6 +41,14 @@ jobs:
         run: |
           python scripts/export_browser_year_month_parity_cases.py /tmp/solar_terms.json > /tmp/year-month-parity-cases.json
           node scripts/validate_browser_year_month_parity.mjs /tmp/year-month-parity-cases.json
+      - name: Generate pinned browser IANA timezone database (2026f)
+        run: python scripts/generate_browser_tzdb.py --output /tmp/browser-tzdb-2026f.json --expected-version 2026f
+      - name: Validate browser IANA timezone database
+        run: python scripts/validate_browser_tzdb.py /tmp/browser-tzdb-2026f.json --expected-version 2026f
+      - name: Validate browser timezone conversion against Python ZoneInfo
+        run: |
+          python scripts/export_browser_timezone_parity_cases.py /tmp/browser-tzdb-2026f.json > /tmp/browser-timezone-cases.json
+          node scripts/validate_browser_timezone_parity.mjs /tmp/browser-timezone-cases.json /tmp/browser-tzdb-2026f.json
       - name: Compare 216 HKO annual references (2013-2016 and 2024-2028)
         run: python scripts/validate_hko_solar_terms.py /tmp/solar_terms.json
       - name: Compare 72 CWA annual references (2024-2026)
