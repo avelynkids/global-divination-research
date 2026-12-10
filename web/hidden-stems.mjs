@@ -16,7 +16,7 @@ export const HIDDEN_STEMS_SOURCE = Object.freeze({
 });
 
 export const HIDDEN_STEMS_VERSE =
-  "子宮癸水在其中，丑癸辛金己土同，寅宮甲木兼丙戊，卯宮乙木獨相逢，辰藏乙戊三分癸，巳中庚金丙戊叢，午宮丁火並己土，未宮乙己丁共宗，申位庚金壬水戊，酉宮辛金獨豐隆，戌宮辛金及丁戊，亥藏壬甲是真蹤。";
+  "子宮癸水在其中，丑癸辛金己土同，寅宮甲木兼丙戊，卯宮乙木獨相逢，辰藏乙戊三分癸，巳中庚金丙戊叢，午宮丁火并己土，未宮乙己丁共宗，申位庚金壬水戊，酉宮辛金獨豐隆，戌宮辛金及丁戊，亥藏壬甲是真蹤。";
 
 // This order records the sequence in the cited verse only.
 // It does not encode dominance,司令日數, strength, or格局取用 priority.
