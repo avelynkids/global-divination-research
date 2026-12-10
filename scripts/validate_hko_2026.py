@@ -6,7 +6,13 @@ nearest minute. The 60-second threshold is a source-resolution tolerance,
 not a claim of second-level astronomical accuracy.
 """
 import argparse
+import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from engine.solar_terms import TERM_DEFINITIONS, load_solar_term_events
 
