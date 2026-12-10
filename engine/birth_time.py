@@ -5,12 +5,12 @@ from zoneinfo import TZPATH, ZoneInfo, ZoneInfoNotFoundError
 
 
 def timezone_database_version() -> str:
-    """Return the installed IANA tzdb version when it can be identified."""
-    try:
-        import tzdata
-        return f"tzdata-{tzdata.__version__}"
-    except ImportError:
-        pass
+    """Return the version of the timezone source actually preferred by ZoneInfo.
+
+    ZoneInfo searches TZPATH before the Python tzdata package, so inspect
+    system tzdata first and only fall back to the package when no system
+    version marker is available.
+    """
     for base in TZPATH:
         version_file = Path(base) / "tzdata.zi"
         if version_file.is_file():
@@ -18,7 +18,11 @@ def timezone_database_version() -> str:
                 first_line = handle.readline().strip()
             if first_line.startswith("# version "):
                 return first_line.removeprefix("# version ")
-    return "system-tzdb-version-unknown"
+    try:
+        import tzdata
+        return f"tzdata-{tzdata.__version__}"
+    except ImportError:
+        return "system-tzdb-version-unknown"
 
 
 def local_birth_datetime_to_utc(
