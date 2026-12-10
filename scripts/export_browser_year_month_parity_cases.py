@@ -29,6 +29,7 @@ def main():
     for event in events:
         if event.instant_utc.year == 2022 and event.category == "jie":
             instants.append((f"2022 {event.term_name} -1 second", event.instant_utc - timedelta(seconds=1)))
+            instants.append((f"2022 {event.term_name} -1 microsecond", event.instant_utc - timedelta(microseconds=1)))
             instants.append((f"2022 {event.term_name} exact", event.instant_utc))
     cases = []
     for label, instant in instants:
