@@ -141,7 +141,6 @@ export function resolveDayHour({
     approximateRangeCrossesHourBoundary(timeText, uncertaintyValue);
   // With a known local civil date and zi_zheng (midnight) day boundary,
   // both possible clock-time portions of the Zi branch belong to that date.
-  const branchCrossesDayBoundary = false;
   const dayPillar = crossesMidnight ? null : calculateDayPillar(dateText);
   let hourBranch = null;
   if (precision === "branch") hourBranch = branch;
@@ -154,7 +153,6 @@ export function resolveDayHour({
     hourPillar,
     hourBranch,
     crossesMidnight,
-    crossesHourBoundary,
-    branchCrossesDayBoundary
+    crossesHourBoundary
   };
 }
