@@ -40,5 +40,12 @@ const unknownTime = resolveDayHour({dateText:"2022-10-10", precision:"unknown"})
 if (unknownTime.dayPillar !== "丙申" || unknownTime.hourPillar !== null) {
   throw new Error("unknown birth time should retain date-based day pillar only");
 }
+const approximateHourBoundary = resolveDayHour({dateText:"2022-10-10", precision:"approximate", timeText:"12:45", uncertaintyValue:"30"});
+if (approximateHourBoundary.dayPillar !== "丙申" || approximateHourBoundary.hourPillar !== null || !approximateHourBoundary.crossesHourBoundary) {
+  throw new Error("approximate time crossing an hour boundary should retain day pillar only");
+}
+let invalidDateRejected = false;
+try { calculateDayPillar("2022-02-30"); } catch { invalidDateRejected = true; }
+if (!invalidDateRejected) throw new Error("invalid Gregorian date must be rejected");
 
-console.log(`PASS: ${cases.days.length} day dates, ${cases.hours.length} day-stem/hour-branch pairs, ${cases.clock_branches.length} clock times, and 5 birth-time uncertainty cases match the Python engine.`);
+console.log(`PASS: ${cases.days.length} day dates, ${cases.hours.length} day-stem/hour-branch pairs, ${cases.clock_branches.length} clock times, and 6 birth-time uncertainty/validation cases match the Python engine.`);
