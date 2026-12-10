@@ -109,14 +109,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.ref_name }}
       - name: Generate initial-scope candidate dataset
-        if: github.event_name == 'workflow_dispatch'
+        id: generate-candidate
+        if: github.event_name == 'workflow_dispatch' || (github.ref_name == 'fix/solar-term-hko-24-validation' && hashFiles('data/candidate/solar_terms_1969_2026.json') == '')
         run: |
           python scripts/generate_solar_terms.py \
             --ephemeris ephemeris/de442s.bsp \
             --start-year 1969 --end-year 2026 \
             --output /tmp/solar_terms_candidate_1969_2026.json
+          echo "generated=true" >> "$GITHUB_OUTPUT"
       - name: Verify candidate dataset structure and checksum
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.ref_name == 'fix/solar-term-hko-24-validation' && hashFiles('data/candidate/solar_terms_1969_2026.json') == '')
         run: |
           python - <<'PY'
           from engine.solar_terms import load_solar_term_events
@@ -128,7 +130,7 @@ jobs:
           PY
           sha256sum /tmp/solar_terms_candidate_1969_2026.json
       - name: Upload initial-scope candidate dataset
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.ref_name == 'fix/solar-term-hko-24-validation' && hashFiles('data/candidate/solar_terms_1969_2026.json') == '')
         uses: actions/upload-artifact@v4
         with:
           name: solar-terms-1969-2026-de442s-candidate
@@ -136,10 +138,25 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Upload non-production validation dataset
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.ref_name == 'fix/solar-term-hko-24-validation' && hashFiles('data/candidate/solar_terms_1969_2026.json') == '')
         uses: actions/upload-artifact@v4
         with:
           name: solar-terms-2013-2028-de442s-validation
           path: /tmp/solar_terms.json
           if-no-files-found: error
           retention-days: 30
+      - name: Commit non-production 1969-2026 solar-term candidate dataset
+        if: steps.generate-candidate.outputs.generated == 'true' && github.ref_name == 'fix/solar-term-hko-24-validation'
+        run: |
+          mkdir -p data/candidate
+          cp /tmp/solar_terms_candidate_1969_2026.json data/candidate/solar_terms_1969_2026.json
+          git add data/candidate/solar_terms_1969_2026.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add non-production 1969-2026 solar-term candidate dataset"
+            git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push origin "HEAD:${BRANCH}"
+          fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
