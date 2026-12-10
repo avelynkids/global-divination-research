@@ -207,6 +207,7 @@ try {
   assert.equal(historicalRecord.validation_coverage.evidence_level, "official_date_only_references");
   assert.equal(historicalRecord.validation_coverage.total_references, 1008);
   assert.equal(historicalRecord.validation_coverage.boundary_exceptions[0].term_name, "大寒");
+  assert.match(historicalRecord.validation_coverage.boundary_exception_impact, /不是子平月令交界/);
 
   console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, jie-boundary ambiguity, local calculation-record export, and year-range evidence levels.");
 } finally {
