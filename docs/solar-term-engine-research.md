@@ -361,6 +361,7 @@ HKO 1969 年公曆與農曆對照表列出 24 節氣日期，沒有交節時分�
 - engine/calendar_pillars.py：立春年界、十二節月界、五虎遁月干。
 - engine/birth_time.py：IANA 時區本地時間轉 UTC，拒絕不存在時間及未指定 fold 的重複時間。
 - engine/bazi_chart.py：已知出生時間下的四柱整合入口。
+- engine/bazi_day_hour.py：依 exact／approximate／branch／unknown 精度回報可確定的日柱與時柱欄位，並以 Python 參考案例驗證。
 - scripts/generate_solar_terms.py：從本機星曆檔產生可版本化 JSON 資料，記錄 Skyfield 版本及星曆 SHA-256。
 - scripts/validate_hko_solar_terms.py：HKO 分鐘級年度參考比對。
 - scripts/validate_cwa_solar_terms.py：CWA 及臺北市政府官方曆象表分鐘級參考比對；來源 URL 仍分開保留。
@@ -371,7 +372,9 @@ HKO 1969 年公曆與農曆對照表列出 24 節氣日期，沒有交節時分�
 - web/pillar-utils.mjs：瀏覽器日柱、時柱及 year/month pure functions。
 - web/timezone-utils.mjs：使用固定 TZif 轉換表將本地民用時間轉 UTC，不依賴瀏覽器 Intl／作業系統時區版本。
 - web/bazi-engine.mjs：精確出生時間下的瀏覽器四柱整合函式。
-- web/tzdb-2026f.json：IANA tzdb 2026f，486 個時區、19,648 個 transition records，支援 1970–2026 出生年份及必要 UTC 邊界緩衝。
+- web/tzdb-2026f.json：IANA tzdb 2026f，486 個時區、19,648 個 transition records，支援 1970–2026 出生年份及必要 UTC 邊界緩衝；SHA-256 sidecar 為 web/tzdb-2026f.json.sha256。
+- data/candidate/solar_terms_1969_2026.json：Skyfield 1.55／JPL DE442s 生成的 1,392 事件候選資料，供 index.html 研究預覽使用，不是正式資料；SHA-256 sidecar 為 data/candidate/solar_terms_1969_2026.json.sha256。
+- scripts/validate_index_ui_smoke.mjs：實際表單流程 smoke test，涵蓋精確四柱、秒級時間、DST gap/fold、只知道子時、約略時間跨午夜及時間不詳。
 - scripts/export_browser_pillar_parity_cases.py、scripts/validate_browser_pillar_parity.mjs：日柱／時柱 Python-to-JavaScript 對照。
 - scripts/export_browser_year_month_parity_cases.py、scripts/validate_browser_year_month_parity.mjs：年柱／月柱 Python-to-JavaScript 對照。
 - scripts/generate_browser_tzdb.py、scripts/validate_browser_tzdb.py：由系統 TZif 生成並驗證固定版本瀏覽器時區表。
@@ -384,11 +387,11 @@ HKO 1969 年公曆與農曆對照表列出 24 節氣日期，沒有交節時分�
 
 ### 7.1 Python／瀏覽器純計算函式一致性
 
-CI 已完成跨執行環境對照：日柱／時柱 9 個公曆日期、120 組日干×時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例；年柱／月柱 26 個 UTC 時點，包含 2022 年十二個節交界前 1 秒及交節瞬間；IANA 時區轉換 9 個有效案例及 4 個 gap/fold 案例；精確時刻完整四柱 7 個案例。所有結果及邊界追蹤均與 Python 引擎一致。
+CI 已完成跨執行環境對照：日柱／時柱 9 個公曆日期、120 組日干×時支、52 個鐘點及 8 個由 Python 產生的出生時間精度案例；年柱／月柱 38 個 UTC 時點，包含 2022 年十二個節交界前 1 秒、前 1 微秒及交節瞬間；IANA 時區轉換 9 個有效案例及 4 個 gap/fold 案例；精確時刻完整四柱 11 個案例，涵蓋秒級子時／丑時交界及 DST fold。所有結果及邊界追蹤均與 Python 引擎一致。
 
 瀏覽器使用固定 IANA tzdb 2026f transition table（486 個時區、19,648 個轉換節點），生成器讀取系統 TZif 並驗證版本。執行時不呼叫 `Intl.DateTimeFormat` 或使用瀏覽器主機的 tzdb，因此在同一資料版本下，local-to-UTC、DST gap/fold 判定可重現。輸出保留 tzdb 版本、UTC offset 與 fold。
 
-此項已涵蓋固定 tzdb 下的 local-to-UTC 與精確時刻四柱純計算 parity，但尚未完成正式核准節氣資料載入、完整表單端到端串接、約略出生時間的四柱可能值分析；因此不得宣稱整個網站排盤流程已驗收。
+固定 tzdb 與候選節氣資料已接入 index.html 的精確時間研究預覽；表單 smoke test 已通過，出生資料仍只在瀏覽器本機處理。約略／只知道時辰／時間不詳目前只顯示可確定的日柱／時柱，尚未實作年柱／月柱在整個可能時間區間內的候選值分析；正式核准節氣資料仍未建立，因此不得宣稱網站已正式驗收。
 
 ## 8. 尚未完成的驗收項目
 
@@ -398,16 +401,16 @@ CI 已完成跨執行環境對照：日柱／時柱 9 個公曆日期、120 組�
 - 臺北市政府 2012 年曆象表：24/24 分鐘級參考通過，最大差異 31.998 秒。
 - HKO 1969 年：24/24 節氣日期級參考通過；此來源沒有時分，不作分鐘級聲明。
 - DE442s 生成的 1969／2012 前置節氣事件已用於 1970／2013 年 1 月 1 日排柱測試，預期年柱／月柱分別為己酉／丙子、壬辰／壬子。
-- Python 單元測試 44 項通過。
+- Python 單元測試 50 項通過。
 - 2013–2028 的 384 個事件可由固定 Skyfield 1.55 與 JPL DE442s 重現；1969–2026 候選資料為 1,392 個事件，仍須通過其餘歷史年度及產品驗收。
 
 ### 尚未通過或尚未完成
 - 1970–2011 年官方分鐘級逐年參考驗證。
 - 2029 年以後的 ΔT／UTC 精度政策與實際驗證。
 - 跨年代獨立天文資料抽樣及完整出生年份範圍的回歸測試。
-- 正式 `data/solar_terms.json` 的生成、校驗、版本固定、checksum 記錄及網站載入。
-- Python 與瀏覽器 JavaScript 計算一致性測試。
-- 完整四柱端到端驗收，包含時區、DST、出生時間不確定區間、日界規則與節氣交界。
+- 正式 `data/solar_terms.json` 的生成、校驗及核准；目前網站只載入 `data/candidate/` 候選資料，且畫面明確標示非正式。
+- 約略／時辰／時間不詳輸入下，年柱與月柱的區間候選值及節氣交界不確定性分析。
+- 完整產品驗收：涵蓋更多時區歷史轉換、秒級節氣邊界、輸入錯誤處理及計算紀錄匯出。精確時間的瀏覽器表單 smoke test 與 Python parity 已通過。
 - HKO 商業使用授權確認，以及 CWA／臺北市資料重製與來源標示條款審查。
 
 在以上未完成項目結案前，節氣及四柱模組維持候選狀態，不標示為正式上線驗收完成。
