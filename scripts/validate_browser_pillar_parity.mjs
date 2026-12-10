@@ -20,32 +20,32 @@ for (const item of cases.clock_branches) {
   if (actual !== item.expected) throw new Error(`clock branch mismatch ${item.time}: ${actual} !== ${item.expected}`);
 }
 
-const childOnly = resolveDayHour({dateText:"2022-10-10", precision:"branch", branch:"子"});
-if (childOnly.dayPillar !== "丙申" || childOnly.hourPillar !== "戊子") {
-  throw new Error("with a known civil date, branch-only Zi resolves day/hour under zi_zheng");
+for (const item of cases.uncertainty) {
+  const actual = resolveDayHour({
+    dateText:item.date,
+    precision:item.precision,
+    timeText:item.time,
+    uncertaintyValue:item.uncertainty_minutes === null ? "unknown" : String(item.uncertainty_minutes),
+    branch:item.branch
+  });
+  const expected = item.expected;
+  const pairs = [
+    ["dayPillar","day_pillar"],
+    ["hourPillar","hour_pillar"],
+    ["hourBranch","hour_branch"],
+    ["crossesMidnight","crosses_midnight"],
+    ["crossesHourBoundary","crosses_hour_boundary"]
+  ];
+  for (const [actualKey, expectedKey] of pairs) {
+    if (actual[actualKey] !== expected[expectedKey]) {
+      throw new Error(`${item.label}: ${actualKey} expected ${expected[expectedKey]}, got ${actual[actualKey]}`);
+    }
+  }
 }
-const chouOnly = resolveDayHour({dateText:"2022-10-10", precision:"branch", branch:"丑"});
-if (chouOnly.dayPillar !== "丙申" || chouOnly.hourPillar !== "己丑") {
-  throw new Error("branch-only Chou hour should resolve day and hour pillars");
+for (const invalidDate of cases.invalid_dates) {
+  let rejected = false;
+  try { calculateDayPillar(invalidDate); } catch { rejected = true; }
+  if (!rejected) throw new Error("invalid Gregorian date must be rejected: " + invalidDate);
 }
-const exactLateZi = resolveDayHour({dateText:"2022-10-10", precision:"exact", timeText:"23:30"});
-if (exactLateZi.dayPillar !== "丙申" || exactLateZi.hourPillar !== "戊子") {
-  throw new Error("exact late-Zi clock time should use current civil date under zi_zheng");
-}
-const approximateMidnight = resolveDayHour({dateText:"2022-10-10", precision:"approximate", timeText:"23:30", uncertaintyValue:"30"});
-if (approximateMidnight.dayPillar !== null || approximateMidnight.hourPillar !== null) {
-  throw new Error("approximate time crossing midnight must not claim unique day/hour pillars");
-}
-const unknownTime = resolveDayHour({dateText:"2022-10-10", precision:"unknown"});
-if (unknownTime.dayPillar !== "丙申" || unknownTime.hourPillar !== null) {
-  throw new Error("unknown birth time should retain date-based day pillar only");
-}
-const approximateHourBoundary = resolveDayHour({dateText:"2022-10-10", precision:"approximate", timeText:"12:45", uncertaintyValue:"30"});
-if (approximateHourBoundary.dayPillar !== "丙申" || approximateHourBoundary.hourPillar !== null || !approximateHourBoundary.crossesHourBoundary) {
-  throw new Error("approximate time crossing an hour boundary should retain day pillar only");
-}
-let invalidDateRejected = false;
-try { calculateDayPillar("2022-02-30"); } catch { invalidDateRejected = true; }
-if (!invalidDateRejected) throw new Error("invalid Gregorian date must be rejected");
 
-console.log(`PASS: ${cases.days.length} day dates, ${cases.hours.length} day-stem/hour-branch pairs, ${cases.clock_branches.length} clock times, and 6 birth-time uncertainty/validation cases match the Python engine.`);
+console.log(`PASS: ${cases.days.length} day dates, ${cases.hours.length} day-stem/hour-branch pairs, ${cases.clock_branches.length} clock times, and birth-time uncertainty/validation cases match the Python engine.`);
