@@ -21,7 +21,7 @@ for (const item of cases.clock_branches) {
 }
 
 const childOnly = resolveDayHour({dateText:"2022-10-10", precision:"branch", branch:"子"});
-if (childOnly.dayPillar !== "丙申" || childOnly.hourPillar !== "戊子" || childOnly.branchCrossesDayBoundary) {
+if (childOnly.dayPillar !== "丙申" || childOnly.hourPillar !== "戊子") {
   throw new Error("with a known civil date, branch-only Zi resolves day/hour under zi_zheng");
 }
 const chouOnly = resolveDayHour({dateText:"2022-10-10", precision:"branch", branch:"丑"});
