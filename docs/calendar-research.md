@@ -97,6 +97,8 @@ CI 使用 2022 年實際 DE442s 節氣事件及 `Asia/Taipei` 時區，計算 20
 - 拒絕不存在的 DST 時間。
 - 對 DST 回撥造成的重複時間，要求明確指定 fold。
 - 記錄 IANA tzdb 版本、UTC instant、UTC offset 及 fold。
+- 瀏覽器端使用 `web/tzdb-2026f.json` 固定資料表（486 個 IANA zone keys、19,648 個轉換節點），不呼叫瀏覽器 `Intl` 或依賴作業系統時區版本。
+- DST gap（不存在的本地時間）必須拒絕；DST fold（重複的本地時間）必須由使用者明確選擇 fold=0／fold=1。9 個有效及 4 個 gap/fold 案例已與 Python ZoneInfo 2026f 對照通過。
 - 不從城市名稱猜測座標。
 - 不自動校正地方平太陽時或真太陽時。
 - 出生時間不確定時，必須由不確定性模組表示時間區間，不能將推測時間當成確切值。
