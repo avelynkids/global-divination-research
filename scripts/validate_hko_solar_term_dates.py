@@ -8,9 +8,8 @@ import argparse
 import csv
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -18,14 +17,14 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from engine.solar_terms import TERM_DEFINITIONS, load_solar_term_events
 
-EXPECTED_NAMES = {definition[1] for definition in TERM_DEFINITIONS}
+EXPECTED_NAMES = {definition[1] for definition in TERM_DEFINITIONS}\nHKT = timezone(timedelta(hours=8))
 
 
 def load_references(path):
     grouped = defaultdict(dict)
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        required = {"year", "term_name", "local_date", "iana_timezone", "source_url"}
+        required = {"year", "term_name", "local_date", "timezone", "source_url"}
         if not required.issubset(reader.fieldnames or []):
             raise ValueError(f"Reference CSV must contain columns: {sorted(required)}")
         for row in reader:
@@ -40,7 +39,7 @@ def load_references(path):
                 raise ValueError("IANA timezone is required")
             if not row["source_url"].startswith("https://www.weather.gov.hk/"):
                 raise ValueError(f"Unexpected HKO source URL: {row['source_url']}")
-            grouped[year][name] = (local_date, ZoneInfo(row["iana_timezone"]), row["source_url"])
+            grouped[year][name] = (local_date, row["source_url"])
     if not grouped:
         raise ValueError("Reference CSV is empty")
     for year, refs in grouped.items():
@@ -63,12 +62,12 @@ def main():
         for event in events:
             if event.instant_utc.year in (year - 1, year, year + 1):
                 by_name[event.term_name].append(event)
-        for name, (expected_date, zone, source) in refs.items():
-            matches = [event for event in by_name[name] if event.instant_utc.astimezone(zone).year == year]
+        for name, (expected_date, source) in refs.items():
+            matches = [event for event in by_name[name] if event.instant_utc.astimezone(HKT).year == year]
             if len(matches) != 1:
                 raise SystemExit(f"{year} {name}: expected one generated event, found {len(matches)}")
-            actual_date = matches[0].instant_utc.astimezone(zone).date()
-            print(f"{year} {name}: computed_local_date={actual_date.isoformat()} HKO_date={expected_date.isoformat()} source={source}")
+            actual_date = matches[0].instant_utc.astimezone(HKT).date()
+            print(f"{year} {name}: computed_hkt_standard_date={actual_date.isoformat()} HKO_date={expected_date.isoformat()} source={source}")
             if actual_date != expected_date:
                 raise SystemExit(f"{year} {name}: date mismatch")
             differences.append(name)
