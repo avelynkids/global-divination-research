@@ -268,7 +268,7 @@ HKO 公布值精度為分鐘，因此本項驗收採用 60 秒容差。該容差
 
 GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 
-成功執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445677417
+成功執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
 
 本次執行結果：
 
