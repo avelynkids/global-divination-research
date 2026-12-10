@@ -31,6 +31,7 @@ assert.equal(HIDDEN_STEMS_SOURCE.status, "single_witness_transcribed_not_cross_e
 assert.match(HIDDEN_STEMS_VERSE, /^子宮癸水在其中/);
 assert.match(HIDDEN_STEMS_VERSE, /亥藏壬甲是真蹤。$/);
 assert.deepEqual(EARTHLY_BRANCHES, Object.keys(expected));
+assert.equal(Object.values(expected).flat().length, 28);
 
 for (const [branch, stems] of Object.entries(expected)) {
   assert.deepEqual(getHiddenStems(branch), stems, branch);
@@ -50,4 +51,4 @@ for (const invalid of ["", "甲", "子水", null, "toString", "constructor", "__
   assert.throws(() => getHiddenStems(invalid), RangeError);
 }
 
-console.log("PASS: 12 branches, 24 hidden-stem entries, source witness metadata and order semantics.");
+console.log("PASS: 12 branches, 28 hidden-stem entries, source witness metadata and order semantics.");
