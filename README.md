@@ -58,7 +58,7 @@ python -m http.server 8000
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions 已成功下載 JPL DE442s，生成 2013–2028 共 384 個事件；HKO 216 項、CWA 240 項、臺北市政府 2012 年 24 項分鐘級參考全部通過 60 秒容差；HKO 1969 年 24 項日期級參考全部相符。以實際 1969／2012 事件完成 1970／2013 年 1 月前置節氣排柱測試，通過 2022-10-10 12:00 Asia/Taipei 四柱整合案例，並驗證 2022 年十二個節月交界；Python 單元測試 44 項通過。瀏覽器四柱純計算函式與 Python 引擎已完成跨環境比對：日柱／時柱涵蓋 9 個日期、120 組日干×時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例；年柱／月柱涵蓋 26 個 UTC 時點，包括 2022 年十二節交界前後。JavaScript 語法檢查亦通過。此為計算函式 parity；瀏覽器端 IANA 時區轉 UTC、正式節氣資料載入及完整表單串接仍未完成。完整節氣紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48469950202；日柱／時柱 parity：https://github.com/avelynkids/global-divination-research/actions/runs/48469763340。這仍不代表 1970–2011 年逐年官方分鐘級驗證或整套四柱模組已正式驗收。
+GitHub Actions 已成功下載 JPL DE442s，生成 2013–2028 共 384 個事件；HKO 216 項、CWA 240 項、臺北市政府 2012 年 24 項分鐘級參考全部通過 60 秒容差；HKO 1969 年 24 項日期級參考全部相符。以實際 1969／2012 事件完成 1970／2013 年 1 月前置節氣排柱測試，通過 2022-10-10 12:00 Asia/Taipei 四柱整合案例，並驗證 2022 年十二個節月交界；Python 單元測試 44 項通過。瀏覽器端四柱純計算函式與 Python 引擎已完成跨環境比對：日柱／時柱涵蓋 9 個日期、120 組日干×時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例；年柱／月柱涵蓋 26 個 UTC 時點，包括 2022 年十二節交界前後。另以固定 IANA tzdb 2026f 生成 486 個時區、19,648 個轉換節點，時區轉換 9 個有效案例及 4 個 DST gap/fold 案例通過 Python 對照；7 個完整精確時刻四柱案例（含 DST fold）亦與 Python 結果一致。瀏覽器不依賴作業系統或 Intl 的時區版本。正式節氣資料載入及完整表單串接仍未完成。節氣驗證紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48470977216；日柱／時柱 parity：https://github.com/avelynkids/global-divination-research/actions/runs/48469763340。這仍不代表 1970–2011 年逐年官方分鐘級驗證或整套四柱模組已正式驗收。
 
 ## 免費工具原則
 
