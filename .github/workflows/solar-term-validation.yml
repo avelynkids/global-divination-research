@@ -22,13 +22,13 @@ jobs:
           curl --fail --location --silent --show-error \
             https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442s.bsp \
             --output ephemeris/de442s.bsp
-      - name: Generate 2024-2026 solar terms
+      - name: Generate 2013-2026 solar terms
         run: |
           python scripts/generate_solar_terms.py \
             --ephemeris ephemeris/de442s.bsp \
-            --start-year 2024 --end-year 2026 \
+            --start-year 2013 --end-year 2026 \
             --output /tmp/solar_terms.json
-      - name: Compare 48 annual events plus 2 HKO 2024 prehistory boundaries
+      - name: Compare 144 HKO annual references plus 2 HKO 2024 prehistory boundaries
         run: python scripts/validate_hko_solar_terms.py /tmp/solar_terms.json
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
