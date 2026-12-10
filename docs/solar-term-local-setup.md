@@ -58,9 +58,15 @@ python -m unittest discover -s tests -v
 
 目前 Python 單元測試 43 項通過；其中新增的 1969／2012 前置事件案例是合成測試，只驗證前置事件查找邏輯，不代表歷史天文時刻已獲官方交叉驗證。多年度官方驗證及單元測試的成功紀錄請見 README 所連結的 GitHub Actions。
 
-## 5. 瀏覽器日柱／時柱模組與 Python 對照
+## 5. 瀏覽器四柱計算模組與 Python 對照
 
-前端純函式位於 `web/pillar-utils.mjs`，由 `index.html` 載入。此模組只處理本地民用日期的日柱、鐘錶時辰及五鼠遁時柱；尚未計算年柱、月柱，也不處理 IANA 時區轉 UTC。年柱／月柱仍由 Python 星曆引擎計算。
+瀏覽器純計算模組已拆分為：
+- `web/pillar-utils.mjs`：日柱、時柱、年柱、月柱。
+- `web/timezone-utils.mjs`：依固定 IANA transition table 將本地時間轉 UTC。
+- `web/bazi-engine.mjs`：精確出生時間的四柱整合入口。
+- `web/tzdb-2026f.json`：固定 IANA tzdb 2026f（486 zones、19,648 transitions），支援 1970–2026 出生年份。
+
+`index.html` 目前只連接日柱／時柱部分；完整四柱函式已與 Python 對照，但尚未接入表單及候選節氣資料載入。
 
 ```bash
 python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json
@@ -78,7 +84,7 @@ python scripts/export_browser_full_chart_parity_cases.py /tmp/solar_terms_2013_2
 node scripts/validate_browser_full_chart_parity.mjs /tmp/full-chart-parity-cases.json
 ```
 
-對照案例包含 9 個公曆日期、120 組日干與時支、48 個鐘點，以及子時不詳、晚子時、跨午夜誤差、跨時辰誤差、出生時間不詳與無效日期等邊界案例。CI 同時抽取 `index.html` 的 inline module script 執行 `node --check`。
+對照案例包含日柱／時柱 9 個公曆日期、120 組日干與時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例；年柱／月柱 26 個 UTC 時點；時區 9 個有效案例及 4 個 gap/fold 案例；完整精確時刻四柱 7 個案例（含 DST fold）。所有結果與 Python 引擎一致。CI 同時抽取 `index.html` 的 inline module script 執行 `node --check`。
 
 本機預覽網站時，ES module 必須透過 HTTP 載入：
 
@@ -95,7 +101,7 @@ python -m http.server 8000
 - 1970–2011 初始出生範圍的歷史年度官方分鐘級交叉驗證；1969 年前置立春、大雪已有日期級核對，2012 年已有 24 項分鐘級核對。
 - ΔT、UTC、閏秒及遠期時間尺度政策審查。
 - HKO、CWA 等資料來源的授權與使用條款審查。
-- Python 與瀏覽器 JavaScript 計算結果的一致性測試。
+- 完整四柱函式 parity 已通過；仍須將固定 tzdb、節氣資料載入與四柱引擎接入 `index.html`，完成表單端到端測試。
 - 年柱、月柱及四柱整合測試與正式驗收。
 
 DE442s 的星曆覆蓋範圍不等於 UTC 時刻精度已在整段範圍驗證。1850 年立春之前的出生日期需要 1849 年前置節氣；現有資料生成政策不承諾該邊界的完整四柱。
