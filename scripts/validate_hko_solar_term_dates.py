@@ -17,7 +17,8 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from engine.solar_terms import TERM_DEFINITIONS, load_solar_term_events
 
-EXPECTED_NAMES = {definition[1] for definition in TERM_DEFINITIONS}\nHKT = timezone(timedelta(hours=8))
+EXPECTED_NAMES = {definition[1] for definition in TERM_DEFINITIONS}
+HKT = timezone(timedelta(hours=8))
 
 
 def load_references(path):
@@ -35,8 +36,8 @@ def load_references(path):
             if name in grouped[year]:
                 raise ValueError(f"Duplicate reference: {year} {name}")
             local_date = datetime.fromisoformat(row["local_date"]).date()
-            if not row["iana_timezone"].strip():
-                raise ValueError("IANA timezone is required")
+            if row["timezone"].strip() != "UTC+08:00":
+                raise ValueError("HKO solar-term calendar references must use fixed UTC+08:00 standard time")
             if not row["source_url"].startswith("https://www.weather.gov.hk/"):
                 raise ValueError(f"Unexpected HKO source URL: {row['source_url']}")
             grouped[year][name] = (local_date, row["source_url"])
