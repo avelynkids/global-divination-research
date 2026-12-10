@@ -30,7 +30,7 @@
 | 日柱／時柱整合 | engine/bazi_day_hour.py | 已建立 |
 | IANA 時區轉換 | engine/birth_time.py | 已實作；處理 DST 缺時及重複時刻 |
 | 節氣事件求解 | engine/solar_terms.py | DE442s 實際生成 2013–2028 樣本；HKO 九個年度全 216 項分鐘級驗證通過 |
-| 年柱／月柱 | engine/calendar_pillars.py | 候選實作；選定官方樣本與邊界案例通過，1970–2011 尚未逐年驗證 |
+| 年柱／月柱 | engine/calendar_pillars.py | 候選實作；選定官方樣本與邊界案例通過；1970–2011 HKO 日期級 1,007/1,008 相符，仍缺逐年分鐘級時刻驗證 |
 | 四柱整合 | engine/bazi_chart.py | 候選入口；2022 參考案例通過，整體支援範圍仍待驗收 |
 | 出生時間精度 | engine/bazi_day_hour.py、engine/bazi_uncertainty.py | exact／approximate／branch／unknown 的日／時可確定欄位及年／月柱區間候選判定 |
 | 瀏覽器時區轉換 | web/timezone-utils.mjs | 固定 IANA tzdb 2026f；拒絕 gap、要求 fold 選擇 |
