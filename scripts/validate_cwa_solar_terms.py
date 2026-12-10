@@ -34,24 +34,24 @@ def load_references(path):
             year = int(row["year"])
             name = row["term_name"].strip()
             if name not in EXPECTED_NAMES:
-                raise ValueError(f"Unknown CWA solar-term name: {name}")
+                raise ValueError(f"Unknown solar-term name: {name}")
             if name in grouped[year]:
-                raise ValueError(f"Duplicate CWA reference: {year} {name}")
+                raise ValueError(f"Duplicate official reference: {year} {name}")
             local = datetime.fromisoformat(row["taiwan_datetime"])
             if local.tzinfo is None or local.utcoffset() != timedelta(hours=8):
-                raise ValueError(f"CWA reference must have explicit UTC+8 offset: {row}")
-            if not row["source_url"].startswith("https://www.cwa.gov.tw/"):
-                raise ValueError(f"Unexpected CWA source URL: {row['source_url']}")
+                raise ValueError(f"Official reference must have explicit UTC+8 offset: {row}")
+            if not (row["source_url"].startswith("https://www.cwa.gov.tw/") or row["source_url"].startswith("https://data.taipei/")):
+                raise ValueError(f"Unexpected official calendar source URL: {row['source_url']}")
             if not row["pdf_page"].isdigit() or int(row["pdf_page"]) < 1:
                 raise ValueError(f"Invalid PDF page number: {row['pdf_page']}")
             grouped[year][name] = (local.astimezone(UTC), row["source_url"], row["pdf_page"])
     if not grouped:
-        raise ValueError("CWA reference CSV is empty")
+        raise ValueError("Official reference CSV is empty")
     for year, references in grouped.items():
         if set(references) != EXPECTED_NAMES or len(references) != 24:
             missing = sorted(EXPECTED_NAMES - set(references))
             extra = sorted(set(references) - EXPECTED_NAMES)
-            raise ValueError(f"CWA {year} must contain exactly 24 unique terms; missing={missing}, extra={extra}")
+            raise ValueError(f"Year {year} must contain exactly 24 unique terms; missing={missing}, extra={extra}")
     return grouped
 
 
@@ -83,21 +83,21 @@ def main():
             differences.append(seconds)
             print(
                 f"{year} {name}: computed_utc={matches[0].instant_utc.isoformat()} "
-                f"CWA_reference_utc={reference_utc.isoformat()} "
+                f"official_reference_utc={reference_utc.isoformat()} "
                 f"absolute_difference_seconds={seconds:.3f} "
                 f"source={source_url}#page={page}"
             )
             if seconds > TOLERANCE_SECONDS:
                 failures.append(
                     f"{year} {name}: difference {seconds:.3f}s exceeds "
-                    f"{TOLERANCE_SECONDS}s CWA minute-resolution tolerance"
+                    f"{TOLERANCE_SECONDS}s official minute-resolution tolerance"
                 )
 
     if failures:
         raise SystemExit("\n".join(failures))
 
     print(
-        f"PASS: all {len(differences)} CWA annual references "
+        f"PASS: all {len(differences)} official annual references "
         f"({', '.join(str(year) for year in sorted(references))}) are within "
         f"{TOLERANCE_SECONDS}s; maximum difference={max(differences):.3f}s."
     )
