@@ -61,7 +61,7 @@ https://www.donglishuzhai.net/chapter/12433.html
 
 ### 2.3 初步映射比對
 
-專案既有 `docs/phase-1-acceptance.md` 的五行生剋、陰陽同異矩陣，與電子轉錄所示五陽、五陰通變表的基本映射方向相符：
+已檢視 PR #3 分支 `feat/visible-stem-ten-gods` 上的 `docs/phase-1-acceptance.md`；該文件所列五行生剋、陰陽同異矩陣，與電子轉錄所示五陽、五陰通變表的基本映射方向相符。注意：本研究分支以 `fix/solar-term-hko-24-validation` 為基礎，並未合併 PR #3，因此該規格文件及程式仍只存在於 PR #3 分支，不能視為已進入本研究分支或正式主線：
 
 | 日主與目標天干關係 | 陰陽相同 | 陰陽不同 |
 |---|---|---|
@@ -88,7 +88,7 @@ https://www.donglishuzhai.net/chapter/12433.html
 ### 2.5 十神規則的產品界線
 
 - 現有 `visible_stem_ten_god_v1` 是專案依五行生剋及陰陽同異實作的天干映射規格。
-- 100組天干配對 fixture 是測試資料，不是原典本身。
+- 100組天干配對 fixture 是測試資料，不是原典本身；PR #3 分支的 fixture 資料版本 `TEN-GOD-MAP-1.0.0` 與執行模組規則版本 `visible_stem_ten_god_v1` 是不同欄位，後續資料庫須明確區分 fixture/schema 版本與運算規則版本。
 - 現有透干顯示僅限四柱可見天干。
 - 藏干十神、月令取格及格局變化尚未實作。
 - 原文所附六親、男女、財產等傳統說法須另作詮釋資料，不自動併入十神計算規則。
