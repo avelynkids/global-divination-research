@@ -31,5 +31,19 @@ class CalendarPillarTests(unittest.TestCase):
         events = [SolarTermEvent("立春",315,"jie","寅",instant),SolarTermEvent("小寒",285,"jie","丑",datetime(2026,1,5,3,0,tzinfo=UTC)),SolarTermEvent("大雪",255,"jie","子",datetime(2025,12,7,9,0,tzinfo=UTC))]
         self.assertEqual(year_month_pillars_at(instant, events).year_pillar,"丙午")
 
+    def test_2025_january_requires_2024_lichun_and_daxue_prehistory(self):
+        events = [
+            SolarTermEvent("立春",315,"jie","寅",datetime(2024,2,4,8,27,tzinfo=UTC)),
+            SolarTermEvent("大雪",255,"jie","子",datetime(2024,12,6,15,17,tzinfo=UTC)),
+            SolarTermEvent("小寒",285,"jie","丑",datetime(2025,1,5,2,33,tzinfo=UTC)),
+            SolarTermEvent("立春",315,"jie","寅",datetime(2025,2,3,14,10,tzinfo=UTC)),
+        ]
+        jan_first = year_month_pillars_at(datetime(2025,1,1,tzinfo=UTC), events)
+        self.assertEqual((jan_first.year_pillar,jan_first.month_pillar),("甲辰","丙子"))
+        at_xiaohan = year_month_pillars_at(datetime(2025,1,5,2,33,tzinfo=UTC), events)
+        self.assertEqual((at_xiaohan.year_pillar,at_xiaohan.month_pillar),("甲辰","丁丑"))
+        at_lichun = year_month_pillars_at(datetime(2025,2,3,14,10,tzinfo=UTC), events)
+        self.assertEqual((at_lichun.year_pillar,at_lichun.month_pillar),("乙巳","戊寅"))
+
 if __name__ == "__main__":
     unittest.main()
