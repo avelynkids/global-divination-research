@@ -100,6 +100,11 @@ try {
   assert.match(elements["calculation-notice"].innerHTML, /非正式驗收/);
   assert.match(elements["summary"].innerHTML, /2022-10-10T04:00:00.000Z/);
 
+  elements["birth-time"].value = "23:00:01";
+  await submit();
+  assert.equal(elements["day-pillar-value"].textContent, "丙申");
+  assert.equal(elements["hour-pillar-value"].textContent, "戊子");
+
   elements["birth-date"].value = "2024-11-03";
   elements["birth-time"].value = "01:30";
   elements["timezone"].value = "America/New_York";
