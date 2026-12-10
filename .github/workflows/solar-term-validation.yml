@@ -39,6 +39,8 @@ jobs:
             --output /tmp/solar_terms.json
       - name: Compare 216 HKO annual references (2013-2016 and 2024-2028)
         run: python scripts/validate_hko_solar_terms.py /tmp/solar_terms.json
+      - name: Compare 72 CWA annual references (2024-2026)
+        run: python scripts/validate_cwa_solar_terms.py /tmp/solar_terms.json
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
       - name: Generate initial-scope candidate dataset
