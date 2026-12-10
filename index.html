@@ -65,7 +65,8 @@
   </div>
   <footer>目前版本不會儲存出生資料、不呼叫外部 API、不使用隨機起卦。正式排盤將採固定曆法與流派版本，並提供計算依據及不確定性說明。</footer>
 </main>
-<script>
+<script type="module">
+import { resolveDayHour } from './web/pillar-utils.mjs';
 (() => {
   const form = document.getElementById('birth-form');
   const precision = [...document.querySelectorAll('input[name="precision"]')];
@@ -79,58 +80,6 @@
   const timezoneCustomField = document.getElementById('timezone-custom-field');
   const timezoneCustomInput = document.getElementById('timezone-custom');
 
-  function gregorianJdn(year, month, day) {
-    const a = Math.floor((14 - month) / 12);
-    const y = year + 4800 - a;
-    const m = month + 12 * a - 3;
-    return day + Math.floor((153 * m + 2) / 5) + 365 * y +
-      Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
-  }
-  function calculateDayPillar(dateText) {
-    const [year, month, day] = dateText.split('-').map(Number);
-    if (year < 1801 || year > 2149) return null;
-    const jdn = gregorianJdn(year, month, day);
-    const remainder = (jdn - 10) % 60;
-    const sequence = remainder === 0 ? 60 : remainder;
-    const stems = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
-    const branches = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-    const index = sequence - 1;
-    return stems[index % 10] + branches[index % 12];
-  }
-  function approximateRangeCrossesMidnight(timeText, uncertaintyValue) {
-    if (uncertaintyValue === 'unknown') return true;
-    const [hours, minutes] = timeText.split(':').map(Number);
-    const center = hours * 60 + minutes;
-    const error = Number(uncertaintyValue);
-    return center - error < 0 || center + error >= 1440;
-  }
-
-  function hourBranchFromTime(timeText) {
-    const [hour] = timeText.split(':').map(Number);
-    if (hour === 23 || hour === 0) return '子';
-    const branches = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-    return branches[Math.floor((hour + 1) / 2) % 12];
-  }
-  function approximateRangeCrossesHourBoundary(timeText, uncertaintyValue) {
-    if (uncertaintyValue === 'unknown') return true;
-    const [hours, minutes] = timeText.split(':').map(Number);
-    const center = hours * 60 + minutes;
-    const error = Number(uncertaintyValue);
-    const lower = center - error;
-    const upper = center + error;
-    const boundaries = [60,180,300,420,540,660,780,900,1020,1140,1260,1380,1440];
-    return boundaries.some(boundary => lower <= boundary && boundary <= upper);
-  }
-  function calculateHourPillar(dayPillar, branch) {
-    if (!dayPillar || !branch) return null;
-    const stems = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
-    const branches = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-    const ziStart = {'甲':'甲','己':'甲','乙':'丙','庚':'丙','丙':'戊','辛':'戊','丁':'庚','壬':'庚','戊':'壬','癸':'壬'};
-    const start = stems.indexOf(ziStart[dayPillar[0]]);
-    const branchIndex = branches.indexOf(branch);
-    if (start < 0 || branchIndex < 0) return null;
-    return stems[(start + branchIndex) % 10] + branch;
-  }
   function syncPrecision() {
     const p = precision.find(x => x.checked).value;
     clock.classList.toggle('hidden', p === 'unknown' || p === 'branch');
@@ -170,15 +119,19 @@
     const precisionText = {exact:'確切時間', approximate:'約略時間（±'+(uncertainty.value === 'unknown' ? '不確定' : uncertainty.value+' 分鐘')+'）', branch:'只知道時辰', unknown:'出生時間不詳'}[p];
     document.getElementById('empty-state').classList.add('hidden');
     document.getElementById('result-state').classList.remove('hidden');
-    const crossesMidnight = p === 'approximate' && approximateRangeCrossesMidnight(timeText, uncertainty.value);
-    const crossesHourBoundary = p === 'approximate' && approximateRangeCrossesHourBoundary(timeText, uncertainty.value);
-    const branchCrossesDayBoundary = p === 'branch' && branchSelect.value === '子時';
-    const dayPillar = crossesMidnight || branchCrossesDayBoundary ? null : calculateDayPillar(date);
-    let hourBranch = null;
-    if (p === 'branch') hourBranch = branchSelect.value.replace('時','');
-    else if (p === 'exact' || p === 'approximate') hourBranch = hourBranchFromTime(timeText);
-    const hourPillar = dayPillar && !crossesHourBoundary && p !== 'unknown'
-      ? calculateHourPillar(dayPillar, hourBranch) : null;
+    const {
+      dayPillar,
+      hourPillar,
+      crossesMidnight,
+      crossesHourBoundary,
+      branchCrossesDayBoundary
+    } = resolveDayHour({
+      dateText: date,
+      precision: p,
+      timeText: p === 'exact' || p === 'approximate' ? timeText : '',
+      uncertaintyValue: uncertainty.value,
+      branch: p === 'branch' ? branchSelect.value.replace('時','') : ''
+    });
     document.getElementById('day-pillar-value').textContent = dayPillar || '待確認';
     document.getElementById('hour-pillar-value').textContent = hourPillar || '待確認';
     document.getElementById('calculation-notice').innerHTML = dayPillar
