@@ -214,7 +214,7 @@ https://caipu.donglishuzhai.net/chapter/3727.html
 
 - 研究分支：`research/classical-text-collation`
 - 分支基礎：`fix/solar-term-hko-24-validation`
-- 本文件建立後的 commit：由 GitHub 建立檔案時回填。
+- 本文件建立 commit：`7649a8019549b4e5b97a040aecbf60b64589de65`。
 - PR：尚未建立。
 - 程式測試：本輪未執行；本輪只有文獻來源及版本研究，沒有程式修改。
 - PR #2：保持 Open、未合併。
