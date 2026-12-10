@@ -30,6 +30,9 @@ python scripts/validate_cwa_solar_terms.py /tmp/solar_terms_2012.json --referenc
 
 python scripts/generate_solar_terms.py --ephemeris ./ephemeris/de442s.bsp --start-year 1969 --end-year 1969 --output /tmp/solar_terms_1969.json
 python scripts/validate_hko_solar_term_dates.py /tmp/solar_terms_1969.json
+python scripts/validate_hko_historical_solar_term_dates.py data/candidate/solar_terms_1969_2026.json \
+  --references tests/fixtures/hko_solar_term_dates_1970_2011.csv \
+  --output /tmp/hko_solar_term_dates_1970_2011_validation.csv
 python scripts/validate_january_pillar_boundaries.py --events-1969 /tmp/solar_terms_1969.json --events-2012 /tmp/solar_terms_2012.json
 ```
 
@@ -47,6 +50,8 @@ python scripts/generate_solar_terms.py \
   --start-year 1969 --end-year 2026 \
   --output /tmp/solar_terms_candidate_1969_2026.json
 ```
+
+`tests/fixtures/hko_solar_term_dates_1970_2011.csv` contains 1,008 date-only references from HKO annual calendars. It uses fixed UTC+8 standard time, not historical Hong Kong DST. `scripts/extract_hko_historical_solar_term_dates.py` is only needed to refresh this fixture; routine validation uses the checked-in CSV and its SHA-256 sidecar.
 
 目前 CI 已確認候選檔包含 1,392 個事件（58 年 × 24）。1969 年 HKO 24 項日期級參考相符；1970–2011 年 HKO 1,008 項日期級參考有 1,007 項完全相符及 1 項近午夜邊界例外；2012 年臺北市官方 24 項分鐘級參考通過。這些結果不等於 1970–2011 年分鐘級時刻已逐年驗證，候選檔不得直接作為正式排盤資料。
 
