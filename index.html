@@ -249,8 +249,8 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
       const offsetText = 'UTC' + sign + String(Math.floor(absolute / 3600)).padStart(2,'0') + ':' + String(Math.floor((absolute % 3600) / 60)).padStart(2,'0') + (absolute % 60 ? ':' + String(absolute % 60).padStart(2,'0') : '');
       calculationNotice.innerHTML = '<strong>四柱候選計算完成（非正式驗收）</strong><br>' +
         '年柱、月柱依節氣瞬間判定；日柱依 CWA 2022《天文日曆》JDN 規則；時柱依五鼠遁。<br>' +
-        '節氣資料：' + escapeHtml(solarTermDataset.ephemeris) + ' / ' + escapeHtml(solarTermDataset.calculation_library) + ' ' + escapeHtml(solarTermDataset.calculation_library_version) + '，' + solarTermDataset.event_count + ' 個事件；資料 SHA-256 ' + escapeHtml(solarTermChecksum.trim().split(/\\s+/)[0]) + '。<br>' +
-        '時區資料：IANA tzdb ' + escapeHtml(fullChart.timezoneDatabaseVersion) + '；資料 SHA-256 ' + escapeHtml(timezoneChecksum.trim().split(/\\s+/)[0]) + '；UTC offset ' + offsetText + '；fold=' + fullChart.timezoneFold + '.<br>' +
+        '節氣資料：' + escapeHtml(solarTermDataset.ephemeris) + ' / ' + escapeHtml(solarTermDataset.calculation_library) + ' ' + escapeHtml(solarTermDataset.calculation_library_version) + '，' + solarTermDataset.event_count + ' 個事件；資料 SHA-256 ' + escapeHtml(solarTermChecksum.trim().split(/\s+/)[0]) + '。<br>' +
+        '時區資料：IANA tzdb ' + escapeHtml(fullChart.timezoneDatabaseVersion) + '；資料 SHA-256 ' + escapeHtml(timezoneChecksum.trim().split(/\s+/)[0]) + '；UTC offset ' + offsetText + '；fold=' + fullChart.timezoneFold + '.<br>' +
         '年界：' + escapeHtml(fullChart.yearBoundaryTerm) + ' @ ' + escapeHtml(fullChart.yearBoundaryUtc) + '<br>' +
         '月界：' + escapeHtml(fullChart.monthBoundaryTerm) + ' @ ' + escapeHtml(fullChart.monthBoundaryUtc) + '<br>' +
         '<strong>限制：</strong>1970–2011 年尚未逐年完成官方分鐘級驗證；此候選資料不可視為正式驗收或確定性預測。';
@@ -278,7 +278,7 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
         '<p><b>時間精確度：</b>' + escapeHtml(precisionText) + '</p>' +
         '<p><b>出生地：</b>' + escapeHtml(place) + '</p>' +
         '<p><b>IANA 時區：</b>' + escapeHtml(zone) + '</p>' +
-        '<p><b>時區資料版本：</b>' + escapeHtml(timezoneDatabase.tzdb_version) + '；SHA-256 ' + escapeHtml(timezoneChecksum.trim().split(/\\s+/)[0]) + '</p>' +
+        '<p><b>時區資料版本：</b>' + escapeHtml(timezoneDatabase.tzdb_version) + '；SHA-256 ' + escapeHtml(timezoneChecksum.trim().split(/\s+/)[0]) + '</p>' +
         '<p><b>規則版本：</b>zi_ping_core_v1 / zi_zheng</p>';
     }
   });
