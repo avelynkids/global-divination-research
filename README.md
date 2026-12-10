@@ -5,7 +5,7 @@
 ## 網站目前狀態
 
 - 根目錄 `index.html` 已是可操作的研究預覽：確切出生時間可計算候選四柱；約略時間、只知道時辰及時間不詳會分析整個可能當地時間區間的年柱／月柱，若跨越節氣交界則列出多組可能及交界紀錄，日柱／時柱則依時間精度分別顯示可確定欄位。
-- **所有四柱結果仍屬研究候選，不是正式驗收或正式命盤**。畫面會顯示資料版本、UTC 標準化結果、節氣交界、時區版本及資料 SHA-256。
+- **所有四柱結果仍屬研究候選，不是正式驗收或正式命盤**。畫面會顯示資料版本、UTC 標準化結果、節氣交界、時區版本及資料 SHA-256，並可在瀏覽器本機匯出完整 JSON 計算紀錄（原始輸入、標準化時間、規則版本、來源雜湊、計算結果及邊界軌跡）。
 - 精確時間欄位支援秒；DST 不存在的本地時間會拒絕，DST 重複時間會要求選擇 fold=0／fold=1。
 - Python 與瀏覽器均有日柱、時柱、時區、年柱／月柱及精確時刻四柱模組；出生時間精度分析也有 Python／JavaScript 對照。
 - DE442s/Skyfield 1.55 已在 CI 生成 2013–2028 共 384 個事件；HKO 九個選定年度 216/216、CWA 2017–2026 共 240/240、臺北市政府 2012 年曆象表 24/24，均通過 60 秒分鐘解析度容差；HKO 1969 年 24/24 節氣日期亦通過日期級核對（不宣稱分鐘精度）。
@@ -32,9 +32,9 @@
 | 節氣事件求解 | engine/solar_terms.py | DE442s 實際生成 2013–2028 樣本；HKO 九個年度全 216 項分鐘級驗證通過 |
 | 年柱／月柱 | engine/calendar_pillars.py | 候選實作；選定官方樣本與邊界案例通過，1970–2011 尚未逐年驗證 |
 | 四柱整合 | engine/bazi_chart.py | 候選入口；2022 參考案例通過，整體支援範圍仍待驗收 |
-| 出生時間精度 | engine/bazi_day_hour.py | exact／approximate／branch／unknown 的日／時可確定欄位判定 |
+| 出生時間精度 | engine/bazi_day_hour.py、engine/bazi_uncertainty.py | exact／approximate／branch／unknown 的日／時可確定欄位及年／月柱區間候選判定 |
 | 瀏覽器時區轉換 | web/timezone-utils.mjs | 固定 IANA tzdb 2026f；拒絕 gap、要求 fold 選擇 |
-| 瀏覽器四柱整合 | web/bazi-engine.mjs | 確切時間四柱研究候選計算；與 Python 交叉測試 |
+| 瀏覽器四柱整合 | web/bazi-engine.mjs | 確切時間四柱與不確定時間年／月柱區間候選計算；與 Python 交叉測試 |
 | 瀏覽器資料版本 | web/tzdb-2026f.json | 486 IANA zones、19,648 個 transition records；SHA-256 sidecar |
 
 ## 節氣計算
