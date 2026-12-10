@@ -20,6 +20,10 @@ CASES = [
     ("New York after spring gap", "2024-03-10", "03:30", "America/New_York", None),
     ("Kathmandu non-hour offset", "2022-03-15", "12:00", "Asia/Kathmandu", None),
     ("Taipei 2026 birth", "2026-02-04", "12:00", "Asia/Taipei", None),
+    ("Zi hour begins at 23:00:00", "2022-10-10", "23:00:00", "Asia/Taipei", None),
+    ("Zi hour last second", "2022-10-10", "23:59:59", "Asia/Taipei", None),
+    ("Zi hour after midnight", "2022-10-11", "00:00:00", "Asia/Taipei", None),
+    ("Chou hour begins at 01:00:00", "2022-10-11", "01:00:00", "Asia/Taipei", None),
 ]
 
 
@@ -34,10 +38,12 @@ def main():
     cases = []
     for label, date_text, time_text, zone, fold in CASES:
         year, month, day = map(int, date_text.split("-"))
-        hour, minute = map(int, time_text.split(":"))
+        clock_parts = list(map(int, time_text.split(":")))
+        hour, minute = clock_parts[:2]
+        second = clock_parts[2] if len(clock_parts) == 3 else 0
         result = calculate_four_pillars(
             date(year, month, day),
-            time(hour, minute),
+            time(hour, minute, second),
             zone,
             events,
             day_boundary_rule="zi_zheng",
