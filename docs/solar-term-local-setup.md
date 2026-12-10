@@ -27,7 +27,7 @@ python scripts/validate_cwa_solar_terms.py /tmp/solar_terms_2013_2028.json \
 
 第二個驗證器使用 CWA 2024–2026 年度日曆 PDF 的 72 項臺灣時間參考值；資料列已保存來源 URL、PDF 頁碼及 UTC+8 時區。兩個官方來源分開驗證，不合併分鐘值。最新 CI 中 HKO 216 項與 CWA 72 項均已通過。CWA 年度 PDF 公開可讀，不需要 CWA API 金鑰。
 
-這份樣本不是完整的 1970–2026 歷史驗收。另有 2017–2023 年 CWA 官方參考資料 168 項，已加入第二次驗證命令及 CI；CI 已完成 168/168 項比對，最大絕對差異為 30.383 秒；成功紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48452671938。2017 年 PDF 頁序欄位已修正，後續 CI 將再確認修正後版本。
+這份樣本不是完整的 1970–2026 歷史驗收。另有 2017–2023 年 CWA 官方參考資料 168 項，已加入第二次驗證命令及 CI；CI 已完成 168/168 項比對，最大絕對差異為 30.383 秒；成功紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48452671938。2017 年 PDF 頁序欄位已修正，修正後版本亦已通過 CI；紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48452760651。
 
 ## 3. 產生初始出生範圍候選資料
 
