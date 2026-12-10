@@ -47,7 +47,7 @@
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions：Validate DE442s solar terms 已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項及 2024 兩個前置節點的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。這仍是八個選取年度的官方交叉驗證，不代表所有年份或年柱／月柱模組已正式驗收。執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445677417
+GitHub Actions：Validate DE442s solar terms 已成功下載 JPL DE442s、生成 2013–2028 共 384 個節氣事件，並通過 HKO 九個選取年度 216 項及 2024 兩個前置節點的 60 秒容差檢查；同次執行 40 項 Python 單元測試全部通過。這仍是八個選取年度的官方交叉驗證，不代表所有年份或年柱／月柱模組已正式驗收。執行紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48445981013
 
 ## 免費工具原則
 
