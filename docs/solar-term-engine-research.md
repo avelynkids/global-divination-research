@@ -93,7 +93,9 @@
 - HKO 2026 年 1–12 月月曆（各月列出該月兩個節氣）：https://www.hko.gov.hk/en/gts/astron2026/files/2026cal01.pdf 至 https://www.hko.gov.hk/en/gts/astron2026/files/2026cal12.pdf
 - HKO 2026 年天文年曆索引：https://www.hko.gov.hk/en/gts/astron2026/almanac2026_index.htm
 - HKO 二十四節氣黃經說明：https://www.hko.gov.hk/en/gts/time/24solarterms.htm
-- CWA 節氣日期集 A0087-003 說明：https://opendata.cwa.gov.tw/opendatadoc/Astronomy/A0087-003.pdf
+- CWA 節氣日期集 A-A0087-003 說明：https://opendata.cwa.gov.tw/opendatadoc/Astronomy/A0087-003.pdf
+- 臺北市政府開放資料《2012 曆象表》（標示東經 120 度平均太陽時，含 24 節氣日期與時分）：https://data.taipei/api/dataset/392d0652-887f-454b-88a3-ae9d86a949bc/resource/d3b56427-78b9-48df-984a-8db7d3e2f3ec/download
+- HKO《1969 年公曆與農曆日期對照表》（只列節氣日期，不列交節時刻；附香港夏令時間說明）：https://www.weather.gov.hk/tc/gts/time/calendar/pdf/files/1969.pdf
 - CWA 2022《天文日曆》日干支 JDN 範例：https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf
 - Skyfield 座標系統文件：https://rhodesmill.org/skyfield/coordinates.html
 - Skyfield 本機星曆檔載入文件：https://rhodesmill.org/skyfield/api.html
