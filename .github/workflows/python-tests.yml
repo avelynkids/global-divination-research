@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, "feat/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "feat/**"]
 
 permissions:
   contents: read
@@ -39,6 +39,19 @@ jobs:
         run: node scripts/validate_visible_stem_ten_gods.mjs
       - name: Validate browser form UI smoke test
         run: node scripts/validate_index_ui_smoke.mjs
+      - name: Validate GitHub Pages static-site bundle
+        run: |
+          mkdir -p /tmp/site-bundle/data/candidate
+          cp index.html /tmp/site-bundle/index.html
+          cp -R web /tmp/site-bundle/web
+          cp data/candidate/solar_terms_1969_2026.json /tmp/site-bundle/data/candidate/
+          cp data/candidate/solar_terms_1969_2026.json.sha256 /tmp/site-bundle/data/candidate/
+          test -s /tmp/site-bundle/index.html
+          test -s /tmp/site-bundle/web/bazi-engine.mjs
+          test -s /tmp/site-bundle/web/ten-god.mjs
+          test -s /tmp/site-bundle/web/tzdb-2026f.json
+          test -s /tmp/site-bundle/data/candidate/solar_terms_1969_2026.json
+          test -s /tmp/site-bundle/data/candidate/solar_terms_1969_2026.json.sha256
       - name: Validate browser day/hour parity against Python engine
         run: |
           python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json

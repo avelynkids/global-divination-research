@@ -1,0 +1,56 @@
+name: Deploy static website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Assemble static website
+        run: |
+          mkdir -p _site/data/candidate
+          cp index.html _site/index.html
+          cp -R web _site/web
+          cp data/candidate/solar_terms_1969_2026.json _site/data/candidate/
+          cp data/candidate/solar_terms_1969_2026.json.sha256 _site/data/candidate/
+          test -s _site/index.html
+          test -s _site/web/bazi-engine.mjs
+          test -s _site/web/tzdb-2026f.json
+          test -s _site/data/candidate/solar_terms_1969_2026.json
+          test -s _site/data/candidate/solar_terms_1969_2026.json.sha256
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
