@@ -64,6 +64,11 @@ const precision = ["exact","approximate","branch","unknown"].map(value => {
 });
 elements["birth-form"].reportValidity = () => true;
 const createdLinks = [];
+let exportedBlob = null;
+const originalCreateObjectURL = URL.createObjectURL;
+const originalRevokeObjectURL = URL.revokeObjectURL;
+URL.createObjectURL = blob => { exportedBlob = blob; return "blob:smoke-test"; };
+URL.revokeObjectURL = () => {};
 globalThis.document = {
   body:{appendChild(link){createdLinks.push(link);}},
   createElement(tag) {
@@ -114,6 +119,12 @@ try {
   assert.equal(createdLinks.length, 1);
   assert.match(createdLinks[0].download, /2022-10-10/);
   assert.equal(createdLinks[0].wasClicked, true);
+  const exactRecord = JSON.parse(await exportedBlob.text());
+  assert.equal(exactRecord.schema_version, "bazi-calculation-record-v1");
+  assert.equal(exactRecord.result.year_pillar, "壬寅");
+  assert.equal(exactRecord.input.geographic_coordinates, null);
+  assert.equal(exactRecord.system.school, "子平真詮核心版本（專案規格）");
+  assert.equal(exactRecord.data_provenance.timezone_database_version, "2026f");
 
   elements["birth-time"].value = "23:00:01";
   await submit();
@@ -168,6 +179,11 @@ try {
   assert.equal(elements["month-pillar-value"].textContent, "多種可能");
   assert.match(elements["calculation-notice"].innerHTML, /存在多組可能值/);
   assert.match(elements["calculation-notice"].innerHTML, /驚蟄/);
+  elements["export-record"].listeners.click();
+  const uncertainRecord = JSON.parse(await exportedBlob.text());
+  assert.equal(uncertainRecord.result.year_month_possibilities.status, "ambiguous");
+  assert.equal(uncertainRecord.result.year_month_possibilities.possible_pairs.length, 2);
+  assert.ok(uncertainRecord.result.year_month_possibilities.jie_boundaries_in_interval.length > 0);
 
   setPrecision("branch");
   elements["birth-branch"].value = "亥時";
@@ -177,5 +193,7 @@ try {
 
   console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, jie-boundary ambiguity, and local calculation-record export.");
 } finally {
+  URL.createObjectURL = originalCreateObjectURL;
+  URL.revokeObjectURL = originalRevokeObjectURL;
   fs.unlinkSync(tempModule);
 }
