@@ -143,7 +143,9 @@
     const custom = timezoneSelect.value === 'other';
     timezoneCustomField.classList.toggle('hidden', !custom);
     timezoneCustomInput.required = custom;
+    if (!custom) timezoneCustomInput.setCustomValidity('');
   }
+  timezoneCustomInput.addEventListener('input', () => timezoneCustomInput.setCustomValidity(''));
   timezoneSelect.addEventListener('change', syncTimezone);
   syncTimezone();
 
