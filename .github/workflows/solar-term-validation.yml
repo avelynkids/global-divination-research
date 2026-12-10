@@ -164,5 +164,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.ref_name }}
+      - name: Commit SHA-256 manifests for browser data assets
+        if: github.ref_name == 'fix/solar-term-hko-24-validation'
+        run: |
+          sha256sum web/tzdb-2026f.json > web/tzdb-2026f.json.sha256
+          sha256sum data/candidate/solar_terms_1969_2026.json > data/candidate/solar_terms_1969_2026.json.sha256
+          git add web/tzdb-2026f.json.sha256 data/candidate/solar_terms_1969_2026.json.sha256
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add SHA-256 manifests for browser calculation data"
+            git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push origin "HEAD:${BRANCH}"
+          fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
       - name: Validate browser form end-to-end smoke test
         run: node scripts/validate_index_ui_smoke.mjs
