@@ -13,11 +13,16 @@ from datetime import date
 from io import BytesIO
 from pathlib import Path
 import re
+import sys
 import time
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from pypdf import PdfReader
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from engine.solar_terms import load_solar_term_events
 
