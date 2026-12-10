@@ -124,14 +124,10 @@ try {
   assert.equal(exactRecord.result.year_pillar, "壬寅");
   assert.equal(exactRecord.visible_stem_ten_gods.rule_version, "visible_stem_ten_god_v1");
   assert.deepEqual(exactRecord.visible_stem_ten_gods.entries.map(x => x.ten_god), ["七殺","偏財","比肩","偏印"]);
-  assert.equal(exactRecord.visible_stem_ten_gods.rule_version, "visible_stem_ten_god_v1");
-  assert.deepEqual(exactRecord.visible_stem_ten_gods.entries.map(x => x.ten_god), ["七殺","偏財","比肩","偏印"]);
   assert.equal(exactRecord.input.geographic_coordinates, null);
   assert.equal(exactRecord.system.school, "子平真詮核心版本（專案規格）");
   assert.equal(exactRecord.validation_coverage.evidence_level, "official_minute_level_references");
   assert.match(elements["summary"].innerHTML, /official_minute_level_references/);
-  assert.match(elements["visible-ten-gods"].innerHTML, /七殺/);
-  assert.match(elements["visible-ten-gods"].innerHTML, /偏財/);
   assert.match(elements["visible-ten-gods"].innerHTML, /七殺/);
   assert.match(elements["visible-ten-gods"].innerHTML, /偏財/);
   assert.equal(exactRecord.result.day_hour_trace.day_pillar, "丙申");
@@ -185,6 +181,7 @@ try {
   await submit();
   assert.equal(elements["day-pillar-value"].textContent, "丙申");
   assert.equal(elements["hour-pillar-value"].textContent, "待確認");
+  assert.match(elements["visible-ten-gods"].innerHTML, /比肩/);
   assert.match(elements["visible-ten-gods"].innerHTML, /未能確定/);
   assert.equal(elements["year-pillar-value"].textContent, "壬寅");
   assert.equal(elements["month-pillar-value"].textContent, "庚戌");
