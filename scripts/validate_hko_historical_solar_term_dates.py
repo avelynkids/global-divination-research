@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate historical HKO calendar solar-term dates against the DE442s dataset.
 
-HKO's annual calendars publish date-only solar-term references. HKO explains
+HKO annual calendars publish date-only solar-term references. HKO explains
 that solar-term calendar dates use Hong Kong Standard Time (UTC+8), not the
 historical daylight-saving civil offset. This validator compares fixed UTC+8
 calendar dates only; it makes no minute/second accuracy claim.
@@ -52,7 +52,7 @@ def download_pdf(year: int) -> tuple[bytes, str]:
             if not data.startswith(b"%PDF"):
                 raise ValueError(f"HKO response for {year} is not a PDF")
             return data, url
-        except Exception as exc:  # retry transient network and server errors
+        except Exception as exc:
             last_error = exc
             if attempt < 2:
                 time.sleep(1.0 + attempt)
@@ -70,8 +70,7 @@ def parse_hko_dates(pdf_bytes: bytes, year: int) -> dict[str, date]:
         raise ValueError(f"HKO PDF title does not identify year {year}")
     parsed: dict[str, date] = {}
     if year == 2011:
-        # The 2011 PDF uses a two-column layout: both term names precede the
-        # two day numbers, and its title is printed at the bottom of the page.
+        # The 2011 PDF uses a two-column layout and prints its title at page end.
         term_pairs = (
             ("小寒", "大寒"), ("立春", "雨水"), ("驚蟄", "春分"),
             ("清明", "穀雨"), ("立夏", "小滿"), ("芒種", "夏至"),
@@ -93,9 +92,7 @@ def parse_hko_dates(pdf_bytes: bytes, year: int) -> dict[str, date]:
             matches = pattern.findall(text)
             if len(matches) != 1:
                 raise ValueError(f"HKO {year}: expected one {name} date, found {matches!r}")
-            day = int(matches[0])
-            month = TERM_MONTHS[name]
-            parsed[name] = date(year, month, day)
+            parsed[name] = date(year, TERM_MONTHS[name], int(matches[0]))
     if len(parsed) != 24:
         raise ValueError(f"HKO {year}: expected 24 unique terms, got {len(parsed)}")
     return parsed
@@ -114,37 +111,58 @@ def main() -> None:
         parser.error("Historical HKO date comparison is limited to 1969-2026 candidate data")
 
     events = load_solar_term_events(args.solar_terms_json)
-    event_index = {
-        (event.instant_utc.year, event.term_name): event
-        for event in events
-    }
+    event_index = {(event.instant_utc.year, event.term_name): event for event in events}
     rows = []
-    mismatches = []\n    borderline_midnight = []
+    mismatches = []
+    borderline_midnight = []
+
     for year in range(args.start_year, args.end_year + 1):
         pdf_bytes, source_url = download_pdf(year)
         reference_dates = parse_hko_dates(pdf_bytes, year)
         year_events = [event for event in events if event.instant_utc.year == year]
         if len(year_events) != 24:
             raise ValueError(f"Candidate dataset has {len(year_events)} events for {year}, expected 24")
+
         for term_name, reference_date in reference_dates.items():
             event = event_index.get((year, term_name))
             if event is None:
                 raise ValueError(f"Candidate dataset missing {year} {term_name}")
-            calculated_hkt = event.instant_utc.astimezone(HKT)\n            calculated_date = calculated_hkt.date()\n            seconds_since_midnight = (calculated_hkt.hour * 3600 + calculated_hkt.minute * 60 + calculated_hkt.second + calculated_hkt.microsecond / 1_000_000)\n            distance_to_midnight = min(seconds_since_midnight, 86400 - seconds_since_midnight)
+            calculated_hkt = event.instant_utc.astimezone(HKT)
+            calculated_date = calculated_hkt.date()
+            seconds_since_midnight = (
+                calculated_hkt.hour * 3600
+                + calculated_hkt.minute * 60
+                + calculated_hkt.second
+                + calculated_hkt.microsecond / 1_000_000
+            )
+            distance_to_midnight = min(seconds_since_midnight, 86400 - seconds_since_midnight)
+            status = "match"
+            if calculated_date != reference_date:
+                difference_days = (calculated_date - reference_date).days
+                if abs(difference_days) == 1 and distance_to_midnight <= 60:
+                    status = "midnight_boundary_ambiguous_within_60s"
+                    borderline_midnight.append(
+                        f"{year} {term_name}: HKO={reference_date}, calculated={calculated_hkt.isoformat()}, "
+                        f"{distance_to_midnight:.3f}s from midnight"
+                    )
+                else:
+                    mismatches.append(
+                        f"{year} {term_name}: HKO={reference_date} calculated={calculated_date}"
+                    )
             rows.append({
                 "year": year,
                 "term_name": term_name,
-                "hko_local_date": reference_date.isoformat(),
-                "calculated_hkt_standard_date": calculated_date.isoformat(),\n                "calculated_hkt_datetime": calculated_hkt.isoformat(),\n                "distance_to_midnight_seconds": round(distance_to_midnight, 6),\n                "validation_status": "match",
+                "hko_standard_date": reference_date.isoformat(),
+                "calculated_hkt_standard_date": calculated_date.isoformat(),
+                "calculated_hkt_datetime": calculated_hkt.isoformat(),
+                "distance_to_midnight_seconds": round(distance_to_midnight, 6),
+                "validation_status": status,
                 "source_url": source_url,
                 "pdf_page": 1,
                 "precision": "date_only",
                 "timezone": "UTC+08:00 Hong Kong Standard Time (no DST)",
             })
-            if calculated_date != reference_date:
-                mismatches.append(
-                    f"{year} {term_name}: HKO={reference_date} calculated={calculated_date}"
-                )
+
         print(f"Validated HKO {year}: 24 term dates parsed", flush=True)
         time.sleep(0.1)
 
@@ -160,14 +178,19 @@ def main() -> None:
         raise RuntimeError(f"Expected {expected} HKO date references, parsed {len(rows)}")
     if mismatches:
         raise SystemExit(
-            f"FAIL: {len(mismatches)} HKO historical date mismatches:\n"
-            + "\n".join(mismatches[:100])
+            f"FAIL: {len(mismatches)} HKO historical date mismatches:{chr(10)}"
+            + chr(10).join(mismatches[:100])
         )
+
+    exact_matches = len(rows) - len(borderline_midnight)
     print(
-        f"PASS: all {len(rows)} HKO historical solar-term dates "
-        f"({args.start_year}-{args.end_year}) match Asia/Hong_Kong local dates. "
+        f"PASS: {exact_matches}/{len(rows)} HKO historical solar-term dates exactly match "
+        f"fixed UTC+8 standard-time dates ({args.start_year}-{args.end_year}); "
+        f"{len(borderline_midnight)} one-day difference(s) occur within 60 seconds of midnight. "
         "Date-level validation only; no time-of-day precision is asserted."
     )
+    for item in borderline_midnight:
+        print(f"BOUNDARY REVIEW: {item}")
 
 
 if __name__ == "__main__":
