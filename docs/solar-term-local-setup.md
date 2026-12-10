@@ -66,7 +66,7 @@ python -m unittest discover -s tests -v
 - `web/bazi-engine.mjs`：精確出生時間的四柱整合入口。
 - `web/tzdb-2026f.json`：固定 IANA tzdb 2026f（486 zones、19,648 transitions），支援 1970–2026 出生年份。
 
-`index.html` 目前只連接日柱／時柱部分；完整四柱函式已與 Python 對照，但尚未接入表單及候選節氣資料載入。
+`index.html` 已接入固定 tzdb 與 `data/candidate/solar_terms_1969_2026.json`：確切時間可產生四柱研究候選結果；約略／時辰／未知時間只顯示目前可確定的日柱／時柱，年柱／月柱標示待確認。候選資料不是正式驗收資料。資料 SHA-256 分別記錄於 `.sha256` sidecar。
 
 ```bash
 python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json
@@ -84,7 +84,7 @@ python scripts/export_browser_full_chart_parity_cases.py /tmp/solar_terms_2013_2
 node scripts/validate_browser_full_chart_parity.mjs /tmp/full-chart-parity-cases.json
 ```
 
-對照案例包含日柱／時柱 9 個公曆日期、120 組日干與時支、48 個鐘點及 6 個出生時間不確定性／錯誤案例；年柱／月柱 26 個 UTC 時點；時區 9 個有效案例及 4 個 gap/fold 案例；完整精確時刻四柱 7 個案例（含 DST fold）。所有結果與 Python 引擎一致。CI 同時抽取 `index.html` 的 inline module script 執行 `node --check`。
+對照案例包含日柱／時柱 9 個公曆日期、120 組日干與時支、52 個鐘點及 8 個由 Python 產生的出生時間精度案例；年柱／月柱 38 個 UTC 時點（含交節前 1 微秒）；時區 9 個有效案例及 4 個 gap/fold 案例；完整精確時刻四柱 11 個案例（含秒級時辰交界與 DST fold）。所有結果與 Python 引擎一致。另以 `node scripts/validate_index_ui_smoke.mjs` 驗證實際表單的確切時間、秒級輸入、DST gap/fold、子時時辰輸入、約略時間跨午夜及時間不詳流程。CI 同時抽取 `index.html` 的 inline module script 執行 `node --check`。
 
 本機預覽網站時，ES module 必須透過 HTTP 載入：
 
@@ -96,12 +96,12 @@ python -m http.server 8000
 
 ## 6. 正式資料集尚未核准
 
-目前不要將候選 JSON 複製或改名為 `data/solar_terms.json`，也不要讓公開網站載入候選資料。正式資料集仍須完成：
+目前不要將候選 JSON 複製或改名為 `data/solar_terms.json`，也不要把研究預覽的候選結果標示為正式排盤。`index.html` 載入候選資料僅供研究預覽，不代表正式資料核准。正式資料集仍須完成：
 
 - 1970–2011 初始出生範圍的歷史年度官方分鐘級交叉驗證；1969 年前置立春、大雪已有日期級核對，2012 年已有 24 項分鐘級核對。
 - ΔT、UTC、閏秒及遠期時間尺度政策審查。
 - HKO、CWA 等資料來源的授權與使用條款審查。
-- 完整四柱函式 parity 已通過；仍須將固定 tzdb、節氣資料載入與四柱引擎接入 `index.html`，完成表單端到端測試。
+- 精確時間四柱函式 parity 與表單 smoke test 已通過；仍須完成約略／只知道時辰／未知時間下年柱與月柱的可能值區間分析，以及更完整的產品端到端驗收。
 - 年柱、月柱及四柱整合測試與正式驗收。
 
 DE442s 的星曆覆蓋範圍不等於 UTC 時刻精度已在整段範圍驗證。1850 年立春之前的出生日期需要 1849 年前置節氣；現有資料生成政策不承諾該邊界的完整四柱。
