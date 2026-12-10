@@ -1,3 +1,5 @@
+export const BAZI_ENGINE_VERSION = "bazi-engine-v1";
+
 import { localCivilToUtc, offsetAtUtcMilliseconds } from "./timezone-utils.mjs";
 import { JIE_TO_MONTH_BRANCH, resolveDayHour, utcInstantToEpochMicroseconds, yearMonthPillarsAt } from "./pillar-utils.mjs";
 
