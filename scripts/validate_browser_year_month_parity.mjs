@@ -7,8 +7,8 @@ for (const item of payload.cases) {
   if (result.yearPillar !== item.expected_year || result.monthPillar !== item.expected_month) {
     throw new Error(`${item.label}: expected ${item.expected_year}/${item.expected_month}, got ${result.yearPillar}/${result.monthPillar}`);
   }
-  if (result.yearBoundaryUtc !== new Date(item.expected_year_boundary_utc).toISOString() ||
-      result.monthBoundaryUtc !== new Date(item.expected_month_boundary_utc).toISOString()) {
+  if (Date.parse(result.yearBoundaryUtc) !== Date.parse(item.expected_year_boundary_utc) ||
+      Date.parse(result.monthBoundaryUtc) !== Date.parse(item.expected_month_boundary_utc)) {
     throw new Error(`${item.label}: boundary trace mismatch`);
   }
 }
