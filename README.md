@@ -44,6 +44,14 @@
 
 ## 測試
 
+本機預覽網站（ES module 需經 HTTP 載入，不要直接以 `file://` 開啟）：
+
+```bash
+python -m http.server 8000
+```
+
+然後開啟 `http://localhost:8000`。
+
 在 Python 3.10+ 環境執行：
 
 ```bash
