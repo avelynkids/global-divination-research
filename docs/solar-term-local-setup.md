@@ -66,7 +66,7 @@ python -m unittest discover -s tests -v
 - `web/bazi-engine.mjs`：精確出生時間的四柱整合入口。
 - `web/tzdb-2026f.json`：固定 IANA tzdb 2026f（486 zones、19,648 transitions），支援 1970–2026 出生年份。
 
-`index.html` 已接入固定 tzdb 與 `data/candidate/solar_terms_1969_2026.json`：確切時間可產生四柱研究候選結果；約略／時辰／未知時間只顯示目前可確定的日柱／時柱，年柱／月柱標示待確認。候選資料不是正式驗收資料。資料 SHA-256 分別記錄於 `.sha256` sidecar。
+`index.html` 已接入固定 tzdb 與 `data/candidate/solar_terms_1969_2026.json`：確切時間可產生四柱研究候選結果；約略／時辰／未知時間會計算整個可能時間區間的年柱／月柱候選值，若跨越節氣則顯示多組可能及節氣邊界紀錄。54 組 Python／JavaScript parity 與表單 smoke test 已通過。候選資料不是正式驗收資料。資料 SHA-256 分別記錄於 `.sha256` sidecar。
 
 ```bash
 python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json
