@@ -287,7 +287,7 @@ GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 - 2013–2028 驗證 artifact ZIP SHA-256：`bf4af4d7f21ecaac6c100d6f8e1a0c0a24cbdfd51f8e7d4f3138fea8a14d5c73`。
 - 以上兩個附件均非正式資料檔，尚未核准網站正式載入。
 
-### 6.9 CWA 2024–2026 參考資料（新增；自動驗證待 CI 結果）
+### 6.9 CWA 2024–2026 參考資料
 
 除 HKO 外，另建立獨立的 CWA 年度日曆 PDF 參考表，逐項轉錄 2024、2025、2026 三年各 24 個節氣，共 72 筆。原始時間保留為臺灣時間 UTC+8，CSV 每筆記錄來源 PDF URL 及頁碼；驗證器先按明確時區轉成 UTC，再與 DE442s 事件比較。
 
