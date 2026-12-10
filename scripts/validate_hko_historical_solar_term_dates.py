@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """Validate historical HKO calendar solar-term dates against the DE442s dataset.
 
-HKO's annual one-page calendars publish local calendar dates, not event times.
-This validator therefore compares Asia/Hong_Kong local dates only and makes no
-minute/second accuracy claim.
+HKO's annual calendars publish date-only solar-term references. HKO explains
+that solar-term calendar dates use Hong Kong Standard Time (UTC+8), not the
+historical daylight-saving civil offset. This validator compares fixed UTC+8
+calendar dates only; it makes no minute/second accuracy claim.
 """
 from __future__ import annotations
 
 import argparse
 import csv
-from datetime import date
+from datetime import date, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 import re
 import sys
 import time
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
 from pypdf import PdfReader
 
@@ -26,7 +26,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from engine.solar_terms import load_solar_term_events
 
-HK = ZoneInfo("Asia/Hong_Kong")
+HKT = timezone(timedelta(hours=8))
 TERM_MONTHS = {
     "小寒": 1, "大寒": 1, "立春": 2, "雨水": 2,
     "驚蟄": 3, "春分": 3, "清明": 4, "穀雨": 4,
@@ -119,7 +119,7 @@ def main() -> None:
         for event in events
     }
     rows = []
-    mismatches = []
+    mismatches = []\n    borderline_midnight = []
     for year in range(args.start_year, args.end_year + 1):
         pdf_bytes, source_url = download_pdf(year)
         reference_dates = parse_hko_dates(pdf_bytes, year)
@@ -130,16 +130,16 @@ def main() -> None:
             event = event_index.get((year, term_name))
             if event is None:
                 raise ValueError(f"Candidate dataset missing {year} {term_name}")
-            calculated_date = event.instant_utc.astimezone(HK).date()
+            calculated_hkt = event.instant_utc.astimezone(HKT)\n            calculated_date = calculated_hkt.date()\n            seconds_since_midnight = (calculated_hkt.hour * 3600 + calculated_hkt.minute * 60 + calculated_hkt.second + calculated_hkt.microsecond / 1_000_000)\n            distance_to_midnight = min(seconds_since_midnight, 86400 - seconds_since_midnight)
             rows.append({
                 "year": year,
                 "term_name": term_name,
                 "hko_local_date": reference_date.isoformat(),
-                "calculated_hko_local_date": calculated_date.isoformat(),
+                "calculated_hkt_standard_date": calculated_date.isoformat(),\n                "calculated_hkt_datetime": calculated_hkt.isoformat(),\n                "distance_to_midnight_seconds": round(distance_to_midnight, 6),\n                "validation_status": "match",
                 "source_url": source_url,
                 "pdf_page": 1,
                 "precision": "date_only",
-                "timezone": "Asia/Hong_Kong",
+                "timezone": "UTC+08:00 Hong Kong Standard Time (no DST)",
             })
             if calculated_date != reference_date:
                 mismatches.append(
