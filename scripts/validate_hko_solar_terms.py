@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate selected 2013-2016 and 2025-2026 years plus 2024 prehistory against HKO minute references.
+"""Validate selected 2013-2016 and 2025-2027 years plus 2024 prehistory against HKO minute references.
 
 HKO publishes the times in Hong Kong Time (UTC+8), to the nearest minute.
 The 60-second threshold is a source-resolution tolerance, not a claim of
@@ -139,6 +139,20 @@ HKO_REFERENCES_HKT = {
         "小雪": (11, 22, 15, 23),
         "大雪": (12, 7, 10, 53),
         "冬至": (12, 22, 4, 50),
+    },,
+    2027: {
+        "小寒": (1, 5, 22, 10), "大寒": (1, 20, 15, 30),
+        "立春": (2, 4, 9, 46), "雨水": (2, 19, 5, 33),
+        "驚蟄": (3, 6, 3, 40), "春分": (3, 21, 4, 25),
+        "清明": (4, 5, 8, 17), "穀雨": (4, 20, 15, 18),
+        "立夏": (5, 6, 1, 25), "小滿": (5, 21, 14, 18),
+        "芒種": (6, 6, 5, 26), "夏至": (6, 21, 22, 11),
+        "小暑": (7, 7, 15, 37), "大暑": (7, 23, 9, 5),
+        "立秋": (8, 8, 1, 27), "處暑": (8, 23, 16, 14),
+        "白露": (9, 8, 4, 28), "秋分": (9, 23, 14, 2),
+        "寒露": (10, 8, 20, 17), "霜降": (10, 23, 23, 33),
+        "立冬": (11, 7, 23, 39), "小雪": (11, 22, 21, 16),
+        "大雪": (12, 7, 16, 38), "冬至": (12, 22, 10, 42),
     },
 }
 
@@ -217,7 +231,7 @@ def main():
         raise SystemExit("\n".join(failures))
 
     print(
-        f"PASS: all 144 HKO annual references (2013-2016, 2025-2026) and 2 HKO 2024 prehistory "
+        f"PASS: all 168 HKO annual references (2013-2016, 2025-2027) and 2 HKO 2024 prehistory "
         f"boundaries are within {TOLERANCE_SECONDS}s; "
         f"maximum difference={max(differences):.3f}s."
     )
