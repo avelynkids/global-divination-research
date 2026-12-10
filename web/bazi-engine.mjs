@@ -67,7 +67,7 @@ const BRANCH_INTERVALS_MINUTES = Object.freeze({
 });
 
 function localDateStartMicroseconds(dateText) {
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(dateText || "");
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateText || "");
   if (!match) throw new TypeError("dateText must use YYYY-MM-DD");
   const year = Number(match[1]);
   const month = Number(match[2]);
@@ -81,7 +81,7 @@ function localDateStartMicroseconds(dateText) {
 }
 
 function localClockMicroseconds(timeText) {
-  const match = /^(\\d{2}):(\\d{2})(?::(\\d{2}))?$/.exec(timeText || "");
+  const match = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(timeText || "");
   if (!match) throw new TypeError("timeText must use HH:mm[:ss]");
   const hour = Number(match[1]);
   const minute = Number(match[2]);
