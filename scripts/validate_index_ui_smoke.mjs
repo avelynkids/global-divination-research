@@ -10,6 +10,18 @@ const endMarker = '</script>';
 const start = html.indexOf(startMarker);
 const end = html.indexOf(endMarker, start);
 assert(start >= 0 && end > start, "index.html module script must exist");
+assert.match(html, /<nav class="top-nav" aria-label="主要導覽">/);
+assert.match(html, /href="#calculator"/);
+assert.match(html, /href="#method"/);
+assert.match(html, /href="#privacy"/);
+assert.match(html, /id="calculator"/);
+assert.match(html, /id="method"/);
+assert.match(html, /id="privacy"/);
+assert.match(html, /尚未提供/);
+assert.match(html, /《子平真詮》月令格局正式判定/);
+assert.match(html, /出生資料只在目前瀏覽器頁面記憶體中處理/);
+assert.match(html, /研究預覽，不是正式驗收/);
+
 const inlineModule = html.slice(start + startMarker.length, end);
 const tempModule = path.join(root, ".index-ui-smoke.mjs");
 fs.writeFileSync(tempModule, inlineModule, "utf8");
