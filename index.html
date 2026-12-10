@@ -339,12 +339,37 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
         hour_pillar:fullChart.hourPillar,
         year_boundary:{term:fullChart.yearBoundaryTerm,instant_utc:fullChart.yearBoundaryUtc},
         month_boundary:{term:fullChart.monthBoundaryTerm,instant_utc:fullChart.monthBoundaryUtc},
-        calculation_status:fullChart.calculationStatus
+        calculation_status:fullChart.calculationStatus,
+        day_hour_trace:{
+          day_pillar:fullChart.dayHourTrace.dayPillar,
+          hour_pillar:fullChart.dayHourTrace.hourPillar,
+          hour_branch:fullChart.dayHourTrace.hourBranch,
+          crosses_midnight:fullChart.dayHourTrace.crossesMidnight,
+          crosses_hour_boundary:fullChart.dayHourTrace.crossesHourBoundary
+        }
       } : {
         day_pillar:partial.dayPillar || null,
         hour_pillar:partial.hourPillar || null,
         year_month_possibilities:yearMonthPossibilities,
         day_hour_precision_result:partial
+      },
+      calculation_trace:fullChart ? {
+        year_month_boundaries:{
+          year_boundary_term:fullChart.yearBoundaryTerm,
+          year_boundary_utc:fullChart.yearBoundaryUtc,
+          month_boundary_term:fullChart.monthBoundaryTerm,
+          month_boundary_utc:fullChart.monthBoundaryUtc
+        },
+        day_hour:{
+          day_pillar:fullChart.dayHourTrace.dayPillar,
+          hour_pillar:fullChart.dayHourTrace.hourPillar,
+          hour_branch:fullChart.dayHourTrace.hourBranch,
+          crosses_midnight:fullChart.dayHourTrace.crossesMidnight,
+          crosses_hour_boundary:fullChart.dayHourTrace.crossesHourBoundary
+        }
+      } : {
+        year_month_interval:yearMonthPossibilities,
+        day_hour_precision:partial
       },
       validation_note:'候選研究結果；不代表完整歷史官方逐年驗證、授權審查或正式產品驗收已完成。'
     };
