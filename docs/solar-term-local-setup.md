@@ -56,7 +56,7 @@ python scripts/generate_solar_terms.py \
 python -m unittest discover -s tests -v
 ```
 
-目前 Python 單元測試 43 項通過；其中新增的 1969／2012 前置事件案例是合成測試，只驗證前置事件查找邏輯，不代表歷史天文時刻已獲官方交叉驗證。多年度官方驗證及單元測試的成功紀錄請見 README 所連結的 GitHub Actions。
+目前 Python 單元測試 58 項通過。1970／2013 年 1 月邊界已使用 DE442s 生成的 1969／2012 真實前置事件測試；1969 年官方核對僅日期級，2012 年有 24 項分鐘級參考。多年度官方驗證及單元測試成功紀錄見 GitHub Actions。
 
 ## 5. 瀏覽器四柱計算模組與 Python 對照
 
