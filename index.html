@@ -84,7 +84,7 @@
   }
   function calculateDayPillar(dateText) {
     const [year, month, day] = dateText.split('-').map(Number);
-    if (year < 1801 || year > 2099) return null;
+    if (year < 1801 || year > 2149) return null;
     const jdn = gregorianJdn(year, month, day);
     const remainder = (jdn - 10) % 60;
     const sequence = remainder === 0 ? 60 : remainder;
@@ -160,7 +160,7 @@
     document.getElementById('hour-pillar-value').textContent = hourPillar || '待確認';
     document.getElementById('calculation-notice').innerHTML = dayPillar
       ? '<strong>已計算日柱：'+dayPillar+(hourPillar ? '；時柱：'+hourPillar : '')+'</strong><br>日柱依中央氣象署 2022 年《天文日曆》的 JDN 規則；時柱依五鼠遁。年柱、月柱尚未完成，不能視為完整命盤。'+(crossesHourBoundary ? '出生時間誤差跨越時辰分界，時柱暫不確定。' : '')
-      : '<strong>日柱暫不能確定</strong><br>'+(crossesMidnight ? '出生時間誤差範圍跨越 00:00 換日界線，日柱可能不同。' : '目前支援 1801 至 2099 年公曆日期。')+'請先確認時間範圍。';
+      : '<strong>日柱暫不能確定</strong><br>'+(crossesMidnight ? '出生時間誤差範圍跨越 00:00 換日界線，日柱可能不同。' : '目前日柱算法支援 1801 至 2149 年公曆日期；完整四柱可用年份仍以通過驗收的節氣資料範圍為準。')+'請先確認時間範圍。';
     document.getElementById('summary').innerHTML =
       '<p><b>出生日期：</b>'+date+'</p>'+
       '<p><b>出生時間：</b>'+timeText+'</p>'+
