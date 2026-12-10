@@ -26,12 +26,13 @@ def main():
         if event.instant_utc.year != 2022 or event.term_name not in JIE_TO_MONTH_BRANCH:
             continue
         local = event.instant_utc.astimezone(ZoneInfo("Asia/Taipei")).replace(tzinfo=None)
-        branch = branch_for_local_time(local.time())
+        local_time = local.time().replace(microsecond=0)  # Browser input precision is one second.
+        branch = branch_for_local_time(local_time)
         opposite_branch = BRANCHES[(BRANCHES.index(branch) + 6) % 12]
         inputs.extend([
             (f"2022 {event.term_name} unknown day", local.date(), "unknown", None, None, None, "Asia/Taipei"),
             (f"2022 {event.term_name} branch containing boundary", local.date(), "branch", None, None, branch, "Asia/Taipei"),
-            (f"2022 {event.term_name} approximate containing boundary", local.date(), "approximate", local.time(), 15, None, "Asia/Taipei"),
+            (f"2022 {event.term_name} approximate containing boundary", local.date(), "approximate", local_time, 15, None, "Asia/Taipei"),
             (f"2022 {event.term_name} opposite branch", local.date(), "branch", None, None, opposite_branch, "Asia/Taipei"),
         ])
 
