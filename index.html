@@ -325,6 +325,8 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
         calculation_library:solarTermDataset.calculation_library,
         calculation_library_version:solarTermDataset.calculation_library_version,
         time_scale_policy:solarTermDataset.time_scale_policy,
+        delta_t_model_note:'Skyfield 1.55 built-in IERS recent table (observations through 2026-01; predictions through 2027-01), Morrison-Stephenson-Hohenkerk-Zawilski Table S15.2020 historical spline before the recent table, and long-term parabola beyond the recent table.',
+        delta_t_model_reference:'https://doi.org/10.1098/rspa.2020.0776',
         coordinate_convention:solarTermDataset.coordinate_convention,
         solar_term_dataset_sha256:solarTermChecksum.trim().split(/\s+/)[0],
         timezone_database_version:timezoneDatabase.tzdb_version,
