@@ -110,7 +110,7 @@ def year_month_pillars_for_precision(
     jie_events = [event for event in events if event.term_name in JIE_TO_MONTH_BRANCH]
     possible_pairs: list[dict[str, str]] = []
     pair_keys = set()
-    boundary_map: dict[tuple[str, str], dict] = []
+    boundary_map: dict[tuple[str, str], dict] = {}
     valid_interval_count = 0
 
     def add_pair(instant_utc: datetime) -> None:
@@ -152,6 +152,8 @@ def year_month_pillars_for_precision(
                 if interval_index not in record["interval_indices"]:
                     record["interval_indices"].append(interval_index)
 
+        if interval_has_event_side:
+            valid_interval_count += 1
         if not interval_has_event_side:
             sample_utc = _valid_sample_utc(start, end, iana_timezone)
             if sample_utc is not None:
