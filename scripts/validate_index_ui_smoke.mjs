@@ -1,0 +1,138 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = process.cwd();
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const startMarker = '<script type="module">';
+const endMarker = '</script>';
+const start = html.indexOf(startMarker);
+const end = html.indexOf(endMarker, start);
+assert(start >= 0 && end > start, "index.html module script must exist");
+const inlineModule = html.slice(start + startMarker.length, end);
+const tempModule = path.join(root, ".index-ui-smoke.mjs");
+fs.writeFileSync(tempModule, inlineModule, "utf8");
+
+class ClassList {
+  constructor() { this.values = new Set(["hidden"]); }
+  add(value) { this.values.add(value); }
+  remove(value) { this.values.delete(value); }
+  toggle(value, force) {
+    if (force === undefined) {
+      if (this.values.has(value)) this.values.delete(value);
+      else this.values.add(value);
+    } else if (force) this.values.add(value);
+    else this.values.delete(value);
+  }
+  contains(value) { return this.values.has(value); }
+}
+function element(value = "") {
+  return {
+    value,
+    checked:false,
+    required:false,
+    textContent:"",
+    innerHTML:"",
+    listeners:{},
+    classList:new ClassList(),
+    addEventListener(name, callback) { this.listeners[name] = callback; },
+    reportValidity() { return true; },
+    setCustomValidity() {}
+  };
+}
+const ids = [
+  "birth-form","clock-fields","branch-field","birth-time","uncertainty","birth-branch",
+  "uncertainty-field","timezone","timezone-custom-field","timezone-custom","fold-field",
+  "timezone-fold","empty-state","result-state","calculation-notice","summary","birth-date",
+  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value"
+];
+const elements = Object.fromEntries(ids.map(id => [id, element()]));
+elements["timezone"].value = "Asia/Taipei";
+elements["birth-date"].value = "2022-10-10";
+elements["birth-place"].value = "Taipei";
+elements["birth-time"].value = "12:00";
+elements["uncertainty"].value = "30";
+elements["birth-branch"].value = "子時";
+const precision = ["exact","approximate","branch","unknown"].map(value => {
+  const item = element(value);
+  item.checked = value === "exact";
+  return item;
+});
+elements["birth-form"].reportValidity = () => true;
+globalThis.document = {
+  getElementById(id) {
+    if (!elements[id]) throw new Error("Unexpected element id: " + id);
+    return elements[id];
+  },
+  querySelectorAll(selector) {
+    if (selector !== 'input[name="precision"]') throw new Error("Unexpected selector: " + selector);
+    return precision;
+  }
+};
+globalThis.fetch = async url => {
+  const relative = String(url).replace(/^\.\//, "");
+  const file = path.join(root, relative);
+  if (!fs.existsSync(file)) return {ok:false,status:404,json:async()=>({})};
+  return {ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(file,"utf8"))};
+};
+
+function setPrecision(value) {
+  precision.forEach(item => { item.checked = item.value === value; });
+}
+async function submit() {
+  await elements["birth-form"].listeners.submit({preventDefault(){}});
+}
+
+try {
+  await import(pathToFileURL(tempModule).href + "?smoke=1");
+
+  await submit();
+  assert.equal(elements["year-pillar-value"].textContent, "壬寅");
+  assert.equal(elements["month-pillar-value"].textContent, "庚戌");
+  assert.equal(elements["day-pillar-value"].textContent, "丙申");
+  assert.equal(elements["hour-pillar-value"].textContent, "甲午");
+  assert.match(elements["calculation-notice"].innerHTML, /非正式驗收/);
+  assert.match(elements["summary"].innerHTML, /2022-10-10T04:00:00.000Z/);
+
+  elements["birth-date"].value = "2024-11-03";
+  elements["birth-time"].value = "01:30";
+  elements["timezone"].value = "America/New_York";
+  await submit();
+  assert.equal(elements["fold-field"].classList.contains("hidden"), false);
+  assert.equal(elements["timezone-fold"].required, true);
+  elements["timezone-fold"].value = "1";
+  await submit();
+  assert.match(elements["summary"].innerHTML, /2024-11-03T06:30:00.000Z/);
+  assert.equal(elements["fold-field"].classList.contains("hidden"), true);
+
+  elements["birth-date"].value = "2024-03-10";
+  elements["birth-time"].value = "02:30";
+  await submit();
+  assert.match(elements["calculation-notice"].innerHTML, /does not exist/);
+
+  elements["birth-date"].value = "2022-10-10";
+  elements["timezone"].value = "Asia/Taipei";
+  setPrecision("branch");
+  elements["birth-branch"].value = "子時";
+  await submit();
+  assert.equal(elements["day-pillar-value"].textContent, "丙申");
+  assert.equal(elements["hour-pillar-value"].textContent, "戊子");
+  assert.equal(elements["year-pillar-value"].textContent, "待確認");
+
+  setPrecision("approximate");
+  elements["birth-time"].value = "23:30";
+  elements["uncertainty"].value = "30";
+  await submit();
+  assert.equal(elements["day-pillar-value"].textContent, "待確認");
+  assert.equal(elements["hour-pillar-value"].textContent, "待確認");
+
+  setPrecision("unknown");
+  await submit();
+  assert.equal(elements["day-pillar-value"].textContent, "丙申");
+  assert.equal(elements["hour-pillar-value"].textContent, "待確認");
+
+  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only Zi, approximate midnight, and unknown time.");
+} finally {
+  fs.unlinkSync(tempModule);
+}
