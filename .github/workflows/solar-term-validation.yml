@@ -164,3 +164,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.ref_name }}
+      - name: Validate browser form end-to-end smoke test
+        run: node scripts/validate_index_ui_smoke.mjs
