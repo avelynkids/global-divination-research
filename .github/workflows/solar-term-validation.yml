@@ -28,7 +28,7 @@ jobs:
             --ephemeris ephemeris/de442s.bsp \
             --start-year 2025 --end-year 2026 \
             --output /tmp/solar_terms.json
-      - name: Compare all 24 events with HKO 2026 Almanac
+      - name: Compare all 48 events with HKO 2025-2026 Almanacs
         run: python scripts/validate_hko_2026.py /tmp/solar_terms.json
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
