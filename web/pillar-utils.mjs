@@ -69,6 +69,65 @@ export function approximateRangeCrossesHourBoundary(timeText, uncertaintyValue) 
   return boundaries.some(boundary => lower <= boundary && boundary <= upper);
 }
 
+
+export const JIE_TO_MONTH_BRANCH = Object.freeze({
+  "立春":"寅", "驚蟄":"卯", "清明":"辰", "立夏":"巳",
+  "芒種":"午", "小暑":"未", "立秋":"申", "白露":"酉",
+  "寒露":"戌", "立冬":"亥", "大雪":"子", "小寒":"丑"
+});
+const YIN_MONTH_STEM_BY_YEAR_STEM = Object.freeze({
+  "甲":"丙", "己":"丙", "乙":"戊", "庚":"戊",
+  "丙":"庚", "辛":"庚", "丁":"壬", "壬":"壬",
+  "戊":"甲", "癸":"甲"
+});
+
+export function sexagenaryYearPillar(gregorianYear) {
+  if (!Number.isInteger(gregorianYear)) throw new TypeError("gregorianYear must be an integer");
+  const index = ((gregorianYear - 1984) % 60 + 60) % 60;
+  return HEAVENLY_STEMS[index % 10] + EARTHLY_BRANCHES[index % 12];
+}
+
+export function monthPillarForYearStemAndBranch(yearStem, monthBranch) {
+  if (!HEAVENLY_STEMS.includes(yearStem)) throw new RangeError("Invalid year stem");
+  if (!EARTHLY_BRANCHES.includes(monthBranch)) throw new RangeError("Invalid month branch");
+  const yinStem = YIN_MONTH_STEM_BY_YEAR_STEM[yearStem];
+  const offset = (EARTHLY_BRANCHES.indexOf(monthBranch) - EARTHLY_BRANCHES.indexOf("寅") + 12) % 12;
+  return HEAVENLY_STEMS[(HEAVENLY_STEMS.indexOf(yinStem) + offset) % 10] + monthBranch;
+}
+
+export function yearMonthPillarsAt(instantUtc, solarTermEvents) {
+  const target = instantUtc instanceof Date ? instantUtc.getTime() : Date.parse(instantUtc);
+  if (!Number.isFinite(target)) throw new TypeError("instantUtc must be a valid UTC instant");
+  if (!Array.isArray(solarTermEvents)) throw new TypeError("solarTermEvents must be an array");
+  let precedingLichun = null;
+  let precedingJie = null;
+  for (const event of solarTermEvents) {
+    const eventTime = Date.parse(event.instant_utc);
+    if (!Number.isFinite(eventTime) || eventTime > target) continue;
+    if (event.term_name === "立春" && (!precedingLichun || eventTime > precedingLichun.time)) {
+      precedingLichun = {event, time:eventTime};
+    }
+    if (Object.prototype.hasOwnProperty.call(JIE_TO_MONTH_BRANCH, event.term_name) &&
+        (!precedingJie || eventTime > precedingJie.time)) {
+      precedingJie = {event, time:eventTime};
+    }
+  }
+  if (!precedingLichun) throw new RangeError("Solar-term data does not include the preceding 立春");
+  if (!precedingJie) throw new RangeError("Solar-term data does not include the preceding month-boundary 節");
+  const cycleYear = new Date(precedingLichun.time).getUTCFullYear();
+  const yearPillar = sexagenaryYearPillar(cycleYear);
+  const monthBranch = JIE_TO_MONTH_BRANCH[precedingJie.event.term_name];
+  const monthPillar = monthPillarForYearStemAndBranch(yearPillar[0], monthBranch);
+  return {
+    yearPillar,
+    monthPillar,
+    yearBoundaryTerm:"立春",
+    monthBoundaryTerm:precedingJie.event.term_name,
+    yearBoundaryUtc:new Date(precedingLichun.time).toISOString(),
+    monthBoundaryUtc:new Date(precedingJie.time).toISOString()
+  };
+}
+
 export function resolveDayHour({
   dateText,
   precision,
