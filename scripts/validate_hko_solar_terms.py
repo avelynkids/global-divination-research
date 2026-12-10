@@ -248,8 +248,8 @@ def main():
         raise SystemExit("\n".join(failures))
 
     print(
-        f"PASS: all 216 HKO annual references (2013-2016, 2024-2028) and 2 HKO 2024 prehistory "
-        f"boundaries are within {TOLERANCE_SECONDS}s; "
+        f"PASS: all 216 HKO annual references (2013-2016, 2024-2028) "
+        f"are within {TOLERANCE_SECONDS}s; "
         f"maximum difference={max(differences):.3f}s."
     )
 
