@@ -41,3 +41,11 @@ jobs:
         run: python scripts/validate_hko_solar_terms.py /tmp/solar_terms.json
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
+      - name: Upload non-production validation dataset
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solar-terms-2013-2028-de442s-validation
+          path: /tmp/solar_terms.json
+          if-no-files-found: error
+          retention-days: 30
