@@ -26,9 +26,9 @@ for (const item of cases.cases) {
   const expected = item.expected;
   const comparable = [
     ["status","status"],
-    ["yearMonthDeterminate","year_month_determinate"],
-    ["validIntervalCount","valid_interval_count"],
-    ["possiblePairs","possible_pairs"]
+    ["year_month_determinate","year_month_determinate"],
+    ["valid_interval_count","valid_interval_count"],
+    ["possible_pairs","possible_pairs"]
   ];
   for (const [actualKey, expectedKey] of comparable) {
     if (JSON.stringify(actual[actualKey]) !== JSON.stringify(expected[expectedKey])) {
@@ -36,7 +36,7 @@ for (const item of cases.cases) {
         JSON.stringify(expected[expectedKey]) + ", got " + JSON.stringify(actual[actualKey]));
     }
   }
-  const actualBoundaries = actual.jieBoundariesInInterval.map(item => ({
+  const actualBoundaries = actual.jie_boundaries_in_interval.map(item => ({
     term_name:item.term_name,
     instant_utc:item.instant_utc,
     included_sides:item.included_sides,
