@@ -48,4 +48,4 @@ for (const invalidDate of cases.invalid_dates) {
   if (!rejected) throw new Error("invalid Gregorian date must be rejected: " + invalidDate);
 }
 
-console.log(`PASS: ${cases.days.length} day dates, ${cases.hours.length} day-stem/hour-branch pairs, ${cases.clock_branches.length} clock times, and birth-time uncertainty/validation cases match the Python engine.`);
+console.log(`PASS: ${cases.days.length} day dates, ${cases.hours.length} day-stem/hour-branch pairs, ${cases.clock_branches.length} clock times, and ${cases.uncertainty.length} birth-time uncertainty cases match the Python engine.`);
