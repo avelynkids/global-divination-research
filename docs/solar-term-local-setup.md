@@ -48,7 +48,7 @@ python scripts/generate_solar_terms.py \
 python -m unittest discover -s tests -v
 ```
 
-目前 Python 單元測試 40 項通過。多年度官方驗證及單元測試的成功紀錄請見 README 所連結的 GitHub Actions。
+目前 Python 單元測試 43 項通過；其中新增的 1969／2012 前置事件案例是合成測試，只驗證前置事件查找邏輯，不代表歷史天文時刻已獲官方交叉驗證。多年度官方驗證及單元測試的成功紀錄請見 README 所連結的 GitHub Actions。
 
 ## 5. 正式資料集尚未核准
 
