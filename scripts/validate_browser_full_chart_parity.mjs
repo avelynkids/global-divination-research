@@ -29,9 +29,9 @@ for (const item of payload.cases) {
     }
   }
   if (Date.parse(result.birthTimeUtc) !== Date.parse(expected.birth_instant_utc) ||
-      Date.parse(result.yearBoundaryUtc) !== Date.parse(expected.year_boundary_utc) ||
-      Date.parse(result.monthBoundaryUtc) !== Date.parse(expected.month_boundary_utc)) {
-    throw new Error(`${item.label}: UTC instant or boundary trace mismatch`);
+      result.yearBoundaryUtc !== expected.year_boundary_utc ||
+      result.monthBoundaryUtc !== expected.month_boundary_utc) {
+    throw new Error(`${item.label}: UTC instant or microsecond boundary trace mismatch`);
   }
 }
 console.log(`PASS: ${payload.cases.length} exact-time four-pillar browser calculations match Python, including DST fold handling.`);
