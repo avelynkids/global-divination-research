@@ -80,8 +80,8 @@ def parse_hko_dates(pdf_bytes: bytes, year: int) -> dict[str, date]:
         )
         for first, second in term_pairs:
             pattern = re.compile(
-                re.escape(first) + r"\\s*[:：]\\s*" + re.escape(second)
-                + r"\\s*[:：]\\s*([0-9]{1,2})\\s*日\\s*([0-9]{1,2})\\s*日?"
+                re.escape(first) + r"\s*[:：]\s*" + re.escape(second)
+                + r"\s*[:：]\s*([0-9]{1,2})\s*日\s*([0-9]{1,2})\s*日?"
             )
             matches = pattern.findall(text)
             if len(matches) != 1:
