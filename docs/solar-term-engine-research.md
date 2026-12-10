@@ -318,7 +318,7 @@ GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 
 ### 6.10 CWA 2017–2023 參考資料（168 項已通過 CI）
 
-另依 CWA 官方出版品整理 2017–2023 年 168 項節氣參考，每年 24 項，來源與精度分開記錄：2017 年採《2017 天文日曆》24 節氣表（PDF 第 9 頁；該表說明標準時以東經 120 度為準，即 UTC+8，並以太陽視黃經每 15 度為一節氣）；2018–2023 年採各年度《日曆資料表》PDF 第 2 頁的節氣總表。資料檔為 `tests/fixtures/cwa_solar_terms_2017_2023.csv`。所有時間保留台灣時間 UTC+8，驗證器依明確時區轉換成 UTC，採 60 秒官方分鐘解析度容差。GitHub Actions 工作流程已完成，168/168 項均通過 60 秒容差；最大絕對差異為 30.383 秒。成功紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48452671938。其後已將 2017 年 PDF 頁序欄位修正為 PDF 第 9 頁（印刷頁碼第 4 頁），資料值未變；修正後版本仍由後續 CI 再次執行確認。
+另依 CWA 官方出版品整理 2017–2023 年 168 項節氣參考，每年 24 項，來源與精度分開記錄：2017 年採《2017 天文日曆》24 節氣表（PDF 第 9 頁；該表說明標準時以東經 120 度為準，即 UTC+8，並以太陽視黃經每 15 度為一節氣）；2018–2023 年採各年度《日曆資料表》PDF 第 2 頁的節氣總表。資料檔為 `tests/fixtures/cwa_solar_terms_2017_2023.csv`。所有時間保留台灣時間 UTC+8，驗證器依明確時區轉換成 UTC，採 60 秒官方分鐘解析度容差。GitHub Actions 工作流程已完成，168/168 項均通過 60 秒容差；最大絕對差異為 30.383 秒。成功紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48452671938。其後已將 2017 年 PDF 頁序欄位修正為 PDF 第 9 頁（印刷頁碼第 4 頁），資料值未變；修正後版本亦已由 CI 再次確認通過。修正後成功紀錄：https://github.com/avelynkids/global-divination-research/actions/runs/48452760651。
 
 **2017 年來源特別註記：** 2017 年來源是年度《天文日曆》而非兩頁式年度《日曆資料表》，PDF 內印刷頁碼為 4，PDF 閱讀器頁序為第 9 頁；CSV 的 `pdf_page=9` 記錄 PDF 頁序。官方文件說明節氣以太陽視黃經為準，從春分起算 0°、每增加 15°為一節氣；標準時採東經 120°（UTC+8）。
 
