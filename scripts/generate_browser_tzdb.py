@@ -39,9 +39,41 @@ def offset_at(zone, timestamp):
     return int(offset.total_seconds())
 
 
+def first_offset_change(zone, left_timestamp, right_timestamp, old_offset):
+    low = left_timestamp + 1
+    high = right_timestamp
+    while low < high:
+        middle = (low + high) // 2
+        if offset_at(zone, middle) == old_offset:
+            low = middle + 1
+        else:
+            high = middle
+    return low
+
+
+def append_posix_tail_transitions(zone, scan_start, end_timestamp, transitions, current_offset):
+    # Some legacy TZif aliases stop listing explicit transitions and rely on
+    # the POSIX footer. Scan only those DST-rule tails, at six-hour intervals.
+    cursor = scan_start
+    step = 6 * 60 * 60
+    while cursor < end_timestamp:
+        sample = min(cursor + step, end_timestamp)
+        sample_offset = offset_at(zone, sample)
+        while sample_offset != current_offset:
+            transition_time = first_offset_change(zone, cursor, sample, current_offset)
+            new_offset = offset_at(zone, transition_time)
+            if transition_time > (transitions[-1][0] if transitions else scan_start - 1):
+                transitions.append([transition_time, new_offset])
+            current_offset = new_offset
+            cursor = transition_time
+            sample_offset = offset_at(zone, sample)
+        cursor = sample
+    return current_offset
+
+
 def build_zone(zone_key, start_timestamp, end_timestamp):
     zone = ZoneInfo(zone_key)
-    trans_idx, trans_times, offsets, _isdst, _abbr, _tz_string = read_tzif(zone_key)
+    trans_idx, trans_times, offsets, _isdst, _abbr, tz_string = read_tzif(zone_key)
     initial_offset = offset_at(zone, start_timestamp)
     transitions = []
     current_offset = initial_offset
@@ -60,10 +92,17 @@ def build_zone(zone_key, start_timestamp, end_timestamp):
             )
         transitions.append([timestamp, new_offset])
         current_offset = new_offset
+    last_explicit = max((int(value) for value in trans_times), default=start_timestamp)
+    if tz_string and b"," in tz_string and last_explicit < end_timestamp:
+        scan_start = max(start_timestamp, last_explicit)
+        current_offset = offset_at(zone, scan_start)
+        current_offset = append_posix_tail_transitions(
+            zone, scan_start, end_timestamp, transitions, current_offset
+        )
     end_offset = offset_at(zone, end_timestamp)
     if current_offset != end_offset:
         raise RuntimeError(
-            f"{zone_key}: explicit TZif transitions do not cover the requested range "
+            f"{zone_key}: TZif/POSIX transitions do not cover the requested range "
             f"(last table offset {current_offset}, ZoneInfo at end {end_offset})"
         )
     return {
