@@ -47,7 +47,7 @@ const ids = [
   "birth-form","clock-fields","branch-field","birth-time","uncertainty","birth-branch",
   "uncertainty-field","timezone","timezone-custom-field","timezone-custom","fold-field",
   "timezone-fold","empty-state","result-state","calculation-notice","summary","birth-date",
-  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record"
+  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods"
 ];
 const elements = Object.fromEntries(ids.map(id => [id, element()]));
 elements["timezone"].value = "Asia/Taipei";
@@ -122,10 +122,14 @@ try {
   const exactRecord = JSON.parse(await exportedBlob.text());
   assert.equal(exactRecord.schema_version, "bazi-calculation-record-v1");
   assert.equal(exactRecord.result.year_pillar, "壬寅");
+  assert.equal(exactRecord.visible_stem_ten_gods.rule_version, "visible_stem_ten_god_v1");
+  assert.deepEqual(exactRecord.visible_stem_ten_gods.entries.map(x => x.ten_god), ["七殺","偏財","比肩","偏印"]);
   assert.equal(exactRecord.input.geographic_coordinates, null);
   assert.equal(exactRecord.system.school, "子平真詮核心版本（專案規格）");
   assert.equal(exactRecord.validation_coverage.evidence_level, "official_minute_level_references");
   assert.match(elements["summary"].innerHTML, /official_minute_level_references/);
+  assert.match(elements["visible-ten-gods"].innerHTML, /七殺/);
+  assert.match(elements["visible-ten-gods"].innerHTML, /偏財/);
   assert.equal(exactRecord.result.day_hour_trace.day_pillar, "丙申");
   assert.equal(exactRecord.calculation_trace.year_month_boundaries.year_boundary_term, "立春");
   assert.equal(exactRecord.calculation_trace.day_hour.hour_branch, "午");
@@ -169,6 +173,7 @@ try {
   await submit();
   assert.equal(elements["day-pillar-value"].textContent, "待確認");
   assert.equal(elements["hour-pillar-value"].textContent, "待確認");
+  assert.match(elements["visible-ten-gods"].innerHTML, /未能確定/);
   assert.equal(elements["year-pillar-value"].textContent, "壬寅");
   assert.equal(elements["month-pillar-value"].textContent, "庚戌");
 
