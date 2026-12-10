@@ -281,7 +281,8 @@ GitHub Actions 工作流程：`.github/workflows/solar-term-validation.yml`。
 - 初始排盤範圍候選資料另生成 1969–2026 共 1,392 個事件（58 年 × 24），包含 1969 前置年度；結構檢查通過，但 1969–2012 等未逐年官方比對部分仍是候選資料。
 - 候選資料附件：`solar-terms-1969-2026-de442s-candidate`，保留 30 天。
 - 候選 JSON SHA-256：`9eddfa662ab6fbbf44dc271becc3177394944aadc42b7cb4b4782d931df21879`。
-- GitHub artifact ZIP SHA-256：`48f8a4525ec11dee90b255dc727174b16ab131127155bad1e75b93c9047b00cd`。
+- 候選 artifact ZIP SHA-256：`10c2095dec7ac5fee2a2c9aedf6c14e7fba8d6e8736a5d91e537a5ec5a78c1c1`。
+- 2013–2028 驗證 artifact ZIP SHA-256：`bf4af4d7f21ecaac6c100d6f8e1a0c0a24cbdfd51f8e7d4f3138fea8a14d5c73`。
 - 以上兩個附件均非正式資料檔，尚未核准網站正式載入。
 
 ### 6.8 結果解讀與限制
