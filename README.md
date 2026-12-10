@@ -35,6 +35,7 @@
 | 出生時間精度 | engine/bazi_day_hour.py、engine/bazi_uncertainty.py | exact／approximate／branch／unknown 的日／時可確定欄位及年／月柱區間候選判定 |
 | 瀏覽器時區轉換 | web/timezone-utils.mjs | 固定 IANA tzdb 2026f；拒絕 gap、要求 fold 選擇 |
 | 瀏覽器四柱整合 | web/bazi-engine.mjs | 確切時間四柱與不確定時間年／月柱區間候選計算；與 Python 交叉測試 |
+| 四柱透干十神 | engine/ten_god.py、web/ten-god.mjs | 依日主映射四柱可確定的可見天干；100 組配對跨語言驗證；不含藏干與格局，原典校勘待完成 |
 | 瀏覽器資料版本 | web/tzdb-2026f.json | 486 IANA zones、19,648 個 transition records；SHA-256 sidecar |
 
 ## 節氣計算

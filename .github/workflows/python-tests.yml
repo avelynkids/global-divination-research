@@ -2,7 +2,7 @@ name: Python tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
   pull_request:
     branches: [main]
 
@@ -35,6 +35,10 @@ jobs:
           Path("/tmp/index-inline.mjs").write_text(html[start:end], encoding="utf-8")
           PY
           node --check /tmp/index-inline.mjs
+      - name: Validate browser visible-stem ten-god mapping
+        run: node scripts/validate_visible_stem_ten_gods.mjs
+      - name: Validate browser form UI smoke test
+        run: node scripts/validate_index_ui_smoke.mjs
       - name: Validate browser day/hour parity against Python engine
         run: |
           python scripts/export_browser_pillar_parity_cases.py > /tmp/pillar-parity-cases.json
