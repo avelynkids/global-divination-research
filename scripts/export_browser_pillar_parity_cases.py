@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Export Python day/hour results for deterministic browser-module parity tests."""
 import json
+import sys
+from pathlib import Path
 from datetime import date, time
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from engine.hour_pillar import BRANCHES, STEMS, branch_for_local_time, hour_pillar
 from engine.sexagenary_day import sexagenary_day
