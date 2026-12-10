@@ -31,7 +31,7 @@ TERM_MONTHS = {
     "立冬": 11, "小雪": 11, "大雪": 12, "冬至": 12,
 }
 TERM_PATTERN = {
-    name: re.compile(re.escape(name) + r"\\s*[:：]\\s*([0-9]{1,2})\\s*日?")
+    name: re.compile(re.escape(name) + r"\s*[:：]\s*([0-9]{1,2})\s*日?")
     for name in TERM_MONTHS
 }
 
@@ -135,8 +135,8 @@ def main() -> None:
         raise RuntimeError(f"Expected {expected} HKO date references, parsed {len(rows)}")
     if mismatches:
         raise SystemExit(
-            f"FAIL: {len(mismatches)} HKO historical date mismatches:\\n"
-            + "\\n".join(mismatches[:100])
+            f"FAIL: {len(mismatches)} HKO historical date mismatches:\n"
+            + "\n".join(mismatches[:100])
         )
     print(
         f"PASS: all {len(rows)} HKO historical solar-term dates "
