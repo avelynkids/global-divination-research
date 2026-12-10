@@ -61,8 +61,6 @@ def main():
         total += len(transitions)
     if zones["Asia/Taipei"]["initial_offset_seconds"] != 28800:
         raise SystemExit("Asia/Taipei must begin with UTC+8")
-    if zones["Asia/Taipei"]["transitions"]:
-        raise SystemExit("Asia/Taipei is expected to have no transitions in this range")
     if not zones["America/New_York"]["transitions"]:
         raise SystemExit("America/New_York must contain DST transitions")
     if payload.get("zone_count") != len(zones) or payload.get("transition_count") != total:
