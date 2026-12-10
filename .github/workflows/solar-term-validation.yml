@@ -63,8 +63,7 @@ jobs:
           PY
           sha256sum /tmp/solar_terms_candidate_1969_2026.json
       - name: Upload initial-scope candidate dataset
-        if: github.event_name == 'workflow_dispatch' && success()
-        if: success()
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: solar-terms-1969-2026-de442s-candidate
@@ -72,8 +71,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Upload non-production validation dataset
-        if: github.event_name == 'workflow_dispatch' && success()
-        if: success()
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: solar-terms-2013-2028-de442s-validation
