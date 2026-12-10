@@ -188,6 +188,7 @@ jobs:
           sha256sum web/tzdb-2026f.json > web/tzdb-2026f.json.sha256
           sha256sum data/candidate/solar_terms_1969_2026.json > data/candidate/solar_terms_1969_2026.json.sha256
           git add web/tzdb-2026f.json.sha256 data/candidate/solar_terms_1969_2026.json.sha256
+          git add tests/fixtures/hko_solar_term_dates_1970_2011.csv
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
