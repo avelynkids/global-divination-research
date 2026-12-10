@@ -38,9 +38,10 @@ const STEMS_BY_BRANCH = Object.freeze({
 export const EARTHLY_BRANCHES = Object.freeze(Object.keys(STEMS_BY_BRANCH));
 
 export function getHiddenStems(branch) {
-  const stems = STEMS_BY_BRANCH[branch];
-  if (!stems) throw new RangeError("branch must be one of the twelve earthly branches");
-  return [...stems];
+  if (!Object.hasOwn(STEMS_BY_BRANCH, branch)) {
+    throw new RangeError("branch must be one of the twelve earthly branches");
+  }
+  return [...STEMS_BY_BRANCH[branch]];
 }
 
 export function getHiddenStemRecord(branch) {
