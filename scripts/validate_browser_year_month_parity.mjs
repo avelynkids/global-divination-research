@@ -7,9 +7,9 @@ for (const item of payload.cases) {
   if (result.yearPillar !== item.expected_year || result.monthPillar !== item.expected_month) {
     throw new Error(`${item.label}: expected ${item.expected_year}/${item.expected_month}, got ${result.yearPillar}/${result.monthPillar}`);
   }
-  if (Date.parse(result.yearBoundaryUtc) !== Date.parse(item.expected_year_boundary_utc) ||
-      Date.parse(result.monthBoundaryUtc) !== Date.parse(item.expected_month_boundary_utc)) {
-    throw new Error(`${item.label}: boundary trace mismatch`);
+  if (result.yearBoundaryUtc !== item.expected_year_boundary_utc ||
+      result.monthBoundaryUtc !== item.expected_month_boundary_utc) {
+    throw new Error(`${item.label}: microsecond boundary trace mismatch`);
   }
 }
 console.log(`PASS: ${payload.cases.length} year/month pillar instants and boundary traces match the Python engine.`);
