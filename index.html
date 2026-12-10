@@ -68,7 +68,7 @@
 </main>
 <script type="module">
 import { resolveDayHour } from './web/pillar-utils.mjs';
-import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
+import { calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/bazi-engine.mjs';
 
 (() => {
   const form = document.getElementById('birth-form');
@@ -192,6 +192,7 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
 
     let fullChart = null;
     let partial = null;
+    let yearMonthPossibilities = null;
     let solarTermDataset = null;
     if (selectedPrecision === 'exact') {
       try {
@@ -229,6 +230,20 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
           uncertaintyValue:uncertainty.value,
           branch:selectedPrecision === 'branch' ? branchSelect.value.replace('時','') : ''
         });
+        solarTermDataset = await getSolarTermDataset();
+        var solarTermChecksum = await getSolarTermChecksum();
+        yearMonthPossibilities = yearMonthPillarsForPrecision({
+          dateText,
+          precision:selectedPrecision,
+          timeText:selectedPrecision === 'approximate' ? timeText : '',
+          uncertaintyMinutes:selectedPrecision === 'approximate'
+            ? (uncertainty.value === 'unknown' ? 'unknown' : Number(uncertainty.value))
+            : 'unknown',
+          branch:selectedPrecision === 'branch' ? branchSelect.value.replace('時','') : '',
+          ianaTimezone:zone,
+          timezoneDatabase,
+          solarTermEvents:solarTermDataset.events
+        });
       } catch (error) {
         showError(error.message || String(error));
         return;
@@ -237,8 +252,16 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
 
     emptyState.classList.add('hidden');
     resultState.classList.remove('hidden');
-    document.getElementById('year-pillar-value').textContent = fullChart ? fullChart.yearPillar : '待確認';
-    document.getElementById('month-pillar-value').textContent = fullChart ? fullChart.monthPillar : '待確認';
+    const possibleYearMonth = yearMonthPossibilities?.status === 'determinate'
+      ? yearMonthPossibilities.possible_pairs[0]
+      : null;
+    const yearMonthPlaceholder = yearMonthPossibilities?.status === 'ambiguous'
+      ? '多種可能'
+      : yearMonthPossibilities?.status === 'no_valid_local_time'
+        ? '無有效時間'
+        : '待確認';
+    document.getElementById('year-pillar-value').textContent = fullChart ? fullChart.yearPillar : (possibleYearMonth?.year_pillar || yearMonthPlaceholder);
+    document.getElementById('month-pillar-value').textContent = fullChart ? fullChart.monthPillar : (possibleYearMonth?.month_pillar || yearMonthPlaceholder);
     document.getElementById('day-pillar-value').textContent = fullChart ? fullChart.dayPillar : (partial.dayPillar || '待確認');
     document.getElementById('hour-pillar-value').textContent = fullChart ? fullChart.hourPillar : (partial.hourPillar || '待確認');
 
@@ -263,15 +286,36 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
         '<p><b>標準化 UTC：</b>' + escapeHtml(fullChart.birthTimeUtc) + ' (' + offsetText + ')</p>' +
         '<p><b>規則版本：</b>zi_ping_core_v1 / zi_zheng；計算狀態：' + escapeHtml(fullChart.calculationStatus) + '</p>';
     } else {
-      let detail = '出生時間不精確，年柱與月柱暫不計算，以避免無法確認節氣交界前後。';
+      let detail = '出生時間不精確；年柱與月柱依整個可能的當地時間區間逐段檢查十二節交界。';
       if (partial.crossesMidnight) {
-        detail = '出生時間誤差範圍跨越 00:00 換日界線，日柱與時柱暫不能唯一確定。';
+        detail += ' 出生時間誤差範圍跨越 00:00 換日界線，日柱與時柱暫不能唯一確定。';
       } else if (partial.crossesHourBoundary) {
-        detail = '出生時間誤差範圍跨越時辰分界；日柱可計算，時柱暫不能唯一確定。';
+        detail += ' 出生時間誤差範圍跨越時辰分界；日柱可計算，時柱暫不能唯一確定。';
       } else if (selectedPrecision === 'unknown') {
-        detail = '在子正換日規則下，日柱可由出生地當地日期計算；時柱不能確定。年柱與月柱需精確時刻確認節氣交界。';
+        detail += ' 在子正換日規則下，日柱可由出生地當地日期計算；時柱不能確定。';
       }
-      calculationNotice.innerHTML = '<strong>部分欄位計算</strong><br>' + escapeHtml(detail) + '<br>此處未產生完整四柱。';
+      const pairLines = (yearMonthPossibilities?.possible_pairs || []).map(pair =>
+        escapeHtml(pair.year_pillar + '年柱／' + pair.month_pillar + '月柱')
+      );
+      const boundaryLines = (yearMonthPossibilities?.jie_boundaries_in_interval || []).map(boundary =>
+        escapeHtml(boundary.term_name + ' @ ' + boundary.instant_utc + '（' + boundary.included_sides.join('、') + '）')
+      );
+      const possibilityText = yearMonthPossibilities?.status === 'determinate'
+        ? '年柱與月柱在所有有效可能時刻下相同。'
+        : yearMonthPossibilities?.status === 'ambiguous'
+          ? '年柱／月柱存在多組可能值，不能任選其中一組。'
+          : '此出生日期／時間區間沒有可用的有效當地時刻。';
+      calculationNotice.innerHTML = '<strong>部分欄位計算（非正式驗收）</strong><br>' +
+        escapeHtml(detail) + '<br>' + escapeHtml(possibilityText) + '<br>' +
+        '節氣資料：' + escapeHtml(solarTermDataset.ephemeris) + ' / ' +
+        escapeHtml(solarTermDataset.calculation_library) + ' ' +
+        escapeHtml(solarTermDataset.calculation_library_version) + '；SHA-256 ' +
+        escapeHtml(solarTermChecksum.trim().split(/\s+/)[0]) + '<br>' +
+        '時區資料：IANA tzdb ' + escapeHtml(timezoneDatabase.tzdb_version) +
+        '；SHA-256 ' + escapeHtml(timezoneChecksum.trim().split(/\s+/)[0]) + '<br>' +
+        (pairLines.length ? '可能的年柱／月柱：' + pairLines.join('；') + '<br>' : '') +
+        (boundaryLines.length ? '區間內節氣交界：' + boundaryLines.join('；') + '<br>' : '') +
+        '<strong>限制：</strong>此為候選計算；完整歷史年度驗證及正式資料驗收尚未完成。';
       summary.innerHTML =
         '<p><b>出生日期：</b>' + escapeHtml(dateText) + '</p>' +
         '<p><b>出生時間：</b>' + escapeHtml(timeText) + '</p>' +
@@ -279,6 +323,8 @@ import { calculateFourPillarsExact } from './web/bazi-engine.mjs';
         '<p><b>出生地：</b>' + escapeHtml(place) + '</p>' +
         '<p><b>IANA 時區：</b>' + escapeHtml(zone) + '</p>' +
         '<p><b>時區資料版本：</b>' + escapeHtml(timezoneDatabase.tzdb_version) + '；SHA-256 ' + escapeHtml(timezoneChecksum.trim().split(/\s+/)[0]) + '</p>' +
+        '<p><b>節氣資料版本：</b>' + escapeHtml(solarTermDataset.calculation_library_version) + '；SHA-256 ' + escapeHtml(solarTermChecksum.trim().split(/\s+/)[0]) + '</p>' +
+        '<p><b>年／月柱狀態：</b>' + escapeHtml(yearMonthPossibilities.status) + '；有效區間數 ' + yearMonthPossibilities.valid_interval_count + '</p>' +
         '<p><b>規則版本：</b>zi_ping_core_v1 / zi_zheng</p>';
     }
   });
