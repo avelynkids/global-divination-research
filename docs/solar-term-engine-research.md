@@ -83,7 +83,8 @@
 - HKO 2028 年曆索引：https://www.hko.gov.hk/en/gts/astron2028/almanac2028_index.htm
 - HKO 2028 年 1–12 月月曆（24 項完整時刻）：https://www.hko.gov.hk/en/gts/astron2028/files/2028cal01.pdf 至 https://www.hko.gov.hk/en/gts/astron2028/files/2028cal12.pdf
 - HKO 2027 年 1–12 月月曆（24 項完整時刻）：https://www.hko.gov.hk/en/gts/astron2027/files/2027cal01.pdf 至 https://www.hko.gov.hk/en/gts/astron2027/files/2027cal12.pdf
-- HKO 2024 年曆（2024 立春、大雪前置邊界）：https://www.hko.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf
+- HKO 2024 年曆：https://www.hko.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf
+- HKO 2024 年 1–12 月月曆（24 項完整時刻）：https://www.hko.gov.hk/en/gts/astron2024/files/2024cal01.pdf 至 https://www.hko.gov.hk/en/gts/astron2024/files/2024cal12.pdf
 - HKO 2025 年曆：https://www.hko.gov.hk/en/gts/astron2025/files/HKO_almanac_2025.pdf
 - HKO 2025 年 24 節氣總表：https://www.hko.gov.hk/en/gts/astron2025/files/2025SolarTerms24.pdf
 - HKO 2025 年曆索引：https://www.hko.gov.hk/en/gts/astron2025/almanac2025_index.htm
