@@ -37,6 +37,10 @@ jobs:
             --ephemeris ephemeris/de442s.bsp \
             --start-year 2013 --end-year 2028 \
             --output /tmp/solar_terms.json
+      - name: Validate browser year/month parity against Python engine
+        run: |
+          python scripts/export_browser_year_month_parity_cases.py /tmp/solar_terms.json > /tmp/year-month-parity-cases.json
+          node scripts/validate_browser_year_month_parity.mjs /tmp/year-month-parity-cases.json
       - name: Compare 216 HKO annual references (2013-2016 and 2024-2028)
         run: python scripts/validate_hko_solar_terms.py /tmp/solar_terms.json
       - name: Compare 72 CWA annual references (2024-2026)
