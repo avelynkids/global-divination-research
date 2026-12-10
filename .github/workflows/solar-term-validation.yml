@@ -44,12 +44,14 @@ jobs:
       - name: Run all unit tests
         run: python -m unittest discover -s tests -v
       - name: Generate initial-scope candidate dataset
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python scripts/generate_solar_terms.py \
             --ephemeris ephemeris/de442s.bsp \
             --start-year 1969 --end-year 2026 \
             --output /tmp/solar_terms_candidate_1969_2026.json
       - name: Verify candidate dataset structure and checksum
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python - <<'PY'
           from engine.solar_terms import load_solar_term_events
@@ -61,6 +63,7 @@ jobs:
           PY
           sha256sum /tmp/solar_terms_candidate_1969_2026.json
       - name: Upload initial-scope candidate dataset
+        if: github.event_name == 'workflow_dispatch' && success()
         if: success()
         uses: actions/upload-artifact@v4
         with:
@@ -69,6 +72,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Upload non-production validation dataset
+        if: github.event_name == 'workflow_dispatch' && success()
         if: success()
         uses: actions/upload-artifact@v4
         with:
