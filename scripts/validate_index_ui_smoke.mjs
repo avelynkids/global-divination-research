@@ -124,6 +124,8 @@ try {
   assert.equal(exactRecord.result.year_pillar, "壬寅");
   assert.equal(exactRecord.input.geographic_coordinates, null);
   assert.equal(exactRecord.system.school, "子平真詮核心版本（專案規格）");
+  assert.equal(exactRecord.validation_coverage.evidence_level, "official_minute_level_references");
+  assert.match(elements["summary"].innerHTML, /official_minute_level_references/);
   assert.equal(exactRecord.result.day_hour_trace.day_pillar, "丙申");
   assert.equal(exactRecord.calculation_trace.year_month_boundaries.year_boundary_term, "立春");
   assert.equal(exactRecord.calculation_trace.day_hour.hour_branch, "午");
@@ -195,7 +197,18 @@ try {
   assert.equal(elements["year-pillar-value"].textContent, "多種可能");
   assert.equal(elements["month-pillar-value"].textContent, "多種可能");
 
-  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, jie-boundary ambiguity, and local calculation-record export.");
+  setPrecision("exact");
+  elements["birth-date"].value = "1970-06-01";
+  elements["birth-time"].value = "12:00";
+  await submit();
+  assert.match(elements["calculation-notice"].innerHTML, /日期級參考範圍/);
+  elements["export-record"].listeners.click();
+  const historicalRecord = JSON.parse(await exportedBlob.text());
+  assert.equal(historicalRecord.validation_coverage.evidence_level, "official_date_only_references");
+  assert.equal(historicalRecord.validation_coverage.total_references, 1008);
+  assert.equal(historicalRecord.validation_coverage.boundary_exceptions[0].term_name, "大寒");
+
+  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, jie-boundary ambiguity, local calculation-record export, and year-range evidence levels.");
 } finally {
   URL.createObjectURL = originalCreateObjectURL;
   URL.revokeObjectURL = originalRevokeObjectURL;
