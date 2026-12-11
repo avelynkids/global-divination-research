@@ -19,6 +19,8 @@ assert.match(html, /id="method"/);
 assert.match(html, /id="privacy"/);
 assert.match(html, /尚未提供/);
 assert.match(html, /《子平真詮》月令格局正式判定/);
+assert.match(html, /地支藏干與藏干十神（候選）/);
+assert.match(html, /單一掃描見證/);
 assert.match(html, /出生資料只在目前瀏覽器頁面記憶體中處理/);
 assert.match(html, /研究預覽，不是正式驗收/);
 
@@ -59,7 +61,7 @@ const ids = [
   "birth-form","clock-fields","branch-field","birth-time","uncertainty","birth-branch",
   "uncertainty-field","timezone","timezone-custom-field","timezone-custom","fold-field",
   "timezone-fold","empty-state","result-state","calculation-notice","summary","birth-date",
-  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods"
+  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods","hidden-stem-ten-gods"
 ];
 const elements = Object.fromEntries(ids.map(id => [id, element()]));
 elements["timezone"].value = "Asia/Taipei";
@@ -136,12 +138,17 @@ try {
   assert.equal(exactRecord.result.year_pillar, "壬寅");
   assert.equal(exactRecord.visible_stem_ten_gods.rule_version, "visible_stem_ten_god_v1");
   assert.deepEqual(exactRecord.visible_stem_ten_gods.entries.map(x => x.ten_god), ["七殺","偏財","比肩","偏印"]);
+  assert.equal(exactRecord.hidden_stem_ten_gods.rule_version, "hidden_stem_ten_god_derived_v1");
+  assert.equal(exactRecord.hidden_stem_ten_gods.hidden_stem_source_witness_id, "NLC416-15jh007754-99036");
+  assert.deepEqual(exactRecord.hidden_stem_ten_gods.entries.map(x => x.entries.map(y => y.ten_god)), [["偏印","比肩","食神"],["正財","劫財","食神"],["偏財","七殺","食神"],["劫財","傷官"]]);
   assert.equal(exactRecord.input.geographic_coordinates, null);
   assert.equal(exactRecord.system.school, "子平真詮核心版本（專案規格）");
   assert.equal(exactRecord.validation_coverage.evidence_level, "official_minute_level_references");
   assert.match(elements["summary"].innerHTML, /official_minute_level_references/);
   assert.match(elements["visible-ten-gods"].innerHTML, /七殺/);
   assert.match(elements["visible-ten-gods"].innerHTML, /偏財/);
+  assert.match(elements["hidden-stem-ten-gods"].innerHTML, /偏印/);
+  assert.match(elements["hidden-stem-ten-gods"].innerHTML, /七殺/);
   assert.equal(exactRecord.result.day_hour_trace.day_pillar, "丙申");
   assert.equal(exactRecord.calculation_trace.year_month_boundaries.year_boundary_term, "立春");
   assert.equal(exactRecord.calculation_trace.day_hour.hour_branch, "午");

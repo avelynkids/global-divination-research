@@ -1,0 +1,203 @@
+{
+  "record_id": "ziping_zhenquan_month_command_candidate_catalog_v0.1",
+  "title": "《子平真詮》月令格局候選規則目錄",
+  "version": "0.1.0",
+  "status": "research_only",
+  "executable": false,
+  "formal_acceptance": false,
+  "scope": {
+    "included": [
+      "月令取用線索",
+      "順用與逆用分類線索",
+      "建祿月劫分支線索",
+      "成格、敗格、帶忌、救應分類線索",
+      "月令藏干、透干、會支造成用神變化的線索",
+      "有情／無情、有力／無力的質性評價線索",
+      "相神依全局作用辨識的線索"
+    ],
+    "excluded": [
+      "調候格局判定",
+      "歲運判定",
+      "未經來源校勘的數值權重或格局評分",
+      "未經原文支持的藏干優先序、司令日數或主次氣規則",
+      "外部旺衰扶抑流派的獨立公式"
+    ]
+  },
+  "text_witnesses": [
+    {
+      "witness_id": "NLC416-13jh002326-46443",
+      "description": "中國國家圖書館藏《淵海子平 子平真詮》第二卷，文明書局發行，館藏目錄標示民國十五年（1926）。",
+      "role": "sole_primary_text_witness",
+      "body_page_collation_status": "not_completed",
+      "catalog_url": "https://commons.wikimedia.org/wiki/File:NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf"
+    },
+    {
+      "witness_id": "NTL-9900014380",
+      "description": "國立臺灣圖書館典藏《淵海子平子平真詮 v.2》，書目標示秦慎安校勘、文明出版、1926 年、164 頁；線上閱讀器提供瀏覽影像，但目前未完成正文頁擷取與逐頁校讀。",
+      "role": "collation_only",
+      "body_page_collation_status": "not_completed",
+      "catalog_url": "https://taiwanebook.ncl.edu.tw/zh-tw/book/NTL-9900014380",
+      "formal_rule_adoption": false,
+      "may_fill_primary_source_gaps": false
+    },
+    {
+      "witness_id": "DLS-1923-YUXIN",
+      "description": "東里書齋電子轉錄，前言稱底本為民國十二年（1923）紹興育新書局本，並以中州古籍出版社 1996 年版參校。",
+      "role": "collation_only",
+      "body_page_collation_status": "not_a_substitute_for_1926_witness",
+      "catalog_url": "https://www.donglishuzhai.net/chapter/3711.html",
+      "formal_rule_adoption": false,
+      "may_fill_primary_source_gaps": false
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "R01",
+      "topic": "月令為取用起點",
+      "evidence_status": "electronic_transcription_lead",
+      "minimum_supported_statement": "日干與月令地支是月令格局分析的必要輸入；完整全局配合仍須檢查。",
+      "required_inputs": [
+        "day_master",
+        "month_branch",
+        "four_pillars_if_available"
+      ],
+      "must_not_infer": [
+        "所有情形皆可由月令藏干直接唯一選出用神"
+      ],
+      "implementation_status": "not_implemented"
+    },
+    {
+      "rule_id": "R02",
+      "topic": "順用與逆用分類",
+      "evidence_status": "electronic_transcription_lead",
+      "minimum_supported_statement": "候選分類將財、官、印、食列為順用類，煞、傷、劫、刃列為逆用類；各類具體制化條件仍須逐條校勘。",
+      "required_inputs": [
+        "day_master",
+        "month_branch",
+        "visible_stems",
+        "branch_relations_if_available"
+      ],
+      "must_not_infer": [
+        "把善／不善解作道德評價或成功機率",
+        "把其他流派規則混入此分類"
+      ],
+      "implementation_status": "candidate_taxonomy_only"
+    },
+    {
+      "rule_id": "R03",
+      "topic": "建祿月劫特例",
+      "evidence_status": "electronic_transcription_lead",
+      "minimum_supported_statement": "建祿、月劫須保留獨立分析分支，不可未經判定便套用普通月令藏干取格流程。",
+      "required_inputs": [
+        "day_master",
+        "month_branch",
+        "four_pillars_if_available"
+      ],
+      "must_not_infer": [
+        "建祿與月劫的完整細分邊界",
+        "陽刃與月劫的等同關係"
+      ],
+      "implementation_status": "branch_marker_only"
+    },
+    {
+      "rule_id": "R04",
+      "topic": "成格、敗格、帶忌、救應",
+      "evidence_status": "electronic_transcription_lead",
+      "minimum_supported_statement": "四種判定面向應分開保存；不能簡化成單一吉凶欄位。章內身強、身主弱等條件必須保留。",
+      "required_inputs": [
+        "day_master",
+        "month_branch",
+        "four_pillars",
+        "source_verified_condition_records"
+      ],
+      "must_not_infer": [
+        "缺少身強弱判定依據時自行補值",
+        "以外部旺衰扶抑公式替代本章條件"
+      ],
+      "implementation_status": "not_implemented"
+    },
+    {
+      "rule_id": "R05",
+      "topic": "月令藏干、透干、會支造成用神變化",
+      "evidence_status": "electronic_transcription_lead",
+      "minimum_supported_statement": "初始月令取用線索與後續變化應分欄記錄；藏干、透干及地支會合需共同檢查。",
+      "required_inputs": [
+        "day_master",
+        "month_branch",
+        "hidden_stems_with_witness",
+        "visible_stems",
+        "branch_relations"
+      ],
+      "must_not_infer": [
+        "由藏干歌訣排列順序推導主次氣或優先級",
+        "建立未經原例支持的通用優先序"
+      ],
+      "implementation_status": "not_implemented"
+    },
+    {
+      "rule_id": "R06",
+      "topic": "格局高低的有情／有力",
+      "evidence_status": "qualitative_electronic_transcription_lead",
+      "minimum_supported_statement": "有情／無情、有力／無力屬格局評價層，應與初始取格及成敗分類分離。",
+      "required_inputs": [
+        "source_verified_whole_chart_relations"
+      ],
+      "must_not_infer": [
+        "數值分數",
+        "權重",
+        "自動高／中／低排名"
+      ],
+      "implementation_status": "qualitative_only_not_implemented"
+    },
+    {
+      "rule_id": "R07",
+      "topic": "相神依全局作用辨識",
+      "evidence_status": "electronic_transcription_lead",
+      "minimum_supported_statement": "相神需記錄其對全局成格所起的具體關係作用，不預設固定十神對應。",
+      "required_inputs": [
+        "source_verified_whole_chart_relations"
+      ],
+      "must_not_infer": [
+        "某一十神永遠是某格的唯一相神"
+      ],
+      "implementation_status": "not_implemented"
+    }
+  ],
+  "engine_contract": {
+    "allowed_statuses": [
+      "determinate",
+      "multiple_candidates",
+      "insufficient_source",
+      "insufficient_input",
+      "not_implemented"
+    ],
+    "status_policy": "只有在指定文本見證、校勘完成且規則測試通過後，才可回傳 determinate；本目錄中的規則均不得產生正式格局判定。",
+    "provenance_required_per_rule": [
+      "witness_id",
+      "printed_page",
+      "pdf_page_or_image_id",
+      "transcribed_text",
+      "variant_notes",
+      "editorial_intervention",
+      "rule_version",
+      "test_case_ids"
+    ]
+  },
+  "formal_rule_baseline": {
+    "witness_id": "NLC416-13jh002326-46443",
+    "edition": "1926 文明書局《淵海子平 子平真詮》第二卷",
+    "role": "sole_primary_text_witness",
+    "formal_rule_adoption": true,
+    "body_page_collation_status": "not_completed",
+    "policy": "Only this witness may support formal v1 rule adoption after page-level collation and tests."
+  },
+  "secondary_witnesses_policy": {
+    "role": "collation_only",
+    "formal_rule_adoption": false,
+    "may_replace_primary": false,
+    "may_fill_missing_or_illegible_text": false,
+    "cross_version_rule_merging": "prohibited",
+    "on_primary_source_gap": "return insufficient_source; do not infer or borrow rules from secondary witnesses."
+  },
+  "text_witnesses_policy_note": "The 1926 NLC witness is the sole formal v1 rule baseline. Every other listed witness is retained only for optional bibliographic comparison/collation and cannot supply, replace, or complete formal rules."
+}

@@ -37,6 +37,12 @@ jobs:
           node --check /tmp/index-inline.mjs
       - name: Validate browser visible-stem ten-god mapping
         run: node scripts/validate_visible_stem_ten_gods.mjs
+      - name: Validate source-witnessed hidden-stem data
+        run: node scripts/validate_hidden_stems.mjs
+      - name: Validate single-witness Ziping Zhenquan rule baseline policy
+        run: node scripts/validate_ziping_zhenquan_witness_policy.mjs
+      - name: Validate derived hidden-stem ten-god mapping
+        run: node scripts/validate_hidden_stem_ten_gods.mjs
       - name: Validate browser form UI smoke test
         run: node scripts/validate_index_ui_smoke.mjs
       - name: Validate GitHub Pages static-site bundle
@@ -49,6 +55,8 @@ jobs:
           test -s /tmp/site-bundle/index.html
           test -s /tmp/site-bundle/web/bazi-engine.mjs
           test -s /tmp/site-bundle/web/ten-god.mjs
+          test -s /tmp/site-bundle/web/hidden-stems.mjs
+          test -s /tmp/site-bundle/web/hidden-stem-ten-gods.mjs
           test -s /tmp/site-bundle/web/tzdb-2026f.json
           test -s /tmp/site-bundle/data/candidate/solar_terms_1969_2026.json
           test -s /tmp/site-bundle/data/candidate/solar_terms_1969_2026.json.sha256
