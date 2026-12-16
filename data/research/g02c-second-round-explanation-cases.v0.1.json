@@ -1,0 +1,217 @@
+{
+  "record_id": "g02c_second_round_structured_explanation_cases_v0.1",
+  "version": "0.1.0",
+  "status": "candidate_explanation_test_fixture",
+  "executable_classification": false,
+  "formal_acceptance": false,
+  "primary_case_witness": {
+    "witness_id": "NLC416-11jh010455-35296",
+    "work": "子平真詮",
+    "chapter": "論用神純雜",
+    "printed_page": "二十四",
+    "pdf_page_1_based": 33,
+    "edition_relation": "active replacement witness; not the NTL-9900014380 witness",
+    "wording_note": "This witness reads 五用. Preserve this reading; do not replace it with 互用."
+  },
+  "commentary_witness": {
+    "witness_id": "XU_LEWU_COMMENTARY_ON_ZIPING_ZHENQUAN_DIGITAL_TRANSCRIPTION",
+    "attribution": "沈孝瞻原著；徐樂吾評註",
+    "chapter": "十一、論用神純雜",
+    "source_url": "https://www.ncc.com.tw/fate/paleo/bg/bg_033.htm",
+    "evidence_type": "secondary_digital_transcription_of_a_later_commentary_edition",
+    "wording_note": "This commentary witness reads 互用 and is not the same witness as NLC. Commentary statements are not to be attributed to Shen's original text.",
+    "scope_note": "The commentary witness gives direct commentary parallels for the three pure cases and two mixed cases; it does not include the NLC witness's third mixed example 癸生午月、丁己並透."
+  },
+  "evidence_layers": [
+    "NLC_scan_text_and_source_label",
+    "Xu_Lewu_later_commentary",
+    "researcher_candidate_explanation",
+    "missing_or_undetermined_information"
+  ],
+  "cases": [
+    {
+      "case_id": "G02C-NLC-PURE-001",
+      "source_label": "pure",
+      "source_facts": {
+        "day_master": "辛",
+        "month_branch": "寅",
+        "visible_stems": [
+          "甲",
+          "丙"
+        ],
+        "source_ten_gods": [
+          "財",
+          "官"
+        ],
+        "source_relation": "財與官相生，兩相得"
+      },
+      "commentary_alignment": "direct_case_commentary",
+      "commentary_content": "徐評指出辛生寅月須辛金通根得祿，且需要官旺，再由財生官。",
+      "candidate_explanation": "此例的相生之所以被評為相得，徐評將條件連到日元是否能承受及是否需要官旺；財生官符合該需要。這是徐評的後世解釋，不是 NLC 原文列出的完整判定公式。",
+      "missing_or_undetermined": [
+        "原典案例未提供完整四柱，不能確認辛金是否通根得祿。",
+        "不能由案例標籤反推其餘未記載的根氣、位置及全局條件。"
+      ],
+      "candidate_assertions": [
+        "相生不能單獨作為純的充分條件。",
+        "評估相得時，需保留日元需要及根氣條件欄位；資料缺失時不得自行判定。"
+      ]
+    },
+    {
+      "case_id": "G02C-NLC-PURE-002",
+      "source_label": "pure",
+      "source_facts": {
+        "day_master": "戊",
+        "month_branch": "申",
+        "visible_stems": [
+          "庚",
+          "壬"
+        ],
+        "source_ten_gods": [
+          "財",
+          "食"
+        ],
+        "source_relation": "財與食相生，兩相得"
+      },
+      "commentary_alignment": "direct_case_commentary",
+      "commentary_content": "徐評指出戊生申月須幫身之物多、需要洩秀，財食相生方為得當。",
+      "candidate_explanation": "此例的財食相生被徐評解釋為符合日元需要洩秀的配置，但須有足夠幫身條件。",
+      "missing_or_undetermined": [
+        "原典案例未提供完整四柱，不能確認幫身之物是否充足。",
+        "不能從月支與兩透干自行補出其他柱的力量。"
+      ],
+      "candidate_assertions": [
+        "財食相生不是無條件判純；徐評補充了幫身及需要洩秀的條件。",
+        "缺少全局資料時，解釋層可記錄徐評條件，但不得宣稱條件已由案例資料驗證。"
+      ]
+    },
+    {
+      "case_id": "G02C-NLC-PURE-003",
+      "source_label": "pure",
+      "source_facts": {
+        "day_master": "癸",
+        "month_branch": "未",
+        "visible_stems": [
+          "乙",
+          "己"
+        ],
+        "source_ten_gods": [
+          "殺",
+          "食"
+        ],
+        "source_relation": "殺與食相剋；相剋而得其當，亦兩相得"
+      },
+      "commentary_alignment": "direct_case_commentary",
+      "commentary_content": "徐評指出癸生未月乙己並透，亦要身強，方以用食制煞為得當。",
+      "candidate_explanation": "此例不是因為相剋本身有利，而是徐評把食制殺是否得當連到日主身強條件。相剋可在符合需要時成為適當制約。",
+      "missing_or_undetermined": [
+        "原典案例未提供完整四柱，不能確認日主身強。",
+        "不得由原典純例標籤反推所有食制殺案例都成立。"
+      ],
+      "candidate_assertions": [
+        "相剋不能單獨作為雜的充分條件。",
+        "食制殺的候選條件至少須保留日主強弱資料；無資料時不判定。"
+      ]
+    },
+    {
+      "case_id": "G02C-NLC-MIXED-001",
+      "source_label": "mixed",
+      "source_facts": {
+        "day_master": "壬",
+        "month_branch": "未",
+        "visible_stems": [
+          "乙",
+          "己"
+        ],
+        "source_ten_gods": [
+          "官",
+          "傷"
+        ],
+        "source_relation": "官與傷相剋，兩不相謀"
+      },
+      "commentary_alignment": "direct_case_commentary",
+      "commentary_content": "徐評提出官與傷不並用為通例，並以壬生未月透己官、藏乙時乙無力傷官作對照；兩者並透則為嫌。徐評同時保留位置不相礙或另有制合救應的例外。",
+      "candidate_explanation": "此例兩者並透，徐評以官傷相礙說明其不相謀；但評註並非無例外的絕對禁則，仍須檢查位置及制合救應。",
+      "missing_or_undetermined": [
+        "原典案例未提供完整四柱，不能判定兩透的實際位置及力量。",
+        "未提供其他干支制合救應資料，不能排除評註所述例外。"
+      ],
+      "candidate_assertions": [
+        "官傷同見不能在所有情況下直接判雜，需檢查位置及制合救應。",
+        "若位置與救應資料缺失，保留未決，不可套用通例作必然結論。"
+      ]
+    },
+    {
+      "case_id": "G02C-NLC-MIXED-002",
+      "source_label": "mixed",
+      "source_facts": {
+        "day_master": "甲",
+        "month_branch": "辰",
+        "visible_stems": [
+          "戊",
+          "壬"
+        ],
+        "source_ten_gods": [
+          "印",
+          "財"
+        ],
+        "source_relation": "印與財相剋，兩不相謀"
+      },
+      "commentary_alignment": "direct_case_commentary",
+      "commentary_content": "徐評提出財與印不並用為通例，並以甲生辰月透壬印、藏戊財時辰土不能破印作對照；並透則為嫌。徐評同時保留位置不相礙或另有制合救應的例外。",
+      "candidate_explanation": "此例印財並透，徐評的通例將兩者視為容易相礙；但仍需檢查位置及是否有制合救應，不可將財印同見視為無條件必雜。",
+      "missing_or_undetermined": [
+        "原典案例未提供完整四柱，不能確認位置是否相礙。",
+        "未提供其他干支制合救應資料，不能排除評註所述例外。"
+      ],
+      "candidate_assertions": [
+        "財印同見不能不看位置及救應便一律判雜。",
+        "缺少全局位置及救應資料時，不可把徐評通例轉成無例外的程式規則。"
+      ]
+    },
+    {
+      "case_id": "G02C-NLC-MIXED-003",
+      "source_label": "mixed",
+      "source_facts": {
+        "day_master": "癸",
+        "month_branch": "午",
+        "visible_stems": [
+          "丁",
+          "己"
+        ],
+        "source_ten_gods": [
+          "財",
+          "煞"
+        ],
+        "source_relation": "財與煞相生；相生而適為累，亦兩不相謀"
+      },
+      "commentary_alignment": "no_direct_case_in_commentary_witness",
+      "commentary_content": null,
+      "candidate_explanation": "NLC 替代見證明確將此例列為雜，並說財與煞相生而適為累。現有徐評本所見純雜章節沒有這個案例，故不能聲稱徐樂吾已直接解釋此例。可提出的最低限度觀察只有：相生不必然相得；此例何以成為負擔，仍需其他直接來源或更完整的版本證據。",
+      "missing_or_undetermined": [
+        "缺少徐評對此特定案例的直接說明。",
+        "原典案例未提供完整四柱及財煞力量、位置、日元承受能力等資訊。",
+        "不能自行推導財生煞在所有情況下均為雜。"
+      ],
+      "candidate_assertions": [
+        "不得把財生煞一律判雜。",
+        "不得將其他案例的徐評條件移植成此例的直接評註。",
+        "此例的機制解釋維持 undetermined，直到取得直接證據或核准的跨例推論。"
+      ]
+    }
+  ],
+  "global_invariants": [
+    "source_label is a transcription of the NLC witness case label, not an engine classification.",
+    "No case in this fixture authorizes a formal pure/mixed evaluator.",
+    "The relation direction (generates/controls) is not sufficient by itself to determine purity or mixture.",
+    "Commentary claims must remain attributed to Xu Lewu and the commentary witness.",
+    "The NLC reading 五用 and commentary witness reading 互用 must remain witness-separated.",
+    "Missing full-chart fields must remain missing; do not infer hidden stems, root strength, branch combinations, positions, or rescue mechanisms.",
+    "The third NLC mixed case has no direct corresponding example in the consulted commentary witness."
+  ],
+  "expected_evaluator_contract": {
+    "classification": null,
+    "status": "not_implemented",
+    "reason": "This fixture tests evidence-layer separation and candidate explanations only; no approved executable rule is registered."
+  }
+}
