@@ -1,8 +1,8 @@
 {
   "record_id": "g02c_rule_evidence_matrix_v0.2",
   "title": "G02-C 用神純雜規則證據矩陣",
-  "version": "0.3.0",
-  "status": "replacement_source_loaded",
+  "version": "0.4.0",
+  "status": "replacement_scan_cases_rechecked",
   "executable": false,
   "formal_acceptance": false,
   "working_witness": {
@@ -105,7 +105,7 @@
     {
       "candidate_id": "G02C-P03",
       "topic": "純例關係類型",
-      "proposition": "替代掃描本列三個純例，其中兩例以相生說明，第三例明言相剋而得其當。",
+      "proposition": "替代掃描本列三個純例：兩例以相生說明，一例明言相剋而得其當。",
       "evidence_level": "primary_scan_plus_machine_extracted_text",
       "status": "source_supported_candidate",
       "source_refs": [
@@ -122,7 +122,7 @@
     {
       "candidate_id": "G02C-P04",
       "topic": "雜的定義",
-      "proposition": "本替代掃描本作「五用而兩不相謀者是也」，並列壬生未月及甲生辰月兩個雜例。",
+      "proposition": "頁面影像列三個雜例：壬生未月官傷相剋、甲生辰月印財相剋、癸生午月財煞相生而適為累。",
       "evidence_level": "primary_scan_plus_machine_extracted_text",
       "status": "source_supported_candidate",
       "source_refs": [
@@ -130,7 +130,7 @@
         "NLC416-11jh010455-35296:p24"
       ],
       "open_questions": [
-        "兩不相謀如何轉成可計算條件"
+        "三種不相謀關係如何轉成可計算條件"
       ],
       "must_not_infer": [
         "不可將任何相剋或十神並見一概判作雜"
@@ -157,8 +157,8 @@
     {
       "candidate_id": "G02C-P06",
       "topic": "生剋方向非充分條件",
-      "proposition": "本替代掃描本的純例包含相生與相剋而得當，雜例包含相剋及相生而適為累；單一五行生剋方向不足以決定純雜。",
-      "evidence_level": "primary_scan_plus_machine_extracted_text",
+      "proposition": "頁面影像的純例包含相生與相剋而得當；雜例包含相剋及相生而適為累。單一五行生剋方向不足以決定純雜。",
+      "evidence_level": "primary_scan_page_image",
       "status": "source_supported_candidate",
       "source_refs": [
         "LIBO-ONLINE-TRANSCRIPTION",
@@ -251,7 +251,7 @@
       "question_id": "Q03",
       "topic": "必要條件",
       "question": "文本是否列出足以判定純／雜的必要條件？每個條件是否有明確成立與不成立情形？",
-      "evidence_status": "five_source_cases_available_conditions_not_fully_formalized",
+      "evidence_status": "six_source_cases_available_conditions_not_fully_formalized",
       "rule_candidate_refs": [
         "G02C-P03",
         "G02C-P06"
@@ -292,7 +292,7 @@
       "question_id": "Q06",
       "topic": "例外與邊界",
       "question": "是否存在例外、條件限制、互相抵銷或無法唯一判定的情形？",
-      "evidence_status": "five_examples_available_boundary_conditions_incomplete",
+      "evidence_status": "six_examples_available_boundary_conditions_incomplete",
       "rule_candidate_refs": [
         "G02C-P03",
         "G02C-P06"
@@ -347,7 +347,7 @@
     "verified_rule"
   ],
   "rule_adoption_gate": "本次替代見證可支持G02-C的文本命題與案例資料；正式引擎規則仍須完成規則拆解、衝突處理及測試。不得將替代見證冒稱為NTL-9900014380。",
-  "next_action": "以替代見證印刷頁二四的五個案例建立獨立案例集，完成規則條件拆解及可計算性判定。",
+  "next_action": "依頁面影像確認的六個案例，完成相得／不相謀之條件拆解及評註層解釋比較；不以PDF文字抽取漏項為準。",
   "source_scope_risk": {
     "status": "resolved_for_G02C_by_explicit_replacement",
     "note": "G02-C不再等待NTL v.2卷次確認；NTL原選本保留參照，G02-C目前採NLC416-11jh010455-35296作為明確標示的替代見證。",
@@ -374,7 +374,12 @@
     "full_chapter_text_available": true,
     "role": "active_G02C_replacement_witness",
     "evidence_level": "primary_scan_with_machine_extracted_text",
-    "caveat": "不同於使用者原選 NTL-9900014380；本替代本書目年份未詳，不能視為同一版次或同一校勘本。"
+    "caveat": "不同於使用者原選 NTL-9900014380；本替代本書目年份未詳，不能視為同一版次或同一校勘本。",
+    "case_count": 6,
+    "case_labels": {
+      "pure": 3,
+      "mixed": 3
+    }
   },
   "replacement_decision": {
     "status": "substituted_for_missing_G02C_source",
@@ -387,5 +392,10 @@
     },
     "scope": "只替代G02-C規則研究及原典案例資料缺口；不改寫全專案既有 witness policy，不宣稱與NTL 1926本同版。",
     "transcription_policy": "保留此掃描本實際字樣「五用」；不以其他電子轉錄的「互用」覆寫。"
+  },
+  "transcription_correction": {
+    "status": "page_image_overrides_incomplete_pdf_text_extraction",
+    "note": "重新核對印刷頁二十四影像後確認純三例、雜三例；先前資料抽取只列五例，漏掉癸生午月丁己並透、財與煞相生而適為累。案例 JSON 已補正為六例。",
+    "evidence": "NLC416-11jh010455-35296 PDF page 33, printed page 二十四"
   }
 }
