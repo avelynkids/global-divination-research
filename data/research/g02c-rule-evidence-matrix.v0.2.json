@@ -334,5 +334,28 @@
     "verified_rule"
   ],
   "rule_adoption_gate": "只有NTL工作見證可支持G02-C正式規則候選；機器辨讀達門檻仍不等於人工校勘。其他見證只可作比較，不可補缺。",
-  "next_action": "取得並定位NTL印刷頁碼二四影像；在此之前保留候選命題及異文為次級研究線索，不進行正式分類實作。"
+  "next_action": "取得並定位NTL印刷頁碼二四影像；在此之前保留候選命題及異文為次級研究線索，不進行正式分類實作。",
+  "source_scope_risk": {
+    "status": "new_unresolved_bibliographic_scope_conflict",
+    "issue": "The selected NTL witness is catalogued as v.2, while the secondary chapter index places chapter 11 論用神純雜 in 卷一 and begins 卷二 at chapter 12. NTL also has a separate v.1 catalogue record.",
+    "supporting_metadata": [
+      {
+        "source": "NTL-9900014380",
+        "description": "Official NTL catalogue record for v.2; 164 pages."
+      },
+      {
+        "source": "NTL-9900014379",
+        "description": "Official NTL catalogue record for v.1; 207 pages."
+      },
+      {
+        "source": "DLS-1923-YUXIN",
+        "description": "Secondary chapter index labels chapter 11 論用神純雜 as 卷一 and chapter 12 as 卷二."
+      }
+    ],
+    "interpretation": "This raises a material risk that the currently selected v.2 witness may not contain the G02-C chapter. It is not yet proven because the NTL v.2 table of contents and page images have not been inspected.",
+    "prohibition": "Do not assume printed page 24 in v.2 is the target chapter, and do not silently switch to v.1.",
+    "required_resolution": "Inspect the NTL v.2 table of contents or image sequence to confirm whether 論用神純雜 is present. If absent, ask the user whether to change the G02-C working witness to NTL-9900014379 v.1.",
+    "evidence_level": "catalog_metadata_plus_secondary_chapter_index",
+    "formal_rule_adoption": false
+  }
 }
