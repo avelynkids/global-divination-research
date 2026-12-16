@@ -1,0 +1,113 @@
+{
+  "schema_id": "g02c_case_record_template_v0.1",
+  "version": "0.1.0",
+  "status": "template_only",
+  "executable": false,
+  "required_fields": {
+    "case_id": "stable unique identifier",
+    "case_origin": [
+      "NTL_primary_scan",
+      "other_edition",
+      "secondary_transcription",
+      "constructed_test"
+    ],
+    "witness_id": "exact source witness identifier or null for constructed tests",
+    "source_locator": {
+      "printed_page": "string or null",
+      "pdf_page": "integer or null",
+      "image_id": "string or null",
+      "region": "coordinates or null"
+    },
+    "transcription_status": [
+      "not_extracted",
+      "machine_supported",
+      "machine_uncertain",
+      "not_applicable"
+    ],
+    "transcription": {
+      "raw_ocr_outputs": [],
+      "normalized_text": null,
+      "disputed_spans": []
+    },
+    "input_facts": {
+      "day_master": null,
+      "month_branch": null,
+      "visible_stems": [],
+      "branch_relations": [],
+      "other_required_facts": []
+    },
+    "rule_refs": [],
+    "expected_result": {
+      "status": "undetermined",
+      "classification": null,
+      "candidate_classifications": [],
+      "reason_codes": []
+    },
+    "uncertainty_notes": [],
+    "permitted_use": [
+      "source_case",
+      "comparison_only",
+      "hypothesis_only",
+      "software_test_only"
+    ],
+    "provenance": {
+      "ocr_engine_versions": [],
+      "pipeline_version": null,
+      "source_file_sha256": null,
+      "created_at": null
+    }
+  },
+  "constraints": [
+    "other_edition cases must never be labeled NTL_primary_scan",
+    "constructed_test cases are not historical or classical examples",
+    "secondary_transcription cases cannot alone establish formal rules",
+    "missing or disputed source text remains undetermined",
+    "case identity and source identity must remain separate",
+    "do not add inferred facts to input_facts"
+  ],
+  "example_record": {
+    "case_id": "G02C-EXAMPLE-UNPOPULATED",
+    "case_origin": "constructed_test",
+    "witness_id": null,
+    "source_locator": {
+      "printed_page": null,
+      "pdf_page": null,
+      "image_id": null,
+      "region": null
+    },
+    "transcription_status": "not_applicable",
+    "transcription": {
+      "raw_ocr_outputs": [],
+      "normalized_text": null,
+      "disputed_spans": []
+    },
+    "input_facts": {
+      "day_master": null,
+      "month_branch": null,
+      "visible_stems": [],
+      "branch_relations": [],
+      "other_required_facts": []
+    },
+    "rule_refs": [],
+    "expected_result": {
+      "status": "undetermined",
+      "classification": null,
+      "candidate_classifications": [],
+      "reason_codes": [
+        "NO_APPROVED_RULE_OR_CASE_FACTS"
+      ]
+    },
+    "uncertainty_notes": [
+      "This is a schema example only; it contains no classical case or expected traditional classification."
+    ],
+    "permitted_use": [
+      "software_test_only"
+    ],
+    "provenance": {
+      "ocr_engine_versions": [],
+      "pipeline_version": null,
+      "source_file_sha256": null,
+      "created_at": null
+    }
+  }
+}
