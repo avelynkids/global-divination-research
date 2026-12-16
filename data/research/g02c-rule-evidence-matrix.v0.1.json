@@ -1,0 +1,130 @@
+{
+  "record_id": "g02c_rule_evidence_matrix_v0.1",
+  "title": "G02-C 用神純雜規則證據矩陣",
+  "version": "0.1.0",
+  "status": "research_scaffold_only",
+  "executable": false,
+  "formal_acceptance": false,
+  "working_witness": {
+    "witness_id": "NTL-9900014380",
+    "edition": "國立臺灣圖書館典藏《淵海子平子平真詮 v.2》，秦慎安校勘，文明書局，1926",
+    "role": "G02-C user-selected working witness",
+    "page_locator": "印刷頁碼二四待定位",
+    "transcription_status": "not_extracted"
+  },
+  "policy": {
+    "no_manual_proofreading": true,
+    "machine_transcription_is_not_human_collation": true,
+    "uncertain_text_policy": "undetermined",
+    "secondary_sources_may_define_formal_rules": false,
+    "no_cross_witness_merging": true
+  },
+  "research_questions": [
+    {
+      "question_id": "Q01",
+      "topic": "術語定義",
+      "question": "指定工作底本如何界定「純」與「雜」？是否有明確定義、對舉或僅由案例呈現？",
+      "evidence_status": "not_yet_extracted",
+      "required_evidence": [
+        "NTL原頁影像",
+        "機器辨讀輸出",
+        "文字差異紀錄"
+      ],
+      "rule_candidate": null
+    },
+    {
+      "question_id": "Q02",
+      "topic": "判斷單位",
+      "question": "純／雜所評估的對象是月令用神、格局、透干配置，還是其他文本明示的單位？",
+      "evidence_status": "not_yet_extracted",
+      "required_evidence": [
+        "原文上下文",
+        "案例結構"
+      ],
+      "rule_candidate": null
+    },
+    {
+      "question_id": "Q03",
+      "topic": "必要條件",
+      "question": "文本是否列出足以判定純／雜的必要條件？每個條件是否有明確的成立與不成立情形？",
+      "evidence_status": "not_yet_extracted",
+      "required_evidence": [
+        "規則原文",
+        "正反案例"
+      ],
+      "rule_candidate": null
+    },
+    {
+      "question_id": "Q04",
+      "topic": "透干與會支關係",
+      "question": "純／雜判斷是否依賴透干、藏干或地支會合？若依賴，文本如何描述其作用及先後關係？",
+      "evidence_status": "not_yet_extracted",
+      "required_evidence": [
+        "原文上下文",
+        "與G02-A規則的依賴關係"
+      ],
+      "rule_candidate": null
+    },
+    {
+      "question_id": "Q05",
+      "topic": "與格局變化關係",
+      "question": "純／雜與「用神變化」或「變而不失本格」是否為不同判斷層次？文本是否明確區分？",
+      "evidence_status": "not_yet_extracted",
+      "required_evidence": [
+        "相關章節原文",
+        "跨章引用／語義關係"
+      ],
+      "rule_candidate": null
+    },
+    {
+      "question_id": "Q06",
+      "topic": "例外與邊界",
+      "question": "是否存在例外、條件限制、互相抵銷或無法唯一判定的情形？",
+      "evidence_status": "not_yet_extracted",
+      "required_evidence": [
+        "完整段落",
+        "至少一個邊界案例或明確例外"
+      ],
+      "rule_candidate": null
+    },
+    {
+      "question_id": "Q07",
+      "topic": "詮釋與規則界線",
+      "question": "哪些文字屬作者提出的操作條件，哪些只是案例評語或傳統價值判斷？",
+      "evidence_status": "not_yet_extracted",
+      "required_evidence": [
+        "完整原文上下文",
+        "規則抽取註記"
+      ],
+      "rule_candidate": null
+    },
+    {
+      "question_id": "Q08",
+      "topic": "可計算性",
+      "question": "文本條件能否轉為有限、明確、可重現的布林條件或枚舉條件？若不能，應保留哪些人工／不確定判斷？",
+      "evidence_status": "not_yet_assessed",
+      "required_evidence": [
+        "已辨讀規則",
+        "反例分析",
+        "測試向量"
+      ],
+      "rule_candidate": null
+    }
+  ],
+  "evidence_levels": [
+    "primary_scan",
+    "machine_transcription",
+    "secondary_transcription",
+    "traditional_interpretation",
+    "modern_inference"
+  ],
+  "allowed_rule_statuses": [
+    "candidate_rule",
+    "machine_supported",
+    "source_uncertain",
+    "rule_conflict",
+    "verified_rule"
+  ],
+  "rule_adoption_gate": "只有NTL工作見證可支持本工作流的正式規則候選；機器辨讀達門檻仍不等於人工校勘。其他見證只可作比較，不可補缺。",
+  "next_action": "取得並定位NTL指定頁影像後，逐項填入原文定位、機器輸出、差異、規則命題與反例需求；在此之前所有rule_candidate保持null。"
+}
