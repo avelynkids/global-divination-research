@@ -1,0 +1,338 @@
+{
+  "record_id": "g02c_rule_evidence_matrix_v0.2",
+  "title": "G02-C 用神純雜規則證據矩陣",
+  "version": "0.2.0",
+  "status": "research_scaffold_only",
+  "executable": false,
+  "formal_acceptance": false,
+  "working_witness": {
+    "witness_id": "NTL-9900014380",
+    "edition": "國立臺灣圖書館典藏《淵海子平子平真詮 v.2》，秦慎安校勘，文明書局，1926",
+    "role": "G02-C user-selected working witness",
+    "page_locator": "印刷頁碼二四待定位",
+    "transcription_status": "not_extracted",
+    "catalog_metadata_checked": true,
+    "body_page_content_verified": false
+  },
+  "policy": {
+    "no_manual_proofreading": true,
+    "machine_transcription_is_not_human_collation": true,
+    "uncertain_text_policy": "undetermined",
+    "secondary_sources_may_define_formal_rules": false,
+    "no_cross_witness_merging": true,
+    "legacy_ledger_rules_are_not_automatically_g02c_rules": true
+  },
+  "legacy_rule_assessment": [
+    {
+      "rule_id": "R01",
+      "relation": "background_dependency",
+      "g02c_direct_rule": false,
+      "note": "月令取用起點；不能定義純／雜。"
+    },
+    {
+      "rule_id": "R02",
+      "relation": "indirect_dependency",
+      "g02c_direct_rule": false,
+      "note": "順用／逆用分類不能等同純／雜。"
+    },
+    {
+      "rule_id": "R03",
+      "relation": "conditional_context",
+      "g02c_direct_rule": false,
+      "note": "建祿月劫特殊分支，不構成純／雜定義。"
+    },
+    {
+      "rule_id": "R04",
+      "relation": "adjacent_evaluation_layer",
+      "g02c_direct_rule": false,
+      "note": "成敗、帶忌、救應與純／雜需分欄。"
+    },
+    {
+      "rule_id": "R05",
+      "relation": "upstream_dependency_candidate",
+      "g02c_direct_rule": false,
+      "note": "藏干、透干、會支變化可能是純／雜評估背景；不可推導純／雜門檻。"
+    },
+    {
+      "rule_id": "R06",
+      "relation": "terminological_neighbor",
+      "g02c_direct_rule": false,
+      "note": "有情／無情、有力／無力屬格局高低評價線索，不能直接等同純／雜。"
+    },
+    {
+      "rule_id": "R07",
+      "relation": "whole_chart_context",
+      "g02c_direct_rule": false,
+      "note": "相神全局作用不能代替純／雜規則。"
+    }
+  ],
+  "candidate_propositions": [
+    {
+      "candidate_id": "G02C-P01",
+      "topic": "純雜與用神變化的篇章關係",
+      "proposition": "純／雜可能是在用神變化脈絡中作出的第二層評估。",
+      "evidence_level": "secondary_transcription",
+      "status": "candidate_rule",
+      "source_refs": [
+        "DLS-1923-YUXIN",
+        "LIBO-ONLINE-TRANSCRIPTION"
+      ],
+      "open_questions": [
+        "NTL原頁是否有相同文字",
+        "變化的具體所指",
+        "是否構成計算前置條件"
+      ]
+    },
+    {
+      "candidate_id": "G02C-P02",
+      "topic": "純的定義",
+      "proposition": "純的描述可能涉及兩個用神相關要素互用且兩相得。",
+      "evidence_level": "secondary_transcription",
+      "status": "candidate_rule",
+      "source_refs": [
+        "LIBO-ONLINE-TRANSCRIPTION"
+      ],
+      "open_questions": [
+        "互用／五用異文",
+        "兩相得的指涉及必要條件"
+      ],
+      "must_not_infer": [
+        "不可將相得簡化為一律相生"
+      ]
+    },
+    {
+      "candidate_id": "G02C-P03",
+      "topic": "純例關係類型",
+      "proposition": "純例可能包含相生及適當制約，不限於相生。",
+      "evidence_level": "secondary_transcription",
+      "status": "candidate_rule",
+      "source_refs": [
+        "LIBO-ONLINE-TRANSCRIPTION"
+      ],
+      "open_questions": [
+        "NTL原頁案例及十神標註",
+        "得當的條件"
+      ],
+      "must_not_infer": [
+        "不可建立相生即純、相剋即雜的二分公式"
+      ]
+    },
+    {
+      "candidate_id": "G02C-P04",
+      "topic": "雜的定義",
+      "proposition": "雜的描述可能涉及兩個要素雖互用但兩不相謀。",
+      "evidence_level": "secondary_transcription",
+      "status": "candidate_rule",
+      "source_refs": [
+        "LIBO-ONLINE-TRANSCRIPTION"
+      ],
+      "open_questions": [
+        "NTL原頁字詞及上下文",
+        "不相謀如何由案例條件識別"
+      ],
+      "must_not_infer": [
+        "不可將任何相剋或十神並見一概判作雜"
+      ]
+    },
+    {
+      "candidate_id": "G02C-P05",
+      "topic": "日主與十神角色",
+      "proposition": "相得與否可能取決於日主及十神角色，而非只看五行生剋方向。",
+      "evidence_level": "secondary_transcription_plus_modern_research_question",
+      "status": "candidate_rule",
+      "source_refs": [
+        "LIBO-ONLINE-TRANSCRIPTION"
+      ],
+      "open_questions": [
+        "原頁案例標註",
+        "十神換算規則來源"
+      ],
+      "must_not_infer": [
+        "不得把現代解說當成原文規則"
+      ]
+    },
+    {
+      "candidate_id": "G02C-P06",
+      "topic": "生剋方向非充分條件",
+      "proposition": "單看相生或相剋不足以唯一決定純／雜。",
+      "evidence_level": "secondary_transcription",
+      "status": "candidate_rule",
+      "source_refs": [
+        "LIBO-ONLINE-TRANSCRIPTION"
+      ],
+      "open_questions": [
+        "不同案例是否同一見證",
+        "是否有省略條件"
+      ],
+      "must_not_infer": [
+        "不得以單一生剋 lookup table 實作分類"
+      ]
+    }
+  ],
+  "textual_variants_to_verify": [
+    {
+      "variant_id": "V01",
+      "issue": "定義語句",
+      "reported_forms": [
+        "互用而兩相得／兩不相謀",
+        "五用而兩相得／兩不相謀"
+      ],
+      "status": "unverified_against_NTL"
+    },
+    {
+      "variant_id": "V02",
+      "issue": "純例組合",
+      "reported_forms": [
+        "不同網路轉錄所列純例第三例有差異"
+      ],
+      "status": "unverified_against_NTL"
+    },
+    {
+      "variant_id": "V03",
+      "issue": "雜例組合",
+      "reported_forms": [
+        "不同網路轉錄所列雜例數量及第三例有差異"
+      ],
+      "status": "unverified_against_NTL"
+    },
+    {
+      "variant_id": "V04",
+      "issue": "編者校改",
+      "reported_forms": [
+        "部分轉錄含異文校改與註解"
+      ],
+      "status": "unverified_against_NTL"
+    }
+  ],
+  "research_questions": [
+    {
+      "question_id": "Q01",
+      "topic": "術語定義",
+      "question": "NTL指定頁如何界定純與雜？是否有明確定義、對舉或僅由案例呈現？",
+      "evidence_status": "secondary_leads_found_primary_not_extracted",
+      "rule_candidate_refs": [
+        "G02C-P02",
+        "G02C-P04"
+      ],
+      "required_evidence": [
+        "NTL原頁影像",
+        "至少兩個獨立機器辨讀輸出",
+        "差異紀錄"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "topic": "判斷單位",
+      "question": "純／雜所評估的對象是月令用神、格局、透干配置，還是其他文本明示的單位？",
+      "evidence_status": "not_yet_determined",
+      "rule_candidate_refs": [
+        "G02C-P02",
+        "G02C-P04"
+      ],
+      "required_evidence": [
+        "原文上下文",
+        "案例結構"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "topic": "必要條件",
+      "question": "文本是否列出足以判定純／雜的必要條件？每個條件是否有明確成立與不成立情形？",
+      "evidence_status": "not_yet_determined",
+      "rule_candidate_refs": [
+        "G02C-P03",
+        "G02C-P06"
+      ],
+      "required_evidence": [
+        "規則原文",
+        "正反案例"
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "topic": "透干與會支關係",
+      "question": "純／雜判斷是否依賴透干、藏干或地支會合？若依賴，文本如何描述其作用及先後關係？",
+      "evidence_status": "upstream_dependency_hypothesis_only",
+      "rule_candidate_refs": [
+        "G02C-P01",
+        "G02C-P05"
+      ],
+      "required_evidence": [
+        "原文上下文",
+        "與G02-A規則的依賴關係"
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "topic": "與格局變化關係",
+      "question": "純／雜與用神變化或變而不失本格是否為不同判斷層次？文本是否明確區分？",
+      "evidence_status": "secondary_lead_found_primary_not_extracted",
+      "rule_candidate_refs": [
+        "G02C-P01"
+      ],
+      "required_evidence": [
+        "相關章節原文",
+        "跨章語義關係"
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "topic": "例外與邊界",
+      "question": "是否存在例外、條件限制、互相抵銷或無法唯一判定的情形？",
+      "evidence_status": "secondary_leads_indicate_boundary_cases",
+      "rule_candidate_refs": [
+        "G02C-P03",
+        "G02C-P06"
+      ],
+      "required_evidence": [
+        "完整段落",
+        "邊界案例或明確例外"
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "topic": "詮釋與規則界線",
+      "question": "哪些文字屬作者提出的操作條件，哪些只是案例評語或傳統價值判斷？",
+      "evidence_status": "not_yet_determined",
+      "rule_candidate_refs": [
+        "G02C-P01",
+        "G02C-P04"
+      ],
+      "required_evidence": [
+        "完整原文上下文",
+        "規則抽取註記"
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "topic": "可計算性",
+      "question": "文本條件能否轉為有限、明確、可重現的布林或枚舉條件？若不能，應保留哪些不確定判斷？",
+      "evidence_status": "not_assessed_pending_source_and_conditions",
+      "rule_candidate_refs": [
+        "G02C-P01",
+        "G02C-P06"
+      ],
+      "required_evidence": [
+        "已辨讀規則",
+        "反例分析",
+        "測試向量"
+      ]
+    }
+  ],
+  "evidence_levels": [
+    "primary_scan",
+    "machine_transcription",
+    "secondary_transcription",
+    "traditional_interpretation",
+    "modern_inference"
+  ],
+  "allowed_rule_statuses": [
+    "candidate_rule",
+    "machine_supported",
+    "source_uncertain",
+    "rule_conflict",
+    "verified_rule"
+  ],
+  "rule_adoption_gate": "只有NTL工作見證可支持G02-C正式規則候選；機器辨讀達門檻仍不等於人工校勘。其他見證只可作比較，不可補缺。",
+  "next_action": "取得並定位NTL印刷頁碼二四影像；在此之前保留候選命題及異文為次級研究線索，不進行正式分類實作。"
+}
