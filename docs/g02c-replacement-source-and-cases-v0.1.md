@@ -6,7 +6,7 @@
 - 館藏：中國國家圖書館，MG/B992.3
 - 出版資訊：世界圖書館發行；館藏檔案著錄年代為 [19--?]
 - 定位：印刷頁二十四；PDF 第 33 頁
-- [直接開啟第 24 頁掃描](https://upload.wikimedia.org/wikipedia/commons/f/fe/NTL416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=33)
+- [直接開啟第 24 頁掃描](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=33)
 - [Wikimedia Commons 書目與原檔資料](https://commons.wikimedia.org/wiki/File:NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf)
 
 ## 案例集修正
