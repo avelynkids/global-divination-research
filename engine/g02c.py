@@ -6,7 +6,7 @@ not_implemented (or undetermined when source/input evidence is incomplete).
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any, Literal, Mapping
 
 G02CStatus = Literal[
