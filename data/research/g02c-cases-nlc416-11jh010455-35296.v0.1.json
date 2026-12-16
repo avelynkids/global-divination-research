@@ -1,0 +1,120 @@
+{
+  "dataset_id": "g02c_cases_nlc416_11jh010455_35296_v0.1",
+  "version": "0.1.0",
+  "status": "source_cases_extracted",
+  "executable": false,
+  "source_witness": {
+    "witness_id": "NLC416-11jh010455-35296",
+    "title": "子平真詮",
+    "editor": "沈孝瞻編輯",
+    "publisher": "世界圖書館[發行者]",
+    "publication_date": "[19--?]",
+    "holding_institution": "中國國家圖書館",
+    "collection_mark": "MG/B992.3",
+    "printed_page": "二十四",
+    "pdf_page_1_based": 33,
+    "pdf_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=33",
+    "commons_file": "https://commons.wikimedia.org/wiki/File:NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf",
+    "evidence_level": "primary_scan_with_machine_extracted_text",
+    "transcription_note": "依該頁掃描影像定位及可取得的PDF文字抽取；未進行人工逐字校勘。保留掃描本「五用」字樣。"
+  },
+  "chapter_transcription": {
+    "heading": "論用神純雜",
+    "text": "用神既有變化。則變化之中。遂分純雜。純則吉。雜則凶。何謂純。五用而兩相得者是也。如辛生寅月。甲丙並透。財與官相生。兩相得也。戊生申月。庚壬並透。財與食相生。兩相得也。癸生未月。乙己並透。殺與食相剋。相剋而得其當。亦兩相得也。如此之類。皆用神之純者也。何謂雜。五用而兩不相謀者是也。如壬生未月。乙己並透。官與傷相剋。兩不相謀也。甲生辰月。戊壬並透。印與財相剋。亦兩不相謀也。如此之類。皆用神之雜者也。純雜之理。不出變化。分而疏之。其理愈明。學命者不可不知也。"
+  },
+  "cases": [
+    {
+      "case_id": "G02C-NLC-PURE-001",
+      "source_label": "純",
+      "day_master": "辛",
+      "month_branch": "寅",
+      "visible_stems": [
+        "甲",
+        "丙"
+      ],
+      "source_relation": "財與官相生，兩相得",
+      "ten_god_labels_as_printed": [
+        "財",
+        "官"
+      ],
+      "source_classification": "pure",
+      "source_quote": "如辛生寅月。甲丙並透。財與官相生。兩相得也。"
+    },
+    {
+      "case_id": "G02C-NLC-PURE-002",
+      "source_label": "純",
+      "day_master": "戊",
+      "month_branch": "申",
+      "visible_stems": [
+        "庚",
+        "壬"
+      ],
+      "source_relation": "財與食相生，兩相得",
+      "ten_god_labels_as_printed": [
+        "財",
+        "食"
+      ],
+      "source_classification": "pure",
+      "source_quote": "戊生申月。庚壬並透。財與食相生。兩相得也。"
+    },
+    {
+      "case_id": "G02C-NLC-PURE-003",
+      "source_label": "純",
+      "day_master": "癸",
+      "month_branch": "未",
+      "visible_stems": [
+        "乙",
+        "己"
+      ],
+      "source_relation": "殺與食相剋；相剋而得其當，亦兩相得",
+      "ten_god_labels_as_printed": [
+        "殺",
+        "食"
+      ],
+      "source_classification": "pure",
+      "source_quote": "癸生未月。乙己並透。殺與食相剋。相剋而得其當。亦兩相得也。"
+    },
+    {
+      "case_id": "G02C-NLC-MIXED-001",
+      "source_label": "雜",
+      "day_master": "壬",
+      "month_branch": "未",
+      "visible_stems": [
+        "乙",
+        "己"
+      ],
+      "source_relation": "官與傷相剋，兩不相謀",
+      "ten_god_labels_as_printed": [
+        "官",
+        "傷"
+      ],
+      "source_classification": "mixed",
+      "source_quote": "如壬生未月。乙己並透。官與傷相剋。兩不相謀也。"
+    },
+    {
+      "case_id": "G02C-NLC-MIXED-002",
+      "source_label": "雜",
+      "day_master": "甲",
+      "month_branch": "辰",
+      "visible_stems": [
+        "戊",
+        "壬"
+      ],
+      "source_relation": "印與財相剋，兩不相謀",
+      "ten_god_labels_as_printed": [
+        "印",
+        "財"
+      ],
+      "source_classification": "mixed",
+      "source_quote": "甲生辰月。戊壬並透。印與財相剋。亦兩不相謀也。"
+    }
+  ],
+  "constraints": [
+    "這五例屬NLC416-11jh010455-35296替代見證，不得標為NTL_primary_scan。",
+    "純／雜分類是原文對案例的標記，不代表分類引擎已實作或驗收。",
+    "十神名稱先保留原文標籤，不自行轉換成現代細分類。",
+    "未列出的地支會合、藏干司令、日主強弱等資訊一律不補造。",
+    "「五用」保留原掃描本字樣，不以其他轉錄的「互用」替換。",
+    "本資料集可供C1規則拆解及C2替代來源測試；正式計算仍需規則版本及測試。"
+  ]
+}
