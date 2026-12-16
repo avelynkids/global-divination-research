@@ -1,18 +1,19 @@
 {
   "record_id": "g02c_rule_evidence_matrix_v0.2",
   "title": "G02-C 用神純雜規則證據矩陣",
-  "version": "0.2.0",
-  "status": "research_scaffold_only",
+  "version": "0.3.0",
+  "status": "replacement_source_loaded",
   "executable": false,
   "formal_acceptance": false,
   "working_witness": {
     "witness_id": "NTL-9900014380",
     "edition": "國立臺灣圖書館典藏《淵海子平子平真詮 v.2》，秦慎安校勘，文明書局，1926",
-    "role": "G02-C user-selected working witness",
-    "page_locator": "印刷頁碼二四待定位",
+    "role": "original_user_selected_witness_retained_for_reference_only",
+    "page_locator": "本次不再以此本填補 G02-C 缺頁",
     "transcription_status": "not_extracted",
     "catalog_metadata_checked": true,
-    "body_page_content_verified": false
+    "body_page_content_verified": false,
+    "superseded_for_g02c_source_extraction": true
   },
   "policy": {
     "no_manual_proofreading": true,
@@ -75,7 +76,8 @@
       "status": "candidate_rule",
       "source_refs": [
         "DLS-1923-YUXIN",
-        "LIBO-ONLINE-TRANSCRIPTION"
+        "LIBO-ONLINE-TRANSCRIPTION",
+        "NLC416-11jh010455-35296:p24"
       ],
       "open_questions": [
         "NTL原頁是否有相同文字",
@@ -86,15 +88,15 @@
     {
       "candidate_id": "G02C-P02",
       "topic": "純的定義",
-      "proposition": "純的描述可能涉及兩個用神相關要素互用且兩相得。",
-      "evidence_level": "secondary_transcription",
-      "status": "candidate_rule",
+      "proposition": "本替代掃描本作「五用而兩相得者是也」；純的定義須保留此見證字樣，不改作「互用」。",
+      "evidence_level": "primary_scan_plus_machine_extracted_text",
+      "status": "source_supported_candidate",
       "source_refs": [
-        "LIBO-ONLINE-TRANSCRIPTION"
+        "LIBO-ONLINE-TRANSCRIPTION",
+        "NLC416-11jh010455-35296:p24"
       ],
       "open_questions": [
-        "互用／五用異文",
-        "兩相得的指涉及必要條件"
+        "「五用」在此句的確切語義與是否為版本異文"
       ],
       "must_not_infer": [
         "不可將相得簡化為一律相生"
@@ -103,15 +105,15 @@
     {
       "candidate_id": "G02C-P03",
       "topic": "純例關係類型",
-      "proposition": "純例可能包含相生及適當制約，不限於相生。",
-      "evidence_level": "secondary_transcription",
-      "status": "candidate_rule",
+      "proposition": "替代掃描本列三個純例，其中兩例以相生說明，第三例明言相剋而得其當。",
+      "evidence_level": "primary_scan_plus_machine_extracted_text",
+      "status": "source_supported_candidate",
       "source_refs": [
-        "LIBO-ONLINE-TRANSCRIPTION"
+        "LIBO-ONLINE-TRANSCRIPTION",
+        "NLC416-11jh010455-35296:p24"
       ],
       "open_questions": [
-        "NTL原頁案例及十神標註",
-        "得當的條件"
+        "相剋而得其當的條件能否轉成明確規則"
       ],
       "must_not_infer": [
         "不可建立相生即純、相剋即雜的二分公式"
@@ -120,15 +122,15 @@
     {
       "candidate_id": "G02C-P04",
       "topic": "雜的定義",
-      "proposition": "雜的描述可能涉及兩個要素雖互用但兩不相謀。",
-      "evidence_level": "secondary_transcription",
-      "status": "candidate_rule",
+      "proposition": "本替代掃描本作「五用而兩不相謀者是也」，並列壬生未月及甲生辰月兩個雜例。",
+      "evidence_level": "primary_scan_plus_machine_extracted_text",
+      "status": "source_supported_candidate",
       "source_refs": [
-        "LIBO-ONLINE-TRANSCRIPTION"
+        "LIBO-ONLINE-TRANSCRIPTION",
+        "NLC416-11jh010455-35296:p24"
       ],
       "open_questions": [
-        "NTL原頁字詞及上下文",
-        "不相謀如何由案例條件識別"
+        "兩不相謀如何轉成可計算條件"
       ],
       "must_not_infer": [
         "不可將任何相剋或十神並見一概判作雜"
@@ -141,7 +143,8 @@
       "evidence_level": "secondary_transcription_plus_modern_research_question",
       "status": "candidate_rule",
       "source_refs": [
-        "LIBO-ONLINE-TRANSCRIPTION"
+        "LIBO-ONLINE-TRANSCRIPTION",
+        "NLC416-11jh010455-35296:p24"
       ],
       "open_questions": [
         "原頁案例標註",
@@ -154,15 +157,15 @@
     {
       "candidate_id": "G02C-P06",
       "topic": "生剋方向非充分條件",
-      "proposition": "單看相生或相剋不足以唯一決定純／雜。",
-      "evidence_level": "secondary_transcription",
-      "status": "candidate_rule",
+      "proposition": "本替代掃描本的純例包含相生與相剋而得當，雜例包含相剋及相生而適為累；單一五行生剋方向不足以決定純雜。",
+      "evidence_level": "primary_scan_plus_machine_extracted_text",
+      "status": "source_supported_candidate",
       "source_refs": [
-        "LIBO-ONLINE-TRANSCRIPTION"
+        "LIBO-ONLINE-TRANSCRIPTION",
+        "NLC416-11jh010455-35296:p24"
       ],
       "open_questions": [
-        "不同案例是否同一見證",
-        "是否有省略條件"
+        "文本未將所有關係形式化，需分析案例背後的角色與條件"
       ],
       "must_not_infer": [
         "不得以單一生剋 lookup table 實作分類"
@@ -202,6 +205,16 @@
         "部分轉錄含異文校改與註解"
       ],
       "status": "unverified_against_NTL"
+    },
+    {
+      "variant_id": "V05",
+      "issue": "替代見證本身的用字",
+      "reported_forms": [
+        "NLC416-11jh010455-35296頁二四：五用",
+        "其他電子轉錄：互用"
+      ],
+      "status": "witness_difference_recorded_not_reconciled",
+      "resolution": "G02-C以替代見證實際字樣「五用」作本分支依據；不推定其他見證同文。"
     }
   ],
   "research_questions": [
@@ -209,7 +222,7 @@
       "question_id": "Q01",
       "topic": "術語定義",
       "question": "NTL指定頁如何界定純與雜？是否有明確定義、對舉或僅由案例呈現？",
-      "evidence_status": "secondary_leads_found_primary_not_extracted",
+      "evidence_status": "replacement_primary_scan_located_definition_text_available",
       "rule_candidate_refs": [
         "G02C-P02",
         "G02C-P04"
@@ -224,7 +237,7 @@
       "question_id": "Q02",
       "topic": "判斷單位",
       "question": "純／雜所評估的對象是月令用神、格局、透干配置，還是其他文本明示的單位？",
-      "evidence_status": "not_yet_determined",
+      "evidence_status": "partial_source_support_two_relational_elements_described_as_five_yong",
       "rule_candidate_refs": [
         "G02C-P02",
         "G02C-P04"
@@ -238,7 +251,7 @@
       "question_id": "Q03",
       "topic": "必要條件",
       "question": "文本是否列出足以判定純／雜的必要條件？每個條件是否有明確成立與不成立情形？",
-      "evidence_status": "not_yet_determined",
+      "evidence_status": "five_source_cases_available_conditions_not_fully_formalized",
       "rule_candidate_refs": [
         "G02C-P03",
         "G02C-P06"
@@ -266,7 +279,7 @@
       "question_id": "Q05",
       "topic": "與格局變化關係",
       "question": "純／雜與用神變化或變而不失本格是否為不同判斷層次？文本是否明確區分？",
-      "evidence_status": "secondary_lead_found_primary_not_extracted",
+      "evidence_status": "source_text_explicitly_places_purity_mixture_within_yongshen_change",
       "rule_candidate_refs": [
         "G02C-P01"
       ],
@@ -279,7 +292,7 @@
       "question_id": "Q06",
       "topic": "例外與邊界",
       "question": "是否存在例外、條件限制、互相抵銷或無法唯一判定的情形？",
-      "evidence_status": "secondary_leads_indicate_boundary_cases",
+      "evidence_status": "five_examples_available_boundary_conditions_incomplete",
       "rule_candidate_refs": [
         "G02C-P03",
         "G02C-P06"
@@ -293,7 +306,7 @@
       "question_id": "Q07",
       "topic": "詮釋與規則界線",
       "question": "哪些文字屬作者提出的操作條件，哪些只是案例評語或傳統價值判斷？",
-      "evidence_status": "not_yet_determined",
+      "evidence_status": "definition_and_examples_located_interpretive_boundary_still_to_be_extracted",
       "rule_candidate_refs": [
         "G02C-P01",
         "G02C-P04"
@@ -333,29 +346,46 @@
     "rule_conflict",
     "verified_rule"
   ],
-  "rule_adoption_gate": "只有NTL工作見證可支持G02-C正式規則候選；機器辨讀達門檻仍不等於人工校勘。其他見證只可作比較，不可補缺。",
-  "next_action": "取得並定位NTL印刷頁碼二四影像；在此之前保留候選命題及異文為次級研究線索，不進行正式分類實作。",
+  "rule_adoption_gate": "本次替代見證可支持G02-C的文本命題與案例資料；正式引擎規則仍須完成規則拆解、衝突處理及測試。不得將替代見證冒稱為NTL-9900014380。",
+  "next_action": "以替代見證印刷頁二四的五個案例建立獨立案例集，完成規則條件拆解及可計算性判定。",
   "source_scope_risk": {
-    "status": "new_unresolved_bibliographic_scope_conflict",
-    "issue": "The selected NTL witness is catalogued as v.2, while the secondary chapter index places chapter 11 論用神純雜 in 卷一 and begins 卷二 at chapter 12. NTL also has a separate v.1 catalogue record.",
-    "supporting_metadata": [
-      {
-        "source": "NTL-9900014380",
-        "description": "Official NTL catalogue record for v.2; 164 pages."
-      },
-      {
-        "source": "NTL-9900014379",
-        "description": "Official NTL catalogue record for v.1; 207 pages."
-      },
-      {
-        "source": "DLS-1923-YUXIN",
-        "description": "Secondary chapter index labels chapter 11 論用神純雜 as 卷一 and chapter 12 as 卷二."
-      }
-    ],
-    "interpretation": "This raises a material risk that the currently selected v.2 witness may not contain the G02-C chapter. It is not yet proven because the NTL v.2 table of contents and page images have not been inspected.",
-    "prohibition": "Do not assume printed page 24 in v.2 is the target chapter, and do not silently switch to v.1.",
-    "required_resolution": "Inspect the NTL v.2 table of contents or image sequence to confirm whether 論用神純雜 is present. If absent, ask the user whether to change the G02-C working witness to NTL-9900014379 v.1.",
-    "evidence_level": "catalog_metadata_plus_secondary_chapter_index",
-    "formal_rule_adoption": false
+    "status": "resolved_for_G02C_by_explicit_replacement",
+    "note": "G02-C不再等待NTL v.2卷次確認；NTL原選本保留參照，G02-C目前採NLC416-11jh010455-35296作為明確標示的替代見證。",
+    "formal_scope": "replacement witness only"
+  },
+  "active_replacement_witness": {
+    "witness_id": "NLC416-11jh010455-35296",
+    "title": "子平真詮",
+    "author_or_editor": "沈孝瞻編輯",
+    "publisher": "世界圖書館[發行者]",
+    "publication_date": "[19--?]",
+    "holding_institution": "中國國家圖書館",
+    "collection_mark": "MG/B992.3",
+    "catalogue_extent": "126頁",
+    "digital_file": "Wikimedia Commons scan",
+    "pdf_page_count": 287,
+    "image_dimensions": "827 × 1364",
+    "file_size": "6.8 MB",
+    "chapter": "論用神純雜",
+    "printed_page": "二十四",
+    "pdf_page_1_based": 33,
+    "pdf_page_0_based": 32,
+    "page_image_checked": true,
+    "full_chapter_text_available": true,
+    "role": "active_G02C_replacement_witness",
+    "evidence_level": "primary_scan_with_machine_extracted_text",
+    "caveat": "不同於使用者原選 NTL-9900014380；本替代本書目年份未詳，不能視為同一版次或同一校勘本。"
+  },
+  "replacement_decision": {
+    "status": "substituted_for_missing_G02C_source",
+    "replaced_gap": "NTL工作底本印刷頁二四未能取得／定位",
+    "replacement": "NLC416-11jh010455-35296 printed page 24",
+    "reason": "實際掃描影像可見〈論用神純雜〉篇名及完整正文，並有可定位的PDF頁碼",
+    "source_links": {
+      "pdf": "https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=33",
+      "commons": "https://commons.wikimedia.org/wiki/File:NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf"
+    },
+    "scope": "只替代G02-C規則研究及原典案例資料缺口；不改寫全專案既有 witness policy，不宣稱與NTL 1926本同版。",
+    "transcription_policy": "保留此掃描本實際字樣「五用」；不以其他電子轉錄的「互用」覆寫。"
   }
 }
