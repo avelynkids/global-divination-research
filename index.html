@@ -428,7 +428,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
       hour:fullChart?.hourPillar || partial?.hourPillar || null
     };
     const referencePillars = Object.fromEntries(Object.entries(knownPillars).map(([key, pillar]) => {
-      if (typeof pillar !== 'string' || !/^[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]$/.test(pillar) || pillar.length !== 2) {
+      if (typeof pillar !== 'string' || !/^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$/.test(pillar)) {
         return [key, {pillar:null,status:'pillar_unavailable'}];
       }
       const stem = pillar[0];
