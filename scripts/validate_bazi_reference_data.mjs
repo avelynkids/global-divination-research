@@ -19,7 +19,7 @@ assert.deepEqual(getTwelveGrowthStage("癸","卯"),{stage:"長生",branch:"卯"}
 assert.deepEqual(getTwelveGrowthStage("戊","寅"),{stage:"長生",branch:"寅"});
 for(const [stem,row] of Object.entries(TWELVE_GROWTH_TABLE)){assert.equal(row.length,12,stem);assert.equal(new Set(row.map(x=>x.branch)).size,12,stem);assert.deepEqual(row.map(x=>x.stage),TWELVE_GROWTH_STAGES,stem);}
 for(const fn of [()=>getStemAttributes("子"),()=>getBranchAttributes("甲"),()=>getNayin("甲甲"),()=>getXunKong("甲甲"),()=>getTwelveGrowthStage("甲","甲")])assert.throws(fn,RangeError);
-console.log("PASS: stems/branches, 60 Jiazi Nayin, six xun-kong groups, and ten-stem twelve-growth tables.");
+
 
 assert.equal(SURFACE_FIVE_ELEMENT_RULE_VERSION,"surface-five-element-occurrence-v1");
 const surface=calculateSurfaceFiveElementOccurrences({year:"壬寅",month:"庚戌",day:"丙申",hour:"甲午"});
@@ -28,6 +28,7 @@ assert.deepEqual(surface.counts,{"木":2,"火":2,"土":1,"金":2,"水":1});
 assert.equal(surface.entries.length,4);
 const partialSurface=calculateSurfaceFiveElementOccurrences({year:"壬寅",month:"庚戌",day:"丙申",hour:null});
 assert.equal(partialSurface.status,"partial");assert.equal(partialSurface.known_pillar_count,3);
-assert.equal(partialSurface.total_occurrences,6);assert.equal(partialSurface.counts["木"],2);
+assert.equal(partialSurface.total_occurrences,6);assert.equal(partialSurface.counts["木"],1);
 assert.equal(calculateSurfaceFiveElementOccurrences({}).status,"unavailable");
 assert.throws(()=>calculateSurfaceFiveElementOccurrences({year:"甲甲"}),RangeError);
+console.log("PASS: stems/branches, 60 Jiazi Nayin, six xun-kong groups, and ten-stem twelve-growth tables.");
