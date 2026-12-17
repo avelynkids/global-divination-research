@@ -20,6 +20,8 @@ assert.match(html, /id="privacy"/);
 assert.match(html, /尚未提供/);
 assert.match(html, /《子平真詮》月令格局正式判定/);
 assert.match(html, /地支藏干與藏干十神（候選）/);
+assert.match(html, /五行表層出現次數（候選統計）/);
+assert.match(html, /不計藏干、納音或季節權重/);
 assert.match(html, /單一掃描見證/);
 assert.match(html, /出生資料只在目前瀏覽器頁面記憶體中處理/);
 assert.match(html, /研究預覽，不是正式驗收/);
@@ -61,7 +63,7 @@ const ids = [
   "birth-form","clock-fields","branch-field","birth-time","uncertainty","birth-branch",
   "uncertainty-field","timezone","timezone-custom-field","timezone-custom","fold-field",
   "timezone-fold","empty-state","result-state","calculation-notice","summary","birth-date",
-  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods","hidden-stem-ten-gods","basic-reference-data"
+  "birth-place","five-element-occurrences","five-element-status","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods","hidden-stem-ten-gods","basic-reference-data"
 ];
 const elements = Object.fromEntries(ids.map(id => [id, element()]));
 elements["timezone"].value = "Asia/Taipei";
@@ -155,6 +157,12 @@ try {
   assert.match(elements["basic-reference-data"].innerHTML, /沙中金/);
   assert.match(elements["basic-reference-data"].innerHTML, /病/);
   assert.equal(exactRecord.reference_data.data_version, "ziping-foundational-reference-v1.0.0");
+  assert.equal(exactRecord.reference_data.surface_five_element_occurrences.rule_version, "surface-five-element-occurrence-v1");
+  assert.equal(exactRecord.reference_data.surface_five_element_occurrences.status, "complete");
+  assert.deepEqual(exactRecord.reference_data.surface_five_element_occurrences.counts, {"木":2,"火":2,"土":1,"金":2,"水":1});
+  assert.equal(exactRecord.reference_data.surface_five_element_occurrences.total_occurrences, 8);
+  assert.match(elements["five-element-occurrences"].innerHTML, /木/);
+  assert.match(elements["five-element-status"].textContent, /四柱完整/);
   assert.equal(exactRecord.reference_data.pillars.day.nayin.nayin, "山下火");
   assert.deepEqual(exactRecord.reference_data.pillars.day.xun_kong.emptyBranches, ["辰","巳"]);
   assert.equal(exactRecord.reference_data.pillars.year.twelve_growth.stage, "病");
@@ -210,6 +218,7 @@ try {
   assert.equal(elements["day-pillar-value"].textContent, "丙申");
   assert.equal(elements["hour-pillar-value"].textContent, "待確認");
   assert.match(elements["basic-reference-data"].innerHTML, /柱位未能確定/);
+  assert.match(elements["five-element-status"].textContent, /部分統計/);
   assert.match(elements["visible-ten-gods"].innerHTML, /比肩/);
   assert.match(elements["visible-ten-gods"].innerHTML, /未能確定/);
   assert.equal(elements["year-pillar-value"].textContent, "壬寅");
