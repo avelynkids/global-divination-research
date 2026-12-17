@@ -61,7 +61,7 @@ const ids = [
   "birth-form","clock-fields","branch-field","birth-time","uncertainty","birth-branch",
   "uncertainty-field","timezone","timezone-custom-field","timezone-custom","fold-field",
   "timezone-fold","empty-state","result-state","calculation-notice","summary","birth-date",
-  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods","hidden-stem-ten-gods"
+  "birth-place","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods","hidden-stem-ten-gods","basic-reference-data"
 ];
 const elements = Object.fromEntries(ids.map(id => [id, element()]));
 elements["timezone"].value = "Asia/Taipei";
@@ -149,6 +149,15 @@ try {
   assert.match(elements["visible-ten-gods"].innerHTML, /偏財/);
   assert.match(elements["hidden-stem-ten-gods"].innerHTML, /偏印/);
   assert.match(elements["hidden-stem-ten-gods"].innerHTML, /七殺/);
+  assert.match(elements["basic-reference-data"].innerHTML, /金箔金/);
+  assert.match(elements["basic-reference-data"].innerHTML, /釵釧金/);
+  assert.match(elements["basic-reference-data"].innerHTML, /山下火/);
+  assert.match(elements["basic-reference-data"].innerHTML, /沙中金/);
+  assert.match(elements["basic-reference-data"].innerHTML, /十二長生/);
+  assert.equal(exactRecord.reference_data.data_version, "ziping-foundational-reference-v1.0.0");
+  assert.equal(exactRecord.reference_data.pillars.day.nayin.nayin, "山下火");
+  assert.deepEqual(exactRecord.reference_data.pillars.day.xun_kong.emptyBranches, ["辰","巳"]);
+  assert.equal(exactRecord.reference_data.pillars.year.twelve_growth.stage, "病");
   assert.equal(exactRecord.result.day_hour_trace.day_pillar, "丙申");
   assert.equal(exactRecord.calculation_trace.year_month_boundaries.year_boundary_term, "立春");
   assert.equal(exactRecord.calculation_trace.day_hour.hour_branch, "午");
@@ -200,6 +209,7 @@ try {
   await submit();
   assert.equal(elements["day-pillar-value"].textContent, "丙申");
   assert.equal(elements["hour-pillar-value"].textContent, "待確認");
+  assert.match(elements["basic-reference-data"].innerHTML, /柱位未能確定/);
   assert.match(elements["visible-ten-gods"].innerHTML, /比肩/);
   assert.match(elements["visible-ten-gods"].innerHTML, /未能確定/);
   assert.equal(elements["year-pillar-value"].textContent, "壬寅");
@@ -235,7 +245,7 @@ try {
   assert.equal(historicalRecord.validation_coverage.boundary_exceptions[0].term_name, "大寒");
   assert.match(historicalRecord.validation_coverage.boundary_exception_impact, /不是子平月令交界/);
 
-  console.log("PASS: browser form smoke test covers exact four pillars, DST fold/gap, branch-only, approximate midnight, unknown time, jie-boundary ambiguity, local calculation-record export, and year-range evidence levels.");
+  console.log("PASS: browser form smoke test covers exact four pillars, foundational reference-data display/export, DST fold/gap, branch-only, approximate midnight, unknown time, jie-boundary ambiguity, local calculation-record export, and year-range evidence levels.");
 } finally {
   URL.createObjectURL = originalCreateObjectURL;
   URL.revokeObjectURL = originalRevokeObjectURL;
