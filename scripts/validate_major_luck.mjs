@@ -31,7 +31,7 @@ const oneDay=convertJieIntervalToStartAge(DAY);
 assert.deepEqual([oneDay.years,oneDay.months,oneDay.days],[0,4,0]);
 const oneDoubleHour=convertJieIntervalToStartAge(2n*HOUR);
 assert.deepEqual([oneDoubleHour.years,oneDoubleHour.months,oneDoubleHour.days],[0,0,10]);
-const example=convertJieIntervalToStartAge(5n*DAY+3n*HOUR);
+const example=convertJieIntervalToStartAge(5n*DAY+6n*HOUR);
 assert.deepEqual([example.years,example.months,example.days],[1,9,0]);
 assert.throws(()=>convertJieIntervalToStartAge(-1n),TypeError);
 
