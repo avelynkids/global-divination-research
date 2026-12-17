@@ -52,8 +52,8 @@ const full=calculateMajorLuck({
  birthTimeUtc:"2022-02-20T00:00:00Z",solarTermEvents:events
 });
 assert.equal(full.status,"candidate");
-assert.equal(full.direction.direction,"backward");
-assert.equal(full.major_luck_pillars[0].pillar,"己酉");
+assert.equal(full.direction.direction,"forward");
+assert.equal(full.major_luck_pillars[0].pillar,"辛亥");
 assert.ok(full.start_age);
 const partial=calculateMajorLuck({yearPillar:"壬寅",monthPillar:"庚戌",sex:"male"});
 assert.equal(partial.status,"partial");
