@@ -62,6 +62,7 @@
           </div>
         </div>
         <div id="branch-field" class="field hidden"><label for="birth-branch">出生時辰</label><select id="birth-branch"><option value="">請選擇時辰</option><option>子時</option><option>丑時</option><option>寅時</option><option>卯時</option><option>辰時</option><option>巳時</option><option>午時</option><option>未時</option><option>申時</option><option>酉時</option><option>戌時</option><option>亥時</option></select><div class="hint">第一版採子正換日：23:00–23:59 為晚子時，日柱仍屬當日；00:00 起換日。</div></div>
+        <div class="field"><label for="birth-sex">傳統大運排運性別</label><select id="birth-sex"><option value="">不指定（不計大運方向）</option><option value="male">男</option><option value="female">女</option></select><div class="hint">僅作古法「陽男陰女順、陰男陽女逆」的規則輸入；不等同於性別認同判定。未指定時仍可排四柱，但不計大運方向。</div></div>
         <div class="field"><label for="birth-place">出生地</label><input id="birth-place" type="text" placeholder="例如：台灣台北市" required><div class="hint">目前只記錄地點文字，尚未自動轉換經緯度。</div></div>
         <div class="field"><label for="timezone">出生地時區</label><select id="timezone"><option value="Asia/Taipei" selected>台灣時間 UTC+8（Asia/Taipei）</option><option value="Asia/Hong_Kong">香港時間 UTC+8（Asia/Hong_Kong）</option><option value="Asia/Shanghai">中國標準時間 UTC+8（Asia/Shanghai）</option><option value="Asia/Tokyo">日本時間 UTC+9（Asia/Tokyo）</option><option value="UTC">UTC</option><option value="America/Los_Angeles">美國洛杉磯（America/Los_Angeles）</option><option value="America/New_York">美國紐約（America/New_York）</option><option value="Europe/London">英國倫敦（Europe/London）</option><option value="other">其他／尚未設定</option></select><div class="hint">採固定 IANA tzdb 2026f；歷史時區與夏令時間由版本化資料表處理。</div></div>
         <div id="timezone-custom-field" class="field hidden"><label for="timezone-custom">IANA 時區識別碼</label><input id="timezone-custom" type="text" placeholder="例如：Europe/Paris"><div class="hint">請輸入 IANA 時區名稱；系統不會依出生地文字自行猜測時區。</div></div>
@@ -76,6 +77,7 @@
         <div class="pillars"><div class="pillar"><span>年柱</span><b id="year-pillar-value">待確認</b></div><div class="pillar"><span>月柱</span><b id="month-pillar-value">待確認</b></div><div class="pillar"><span>日柱</span><b id="day-pillar-value">待算</b></div><div class="pillar"><span>時柱</span><b id="hour-pillar-value">待算</b></div></div>
         <section class="ten-god-panel" aria-labelledby="ten-god-heading"><h3 id="ten-god-heading">四柱透干十神（候選）</h3><p class="hint">僅依日主與各柱可確定的天干映射；不含格局判定。原典校勘尚待完成。</p><div id="visible-ten-gods" class="ten-god-grid"></div></section>
         <section class="ten-god-panel" aria-labelledby="hidden-stem-heading"><h3 id="hidden-stem-heading">地支藏干與藏干十神（候選）</h3><p class="hint">藏干依國家圖書館單一掃描見證《淵海子平 子平真詮》卷一「又地支藏遁歌」；順序僅代表歌訣排列。十神由現有天干映射依日主衍生，仍待規則來源審查；不代表司令日數、旺衰或格局。</p><div id="hidden-stem-ten-gods" class="hidden-stem-grid"></div></section>
+        <section class="ten-god-panel" aria-labelledby="major-luck-heading"><h3 id="major-luck-heading">大運排盤（候選規則）</h3><p class="hint">採《三命通會》卷二〈論大運〉與《淵海子平》卷一〈論起大運法〉候選規則；僅計十二節，不計中氣。起運年齡按三日一歲、360 日年／30 日月折算，不推定公曆交運日期。</p><div id="major-luck-output"></div></section>
         <section class="ten-god-panel" aria-labelledby="five-element-heading"><h3 id="five-element-heading">五行表層出現次數（候選統計）</h3><p class="hint">只計算已知四柱的天干五行與地支本氣五行，各一項；不計藏干、納音或季節權重。這是位置出現次數，不是旺衰、強弱或吉凶判定。</p><div id="five-element-occurrences" class="five-element-grid"></div><p id="five-element-status" class="hint"></p></section>
         <section class="ten-god-panel" aria-labelledby="reference-data-heading"><h3 id="reference-data-heading">五行、納音、旬空與十二長生（候選資料）</h3><p class="hint">依指定《三命通會》卷一至卷三資料版本顯示；十二長生採陽干順行、陰干逆行及戊寅／己酉土長生規則。此區只列傳統對照，不將五行數量解讀成旺衰或吉凶。</p><div id="basic-reference-data" class="reference-data-grid"></div></section>
         <div class="notice" id="calculation-notice"><strong>研究候選結果</strong><br>正式驗收尚未完成。候選資料不等於正式網站計算結果。</div>
@@ -147,6 +149,7 @@ import { calculateVisibleStemTenGods, TEN_GOD_RULE_VERSION } from './web/ten-god
 import { calculateHiddenStemTenGods, HIDDEN_STEM_TEN_GOD_RULE_VERSION } from './web/hidden-stem-ten-gods.mjs';
 import { BAZI_REFERENCE_DATA_VERSION, BAZI_REFERENCE_DATA_STATUS, getStemAttributes, getBranchAttributes, getNayin, getXunKong, getTwelveGrowthStage, calculateSurfaceFiveElementOccurrences } from './web/bazi-reference-data.mjs';
 import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/bazi-engine.mjs';
+import { calculateMajorLuck, MAJOR_LUCK_RULE_VERSION } from './web/major-luck.mjs';
 
 (() => {
   const form = document.getElementById('birth-form');
@@ -171,6 +174,8 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
   const hiddenStemTenGodsContainer = document.getElementById('hidden-stem-ten-gods');
   const basicReferenceDataContainer = document.getElementById('basic-reference-data');
   const fiveElementOccurrencesContainer = document.getElementById('five-element-occurrences');
+  const majorLuckOutput = document.getElementById('major-luck-output');
+  const birthSexSelect = document.getElementById('birth-sex');
   const fiveElementStatus = document.getElementById('five-element-status');
   let currentCalculationRecord = null;
 
@@ -448,6 +453,32 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
         twelve_growth:getTwelveGrowthStage(stem,branch)
       }];
     }));
+    const majorLuck = knownPillars.year && knownPillars.month
+      ? calculateMajorLuck({
+          yearPillar:knownPillars.year,
+          monthPillar:knownPillars.month,
+          sex:birthSexSelect.value || null,
+          birthTimeUtc:fullChart?.birthTimeUtc || null,
+          solarTermEvents:solarTermDataset.events
+        })
+      : {status:'unavailable',reason:'year_or_month_pillar_not_unique',rule_version:MAJOR_LUCK_RULE_VERSION};
+    if (majorLuck.status === 'unavailable') {
+      majorLuckOutput.textContent = '年柱或月柱尚有多種可能，暫不產生唯一大運。';
+    } else if (majorLuck.direction?.status !== 'candidate') {
+      majorLuckOutput.textContent = '尚未指定傳統排運性別，四柱仍可計算；大運順逆與序列暫不產生。';
+    } else {
+      const directionText = majorLuck.direction.direction === 'forward' ? '順行' : '逆行';
+      const ageText = majorLuck.start_age
+        ? '起運折算：' + majorLuck.start_age.years + '年' + majorLuck.start_age.months + '月' + majorLuck.start_age.days + '日' + majorLuck.start_age.hours + '時' + majorLuck.start_age.minutes + '分' + majorLuck.start_age.seconds + '秒（未四捨五入）。'
+        : '起運歲數未計：需有精確出生時刻及資料範圍內的相鄰節。';
+      const termText = majorLuck.adjacent_jie?.status === 'candidate'
+        ? '相鄰節：' + majorLuck.adjacent_jie.term_name + ' @ ' + majorLuck.adjacent_jie.instant_utc + '；出生至節間隔 ' + majorLuck.adjacent_jie.interval_days.toFixed(6) + ' 日。'
+        : '';
+      majorLuckOutput.innerHTML = '<p><b>' + directionText + '</b>；年干陰陽：' + escapeHtml(majorLuck.direction.year_stem_polarity === 'yang' ? '陽' : '陰') + '；月柱：' + escapeHtml(knownPillars.month) + '。</p>' +
+        '<p>' + escapeHtml(ageText) + '</p>' + (termText ? '<p>' + escapeHtml(termText) + '</p>' : '') +
+        '<div class="reference-data-grid">' + majorLuck.major_luck_pillars.map(item => '<div class="reference-data-card"><strong>第' + item.sequence + '步</strong><span><b>' + escapeHtml(item.pillar) + '</b></span><span>十年</span></div>').join('') + '</div>' +
+        '<p class="hint">規則版本：' + escapeHtml(MAJOR_LUCK_RULE_VERSION) + '。僅為候選排盤；不含吉凶詮釋。公曆交運日期尚未計算。</p>';
+    }
     const fiveElementOccurrences = calculateSurfaceFiveElementOccurrences(knownPillars);
     const fiveElementMax = Math.max(1, ...Object.values(fiveElementOccurrences.counts));
     fiveElementOccurrencesContainer.innerHTML = Object.entries(fiveElementOccurrences.counts).map(([element,count]) => '<div class="five-element-item"><strong>' + element + '</strong><span>' + count + ' 次</span><div class="five-element-track"><div class="five-element-fill" style="width:' + (count / fiveElementMax * 100) + '%"></div></div></div>').join('');
@@ -504,6 +535,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
         rule_set_version:'zi_ping_core_v1',
         visible_stem_ten_god_rule_version:TEN_GOD_RULE_VERSION,
         hidden_stem_ten_god_rule_version:HIDDEN_STEM_TEN_GOD_RULE_VERSION,
+        major_luck_rule_version:MAJOR_LUCK_RULE_VERSION,
         engine_version:BAZI_ENGINE_VERSION,
         day_boundary_rule:'zi_zheng',
         year_boundary_rule:'立春交節瞬間（含）',
@@ -566,6 +598,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
       visible_stem_ten_gods:visibleStemTenGods,
       hidden_stem_ten_gods:hiddenStemTenGods,
       reference_data:referenceData,
+      major_luck:majorLuck,
       validation_note:'候選研究結果；藏干依單一文本見證；藏干十神為既有天干映射的衍生候選，規則來源校勘未完成；不代表正式產品驗收。'
     };
     exportRecordButton.hidden = false;
