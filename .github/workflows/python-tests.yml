@@ -45,6 +45,8 @@ jobs:
         run: node scripts/validate_hidden_stem_ten_gods.mjs
       - name: Validate foundational BaZi reference data
         run: node scripts/validate_bazi_reference_data.mjs
+      - name: Validate candidate major-luck rules
+        run: node scripts/validate_major_luck.mjs
       - name: Validate browser form UI smoke test
         run: node scripts/validate_index_ui_smoke.mjs
       - name: Validate GitHub Pages static-site bundle
@@ -60,6 +62,7 @@ jobs:
           test -s /tmp/site-bundle/web/hidden-stems.mjs
           test -s /tmp/site-bundle/web/hidden-stem-ten-gods.mjs
           test -s /tmp/site-bundle/web/bazi-reference-data.mjs
+          test -s /tmp/site-bundle/web/major-luck.mjs
           test -s /tmp/site-bundle/web/tzdb-2026f.json
           test -s /tmp/site-bundle/data/candidate/solar_terms_1969_2026.json
           test -s /tmp/site-bundle/data/candidate/solar_terms_1969_2026.json.sha256
