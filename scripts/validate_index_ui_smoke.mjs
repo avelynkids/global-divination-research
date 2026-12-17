@@ -21,6 +21,8 @@ assert.match(html, /尚未提供/);
 assert.match(html, /《子平真詮》月令格局正式判定/);
 assert.match(html, /地支藏干與藏干十神（候選）/);
 assert.match(html, /五行表層出現次數（候選統計）/);
+assert.match(html, /大運排盤（候選規則）/);
+assert.match(html, /傳統大運排運性別/);
 assert.match(html, /不計藏干、納音或季節權重/);
 assert.match(html, /單一掃描見證/);
 assert.match(html, /出生資料只在目前瀏覽器頁面記憶體中處理/);
@@ -63,12 +65,13 @@ const ids = [
   "birth-form","clock-fields","branch-field","birth-time","uncertainty","birth-branch",
   "uncertainty-field","timezone","timezone-custom-field","timezone-custom","fold-field",
   "timezone-fold","empty-state","result-state","calculation-notice","summary","birth-date",
-  "birth-place","five-element-occurrences","five-element-status","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods","hidden-stem-ten-gods","basic-reference-data"
+  "birth-place","birth-sex","major-luck-output","five-element-occurrences","five-element-status","year-pillar-value","month-pillar-value","day-pillar-value","hour-pillar-value","export-record","visible-ten-gods","hidden-stem-ten-gods","basic-reference-data"
 ];
 const elements = Object.fromEntries(ids.map(id => [id, element()]));
 elements["timezone"].value = "Asia/Taipei";
 elements["birth-date"].value = "2022-10-10";
 elements["birth-place"].value = "Taipei";
+elements["birth-sex"].value = "male";
 elements["birth-time"].value = "12:00";
 elements["export-record"].hidden = true;
 elements["uncertainty"].value = "30";
@@ -137,6 +140,13 @@ try {
   assert.equal(createdLinks[0].wasClicked, true);
   const exactRecord = JSON.parse(await exportedBlob.text());
   assert.equal(exactRecord.schema_version, "bazi-calculation-record-v1");
+  assert.equal(exactRecord.major_luck.rule_version, "sanming-tonghui-yuanhai-jie-interval-v0.1.0");
+  assert.equal(exactRecord.major_luck.status, "candidate");
+  assert.equal(exactRecord.major_luck.direction.direction, "backward");
+  assert.equal(exactRecord.major_luck.major_luck_pillars[0].pillar, "己酉");
+  assert.ok(exactRecord.major_luck.start_age);
+  assert.match(elements["major-luck-output"].innerHTML, /逆行/);
+  assert.match(elements["major-luck-output"].innerHTML, /己酉/);
   assert.equal(exactRecord.result.year_pillar, "壬寅");
   assert.equal(exactRecord.visible_stem_ten_gods.rule_version, "visible_stem_ten_god_v1");
   assert.deepEqual(exactRecord.visible_stem_ten_gods.entries.map(x => x.ten_god), ["七殺","偏財","比肩","偏印"]);
@@ -202,6 +212,7 @@ try {
   assert.equal(elements["hour-pillar-value"].textContent, "戊子");
   assert.equal(elements["year-pillar-value"].textContent, "壬寅");
   assert.equal(elements["month-pillar-value"].textContent, "庚戌");
+  assert.match(elements["major-luck-output"].innerHTML, /起運歲數未計/);
 
   setPrecision("approximate");
   elements["birth-time"].value = "23:30";
@@ -219,6 +230,7 @@ try {
   assert.equal(elements["hour-pillar-value"].textContent, "待確認");
   assert.match(elements["basic-reference-data"].innerHTML, /柱位未能確定/);
   assert.match(elements["five-element-status"].textContent, /部分統計/);
+  assert.match(elements["major-luck-output"].innerHTML, /起運歲數未計/);
   assert.match(elements["visible-ten-gods"].innerHTML, /比肩/);
   assert.match(elements["visible-ten-gods"].innerHTML, /未能確定/);
   assert.equal(elements["year-pillar-value"].textContent, "壬寅");
