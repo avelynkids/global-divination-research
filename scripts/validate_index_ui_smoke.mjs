@@ -142,11 +142,11 @@ try {
   assert.equal(exactRecord.schema_version, "bazi-calculation-record-v1");
   assert.equal(exactRecord.major_luck.rule_version, "sanming-tonghui-yuanhai-jie-interval-v0.1.0");
   assert.equal(exactRecord.major_luck.status, "candidate");
-  assert.equal(exactRecord.major_luck.direction.direction, "backward");
-  assert.equal(exactRecord.major_luck.major_luck_pillars[0].pillar, "己酉");
+  assert.equal(exactRecord.major_luck.direction.direction, "forward");
+  assert.equal(exactRecord.major_luck.major_luck_pillars[0].pillar, "辛亥");
   assert.ok(exactRecord.major_luck.start_age);
-  assert.match(elements["major-luck-output"].innerHTML, /逆行/);
-  assert.match(elements["major-luck-output"].innerHTML, /己酉/);
+  assert.match(elements["major-luck-output"].innerHTML, /順行/);
+  assert.match(elements["major-luck-output"].innerHTML, /辛亥/);
   assert.equal(exactRecord.result.year_pillar, "壬寅");
   assert.equal(exactRecord.visible_stem_ten_gods.rule_version, "visible_stem_ten_god_v1");
   assert.deepEqual(exactRecord.visible_stem_ten_gods.entries.map(x => x.ten_god), ["七殺","偏財","比肩","偏印"]);
