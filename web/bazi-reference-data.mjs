@@ -65,3 +65,35 @@ export function getBranchAttributes(branch){const r=EARTHLY_BRANCHES.find(x=>x.b
 export function getNayin(pillar){const r=SIXTY_JIAZI.find(x=>x.pillar===pillar);if(!r)throw new RangeError("Unknown sexagenary pillar");return {...r};}
 export function getXunKong(pillar){const i=SIXTY_JIAZI.findIndex(x=>x.pillar===pillar);if(i<0)throw new RangeError("Unknown sexagenary pillar");const r=SIX_XUN_KONG[Math.floor(i/10)];return {...r,emptyBranches:[...r.emptyBranches]};}
 export function getTwelveGrowthStage(stem,branch){const row=TWELVE_GROWTH_TABLE[stem];if(!row)throw new RangeError("Unknown heavenly stem");const r=row.find(x=>x.branch===branch);if(!r)throw new RangeError("Unknown earthly branch");return {...r};}
+
+
+export const SURFACE_FIVE_ELEMENT_RULE_VERSION = "surface-five-element-occurrence-v1";
+const FIVE_ELEMENTS = Object.freeze(["木","火","土","金","水"]);
+
+/**
+ * Counts only the visible stem element and the principal element assigned to
+ * each known earthly branch. Hidden stems, Nayin, seasonal strength, weights,
+ * and auspiciousness are deliberately excluded.
+ */
+export function calculateSurfaceFiveElementOccurrences(pillars) {
+  if (!pillars || typeof pillars !== "object" || Array.isArray(pillars)) throw new TypeError("pillars must be an object");
+  const counts = Object.fromEntries(FIVE_ELEMENTS.map(element => [element, 0]));
+  const entries = [];
+  for (const key of ["year","month","day","hour"]) {
+    const pillar = pillars[key] ?? null;
+    if (pillar === null) { entries.push({pillar_key:key,pillar:null,status:"unavailable"}); continue; }
+    if (typeof pillar !== "string" || !/^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$/.test(pillar)) throw new RangeError("Invalid sexagenary pillar for " + key);
+    const stem = getStemAttributes(pillar[0]), branch = getBranchAttributes(pillar[1]);
+    counts[stem.element] += 1; counts[branch.element] += 1;
+    entries.push({pillar_key:key,pillar,status:"counted",stem_element:stem.element,branch_principal_element:branch.element});
+  }
+  const knownPillarCount = entries.filter(entry => entry.status === "counted").length;
+  return {
+    rule_version:SURFACE_FIVE_ELEMENT_RULE_VERSION,
+    status:knownPillarCount === 4 ? "complete" : knownPillarCount > 0 ? "partial" : "unavailable",
+    method:"Each known pillar contributes 1 visible-heavenly-stem element and 1 principal-earthly-branch element. Hidden stems, Nayin, weights, seasonal strength, and auspiciousness are excluded.",
+    included_positions:["year.stem","year.branch","month.stem","month.branch","day.stem","day.branch","hour.stem","hour.branch"],
+    excluded:["hidden_stems","nayin","seasonal_strength","weighted_strength","auspiciousness"],
+    known_pillar_count:knownPillarCount,total_occurrences:knownPillarCount*2,counts,entries
+  };
+}
