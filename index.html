@@ -19,7 +19,7 @@
     .result{min-height:330px;display:flex;flex-direction:column}.empty{margin:auto;text-align:center;max-width:270px;color:var(--muted)}.empty .symbol{font-size:36px;margin-bottom:12px;color:var(--gold)}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:7px}
     .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0}.pillar{background:#f6f8f5;border:1px solid var(--line);border-radius:11px;text-align:center;padding:12px 4px}.pillar span{display:block;color:var(--muted);font-size:11px}.pillar b{font-size:23px;display:block;margin-top:6px;color:#aab5ad}
     .notice{background:#f8f4e9;border:1px solid #eadfc5;border-radius:12px;padding:13px;font-size:13px;color:#65512c;margin-top:16px}.summary{font-size:13px;color:var(--muted);margin-top:14px}.summary b{color:var(--ink)}
-    footer{font-size:12px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.ten-god-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.ten-god-panel h3{font-size:15px;margin:0 0 5px}.ten-god-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.ten-god-item{padding:9px 5px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#fff}.ten-god-item span{display:block;font-size:11px;color:var(--muted)}.ten-god-item strong{display:block;font-size:15px;margin-top:3px}.hidden-stem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.hidden-stem-card{padding:10px 8px;border:1px solid var(--line);border-radius:9px;background:#fff}.hidden-stem-card strong{display:block;font-size:12px;margin-bottom:7px}.hidden-stem-chip{display:block;font-size:12px;color:var(--muted);padding:3px 0}.hidden-stem-chip b{color:var(--ink)}@media(max-width:420px){.ten-god-grid,.hidden-stem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    footer{font-size:12px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.ten-god-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.ten-god-panel h3{font-size:15px;margin:0 0 5px}.ten-god-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.ten-god-item{padding:9px 5px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#fff}.ten-god-item span{display:block;font-size:11px;color:var(--muted)}.ten-god-item strong{display:block;font-size:15px;margin-top:3px}.hidden-stem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.hidden-stem-card{padding:10px 8px;border:1px solid var(--line);border-radius:9px;background:#fff}.hidden-stem-card strong{display:block;font-size:12px;margin-bottom:7px}.hidden-stem-chip{display:block;font-size:12px;color:var(--muted);padding:3px 0}.hidden-stem-chip b{color:var(--ink)}.reference-data-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.reference-data-card{padding:10px 8px;border:1px solid var(--line);border-radius:9px;background:#fff}.reference-data-card strong{display:block;font-size:12px;margin-bottom:7px}.reference-data-card span{display:block;font-size:12px;color:var(--muted);padding:3px 0}.reference-data-card b{color:var(--ink)}@media(max-width:420px){.ten-god-grid,.hidden-stem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .top-nav{display:flex;align-items:center;gap:16px}.top-nav a{font-size:13px;color:var(--muted);text-decoration:none}.top-nav a:hover{color:var(--accent);text-decoration:underline}
     .intro{max-width:760px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:750;margin:0 0 9px}.intro h1{margin-bottom:12px}.intro .lead{max-width:760px}
     .info-section{margin-top:24px}.info-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:12px}.info-heading p{font-size:12px;color:var(--muted);margin:0}.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.info-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.info-card h3{font-size:14px;margin:0 0 8px}.info-card p,.info-card li{font-size:12px;color:var(--muted);margin:0}.info-card ul{padding-left:18px;margin:8px 0 0}.info-card li+li{margin-top:5px}.scope-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}.scope-line:last-child{border-bottom:0}.scope-line strong{color:var(--ink);font-weight:650}.scope-line span{color:var(--muted);text-align:right}.inline-link{color:var(--accent);font-weight:650;text-decoration:none}.inline-link:hover{text-decoration:underline}
@@ -76,6 +76,7 @@
         <div class="pillars"><div class="pillar"><span>年柱</span><b id="year-pillar-value">待確認</b></div><div class="pillar"><span>月柱</span><b id="month-pillar-value">待確認</b></div><div class="pillar"><span>日柱</span><b id="day-pillar-value">待算</b></div><div class="pillar"><span>時柱</span><b id="hour-pillar-value">待算</b></div></div>
         <section class="ten-god-panel" aria-labelledby="ten-god-heading"><h3 id="ten-god-heading">四柱透干十神（候選）</h3><p class="hint">僅依日主與各柱可確定的天干映射；不含格局判定。原典校勘尚待完成。</p><div id="visible-ten-gods" class="ten-god-grid"></div></section>
         <section class="ten-god-panel" aria-labelledby="hidden-stem-heading"><h3 id="hidden-stem-heading">地支藏干與藏干十神（候選）</h3><p class="hint">藏干依國家圖書館單一掃描見證《淵海子平 子平真詮》卷一「又地支藏遁歌」；順序僅代表歌訣排列。十神由現有天干映射依日主衍生，仍待規則來源審查；不代表司令日數、旺衰或格局。</p><div id="hidden-stem-ten-gods" class="hidden-stem-grid"></div></section>
+        <section class="ten-god-panel" aria-labelledby="reference-data-heading"><h3 id="reference-data-heading">五行、納音、旬空與十二長生（候選資料）</h3><p class="hint">依指定《三命通會》卷一至卷三資料版本顯示；十二長生採陽干順行、陰干逆行及戊寅／己酉土長生規則。此區只列傳統對照，不將五行數量解讀成旺衰或吉凶。</p><div id="basic-reference-data" class="reference-data-grid"></div></section>
         <div class="notice" id="calculation-notice"><strong>研究候選結果</strong><br>正式驗收尚未完成。候選資料不等於正式網站計算結果。</div>
         <div id="summary" class="summary"></div>
         <button class="btn" id="export-record" type="button" hidden>匯出計算紀錄 JSON</button>
@@ -143,6 +144,7 @@
 import { resolveDayHour } from './web/pillar-utils.mjs';
 import { calculateVisibleStemTenGods, TEN_GOD_RULE_VERSION } from './web/ten-god.mjs';
 import { calculateHiddenStemTenGods, HIDDEN_STEM_TEN_GOD_RULE_VERSION } from './web/hidden-stem-ten-gods.mjs';
+import { BAZI_REFERENCE_DATA_VERSION, BAZI_REFERENCE_DATA_STATUS, getStemAttributes, getBranchAttributes, getNayin, getXunKong, getTwelveGrowthStage } from './web/bazi-reference-data.mjs';
 import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrecision } from './web/bazi-engine.mjs';
 
 (() => {
@@ -166,6 +168,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
   const exportRecordButton = document.getElementById('export-record');
   const visibleTenGods = document.getElementById('visible-ten-gods');
   const hiddenStemTenGodsContainer = document.getElementById('hidden-stem-ten-gods');
+  const basicReferenceDataContainer = document.getElementById('basic-reference-data');
   let currentCalculationRecord = null;
 
   function loadJson(url) {
@@ -269,6 +272,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
     summary.textContent = '';
     visibleTenGods.textContent = '';
     hiddenStemTenGodsContainer.textContent = '';
+    basicReferenceDataContainer.textContent = '';
   }
 
   precision.forEach(item => item.addEventListener('change', syncPrecision));
@@ -417,6 +421,44 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
         : '<span class="hidden-stem-chip">地支未能確定</span>';
       return '<div class="hidden-stem-card"><strong>' + label + branchText + '</strong>' + chips + '</div>';
     }).join('');
+    const knownPillars = {
+      year:fullChart?.yearPillar || possibleYearMonth?.year_pillar || null,
+      month:fullChart?.monthPillar || possibleYearMonth?.month_pillar || null,
+      day:fullChart?.dayPillar || partial?.dayPillar || null,
+      hour:fullChart?.hourPillar || partial?.hourPillar || null
+    };
+    const referencePillars = Object.fromEntries(Object.entries(knownPillars).map(([key, pillar]) => {
+      if (typeof pillar !== 'string' || !/^[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]$/.test(pillar) || pillar.length !== 2) {
+        return [key, {pillar:null,status:'pillar_unavailable'}];
+      }
+      const stem = pillar[0];
+      const branch = pillar[1];
+      return [key, {
+        pillar,
+        status:'candidate_reference_lookup',
+        stem_attributes:getStemAttributes(stem),
+        branch_attributes:getBranchAttributes(branch),
+        nayin:getNayin(pillar),
+        xun_kong:getXunKong(pillar),
+        twelve_growth:getTwelveGrowthStage(stem,branch)
+      }];
+    }));
+    const referenceLabels = {year:'年柱',month:'月柱',day:'日柱',hour:'時柱'};
+    basicReferenceDataContainer.innerHTML = Object.entries(referencePillars).map(([key,record]) => {
+      if (!record.pillar) return '<div class="reference-data-card"><strong>' + referenceLabels[key] + '</strong><span>柱位未能確定</span></div>';
+      return '<div class="reference-data-card"><strong>' + referenceLabels[key] + '（' + escapeHtml(record.pillar) + '）</strong>' +
+        '<span>天干：<b>' + escapeHtml(record.stem_attributes.stem) + '・' + escapeHtml(record.stem_attributes.element) + '・' + escapeHtml(record.stem_attributes.polarity) + '</b></span>' +
+        '<span>地支：<b>' + escapeHtml(record.branch_attributes.branch) + '・' + escapeHtml(record.branch_attributes.element) + '・' + escapeHtml(record.branch_attributes.polarity) + '</b></span>' +
+        '<span>納音：<b>' + escapeHtml(record.nayin.nayin) + '</b></span>' +
+        '<span>旬空：<b>' + escapeHtml(record.xun_kong.emptyBranches.join('、')) + '</b></span>' +
+        '<span>十二長生：<b>' + escapeHtml(record.twelve_growth.stage) + '</b></span></div>';
+    }).join('');
+    const referenceData = {
+      data_version:BAZI_REFERENCE_DATA_VERSION,
+      status:BAZI_REFERENCE_DATA_STATUS,
+      rule_note:'十二長生採《三命通會》卷二所述陽干順行、陰干逆行；土採戊寅、己酉長生版本。旬空只列各柱所屬十日旬的兩個缺支，不含特殊空亡論法。',
+      pillars:referencePillars
+    };
     const validationCoverage = validationCoverageForYear(Number(dateText.slice(0,4)));
 
     currentCalculationRecord = {
@@ -513,6 +555,7 @@ import { BAZI_ENGINE_VERSION, calculateFourPillarsExact, yearMonthPillarsForPrec
       },
       visible_stem_ten_gods:visibleStemTenGods,
       hidden_stem_ten_gods:hiddenStemTenGods,
+      reference_data:referenceData,
       validation_note:'候選研究結果；藏干依單一文本見證；藏干十神為既有天干映射的衍生候選，規則來源校勘未完成；不代表正式產品驗收。'
     };
     exportRecordButton.hidden = false;
