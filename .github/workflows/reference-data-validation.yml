@@ -1,5 +1,8 @@
 name: Foundational BaZi reference data
 on:
+  push:
+    branches:
+      - feat/foundational-bazi-reference-data
   pull_request:
     branches:
       - feat/hidden-stems-source-data
