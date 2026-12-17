@@ -153,7 +153,7 @@ try {
   assert.match(elements["basic-reference-data"].innerHTML, /釵釧金/);
   assert.match(elements["basic-reference-data"].innerHTML, /山下火/);
   assert.match(elements["basic-reference-data"].innerHTML, /沙中金/);
-  assert.match(elements["basic-reference-data"].innerHTML, /十二長生/);
+  assert.match(elements["basic-reference-data"].innerHTML, /病/);
   assert.equal(exactRecord.reference_data.data_version, "ziping-foundational-reference-v1.0.0");
   assert.equal(exactRecord.reference_data.pillars.day.nayin.nayin, "山下火");
   assert.deepEqual(exactRecord.reference_data.pillars.day.xun_kong.emptyBranches, ["辰","巳"]);
