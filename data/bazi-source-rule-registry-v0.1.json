@@ -17,13 +17,14 @@
     {
       "source_id": "SRC-CWA-ASTRONOMICAL-CALENDAR-2022",
       "title": "天文日曆",
-      "creator": "中央氣象署",
-      "publication_year": 2022,
+      "creator": "交通部中央氣象局",
+      "publication_year": 2021,
       "source_type": "official_almanac",
       "language": "zh-Hant",
       "locator": {
         "page": "6",
-        "section": "儒略日序與干支紀日說明"
+        "section": "儒略日序與干支紀日說明",
+        "pdf_page": 11
       },
       "access_url": "https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf",
       "supports": [
@@ -35,8 +36,20 @@
       ],
       "project_witness": "docs/day-pillar-calculation.md",
       "metadata_status": "verified_metadata",
-      "text_collation_status": "source_witness_pending_collation",
-      "rights_review_status": "pending"
+      "text_collation_status": "relevant_excerpt_verified_official_pdf",
+      "rights_review_status": "pending",
+      "almanac_year": 2022,
+      "publication_note": "原書題名頁載明「交通部中央氣象局編印」「中華民國110年11月出版」；2022為曆書適用年份，與出版年份分列。",
+      "evidence_level": "B",
+      "review_status": "partial_review_completed",
+      "reviewed_on": "2026-12-21",
+      "review_findings": [
+        "官方PDF題名頁核實編印機關及出版年月。",
+        "目錄及正文核實印刷頁碼第6頁；對應PDF第11頁。",
+        "正文列出2022年10月1日JDN 2459854，並以加9日得10月10日JDN 2459863。",
+        "正文說明以JDN減10後除以60取餘數，餘33對應第33位丙申。",
+        "此來源支持其所載的JDN與干支日序範例，不支持所有歷史換日流派或命理詮釋。"
+      ]
     },
     {
       "source_id": "SRC-USNO-JD-FORMULA",
@@ -190,10 +203,10 @@
       "project_spec": "docs/day-pillar-calculation.md",
       "status": "implementation_candidate",
       "test_witnesses": [
-        "CWA 2022 almanac p.6: JDN 2459863 -> 丙申",
-        "2022-10-09 乙未 / 2022-10-10 丙申 / 2022-10-11 丁酉"
+        "交通部中央氣象局編印《天文日曆》（2022年刊；2021年11月出版）印刷頁6／PDF頁11：JDN 2459863 -> (2459863-10) mod 60 = 33 -> 丙申。",
+        "相鄰日序檢查：JDN 2459862 -> 32（乙未）；JDN 2459864 -> 34（丁酉）。"
       ],
-      "note": "CWA supports the sexagenary-day anchor; USNO supports the date-to-JDN technical conversion. Neither alone establishes historical local-calendar usage."
+      "note": "官方天文日曆支持JDN與六十甲子日序的錨點及範例；公曆日期轉JDN的通用演算法另由USNO技術來源支持。此來源不證明歷史地方曆法使用或子時換日流派。"
     },
     {
       "rule_id": "HOUR-PILLAR-WUSHUDUN-001",
