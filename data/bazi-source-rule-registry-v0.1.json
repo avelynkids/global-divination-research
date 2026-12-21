@@ -53,12 +53,12 @@
     },
     {
       "source_id": "SRC-USNO-JD-FORMULA",
-      "title": "Julian Date Converter / JD Formula",
-      "creator": "United States Naval Observatory",
+      "title": "Converting Between Julian Dates and Gregorian Calendar Dates",
+      "creator": "United States Naval Observatory (USNO)",
       "source_type": "technical_reference",
       "language": "en",
       "locator": {
-        "section": "JD formula"
+        "section": "Introduction; Formula for Conversion; Sample Code for Conversion"
       },
       "access_url": "https://aa.usno.navy.mil/faq/JD_formula.html",
       "supports": [
@@ -69,8 +69,18 @@
       ],
       "project_witness": "docs/day-pillar-calculation.md",
       "metadata_status": "verified_metadata",
-      "text_collation_status": "not_applicable",
-      "rights_review_status": "pending"
+      "text_collation_status": "not_applicable_technical_reference",
+      "rights_review_status": "pending",
+      "evidence_level": "B",
+      "review_status": "partial_review_completed",
+      "reviewed_on": "2026-12-21",
+      "review_findings": [
+        "官方USNO頁面定義JD為自指定紀元起連續計算的日數，基準為格林威治平正午（12h UT1）。",
+        "頁面提供公曆日期轉JD公式，適用於AD 1801至2099年，公式時間輸入為UT1小時。",
+        "頁面說明該公式取自1990版U.S. Naval Observatory's Almanac for Computers。",
+        "頁面另列Fliegel與van Flandern於1968年發表的整數日期轉換演算法，程式註解說明其結果為指定年月日格林威治正午的JD。",
+        "此來源支持公曆日期與JD的技術轉換，不提供中國干支日序偏移，也不決定八字換日流派。"
+      ]
     },
     {
       "source_id": "SRC-YDHQ-SIKU-JUAN1-WUSHUDUN",
@@ -206,7 +216,7 @@
         "交通部中央氣象局編印《天文日曆》（2022年刊；2021年11月出版）印刷頁6／PDF頁11：JDN 2459863 -> (2459863-10) mod 60 = 33 -> 丙申。",
         "相鄰日序檢查：JDN 2459862 -> 32（乙未）；JDN 2459864 -> 34（丁酉）。"
       ],
-      "note": "官方天文日曆支持JDN與六十甲子日序的錨點及範例；公曆日期轉JDN的通用演算法另由USNO技術來源支持。此來源不證明歷史地方曆法使用或子時換日流派。"
+      "note": "USNO技術文件支持公曆日期／時間轉JD的換算基礎（須明確UT1與正午起算慣例）；中央氣象局《天文日曆》支持JDN與六十甲子日序的錨點及範例。兩者不可混作同一規則，也不證明歷史地方曆法或子時換日流派。"
     },
     {
       "rule_id": "HOUR-PILLAR-WUSHUDUN-001",
