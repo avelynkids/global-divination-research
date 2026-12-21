@@ -1,0 +1,260 @@
+{
+  "registry_version": "0.1.0",
+  "status": "candidate_research_dataset",
+  "scope": "BaZi source and rule registry; not an approved executable rule bundle",
+  "created_date": "2026-12-21",
+  "evidence_policy": {
+    "statuses": [
+      "verified_metadata",
+      "source_witness_pending_collation",
+      "rule_extracted_candidate",
+      "implementation_candidate",
+      "accepted"
+    ],
+    "rule": "A source record, extracted rule, executable implementation, and accepted module are separate evidence objects. No status is promoted by implication."
+  },
+  "sources": [
+    {
+      "source_id": "SRC-CWA-ASTRONOMICAL-CALENDAR-2022",
+      "title": "天文日曆",
+      "creator": "中央氣象署",
+      "publication_year": 2022,
+      "source_type": "official_almanac",
+      "language": "zh-Hant",
+      "locator": {
+        "page": "6",
+        "section": "儒略日序與干支紀日說明"
+      },
+      "access_url": "https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf",
+      "supports": [
+        "JDN-to-sexagenary-day example: JDN 2459863 -> 丙申"
+      ],
+      "does_not_establish": [
+        "All historical day-boundary schools",
+        "BaZi interpretation or predictive validity"
+      ],
+      "project_witness": "docs/day-pillar-calculation.md",
+      "metadata_status": "verified_metadata",
+      "text_collation_status": "source_witness_pending_collation",
+      "rights_review_status": "pending"
+    },
+    {
+      "source_id": "SRC-USNO-JD-FORMULA",
+      "title": "Julian Date Converter / JD Formula",
+      "creator": "United States Naval Observatory",
+      "source_type": "technical_reference",
+      "language": "en",
+      "locator": {
+        "section": "JD formula"
+      },
+      "access_url": "https://aa.usno.navy.mil/faq/JD_formula.html",
+      "supports": [
+        "Independent technical reference for Gregorian date and Julian Date conversion"
+      ],
+      "does_not_establish": [
+        "Chinese sexagenary-day offset or traditional BaZi rule"
+      ],
+      "project_witness": "docs/day-pillar-calculation.md",
+      "metadata_status": "verified_metadata",
+      "text_collation_status": "not_applicable",
+      "rights_review_status": "pending"
+    },
+    {
+      "source_id": "SRC-YDHQ-SIKU-JUAN1-WUSHUDUN",
+      "title": "御定星曆考原",
+      "creator": "清代官修；具體編纂責任及版本資訊待指定版本核對",
+      "source_type": "classical_text",
+      "edition_witness": "四庫全書本（目前專案引用之線上轉錄見證；底本影像與版次仍待逐項確認）",
+      "locator": {
+        "juan": "卷一",
+        "section": "五鼠遁"
+      },
+      "access_url": "https://zh.wikisource.org/zh-hant/御定星厯考原_(四庫全書本)/卷1",
+      "supports": [
+        "五組日干起子時干的歌訣及依時辰順推之規則"
+      ],
+      "does_not_establish": [
+        "All BaZi schools use only this version",
+        "Other hour-boundary/time-correction conventions"
+      ],
+      "project_witness": "docs/hour-pillar-calculation.md",
+      "metadata_status": "verified_metadata",
+      "text_collation_status": "source_witness_pending_collation",
+      "rights_review_status": "pending"
+    },
+    {
+      "source_id": "SRC-QD-XJBF-JUAN1-WUSHUDUN",
+      "title": "欽定協紀辨方書",
+      "creator": "清代官修；具體編纂責任及版本資訊待指定版本核對",
+      "source_type": "classical_text",
+      "edition_witness": "國家圖書館掃描本之線上影像見證；刊刻年代、冊次與頁碼需以影像版權頁及版心再核",
+      "locator": {
+        "juan": "卷一",
+        "section": "本原・五鼠遁",
+        "scan_page": "PDF page 83（零／一基準須再確認）"
+      },
+      "access_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/NLC892-GBZX0301011955-284762_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E十六卷_第1冊.pdf#page=83",
+      "supports": [
+        "五組日干起子時干的對照，可作為另一文本見證"
+      ],
+      "does_not_establish": [
+        "Textual identity across editions without collation"
+      ],
+      "project_witness": "docs/hour-pillar-calculation.md",
+      "metadata_status": "partial",
+      "text_collation_status": "source_witness_pending_collation",
+      "rights_review_status": "pending"
+    },
+    {
+      "source_id": "SRC-SMTH-JUAN2",
+      "title": "三命通會",
+      "creator": "明・萬民英",
+      "source_type": "classical_text",
+      "edition_witness": "四庫全書本線上轉錄及掃描影像；本資料集未鎖定單一底本版本",
+      "locator": {
+        "juan": "卷二",
+        "sections": [
+          "論遁月時",
+          "論年月日時",
+          "論四時節氣",
+          "論時刻"
+        ]
+      },
+      "access_url": "https://zh.wikisource.org/zh-hant/三命通會/卷二",
+      "scan_access_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/NLC416-13jh000156-94145_三命通會.pdf#page=101",
+      "supports": [
+        "專案研究中引用的年月日時、節氣、時刻相關文本線索"
+      ],
+      "does_not_establish": [
+        "All schools share a single year/month/day boundary",
+        "A fully collated executable rule without edition-level transcription"
+      ],
+      "project_witnesses": [
+        "docs/solar-term-engine-research.md",
+        "docs/day-boundary.md"
+      ],
+      "metadata_status": "partial",
+      "text_collation_status": "source_witness_pending_collation",
+      "rights_review_status": "pending"
+    },
+    {
+      "source_id": "SRC-MYK-NAMEYI-KAO-YEZISHI",
+      "title": "名義考",
+      "creator": "周祈",
+      "source_type": "classical_text",
+      "edition_witness": "尚未指定可核對版本",
+      "locator": {
+        "section": "夜子時"
+      },
+      "access_url": null,
+      "supports": [
+        "專案日界研究紀錄所引述的另一種子時日柱歸屬記載線索"
+      ],
+      "does_not_establish": [
+        "精確原文、版本差異及完整操作規則（尚待原本核對）"
+      ],
+      "project_witness": "docs/day-boundary.md",
+      "metadata_status": "partial",
+      "text_collation_status": "source_witness_pending_collation",
+      "rights_review_status": "pending"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "DAY-BOUNDARY-ZI-ZHENG-001",
+      "version": "1.0.0",
+      "domain": "day_boundary",
+      "label": "子正換日",
+      "operation_summary": "以出生地當地民用時間00:00作為日柱日期分界；23:00–23:59仍屬當日，00:00起屬新民用日期。",
+      "source_refs": [
+        "SRC-SMTH-JUAN2",
+        "SRC-MYK-NAMEYI-KAO-YEZISHI"
+      ],
+      "competing_variants": [
+        "子初換日（23:00起歸次日）"
+      ],
+      "project_spec": "docs/day-boundary.md",
+      "status": "implementation_candidate",
+      "note": "本規則是專案第一版產品決策；原典版本及引文仍待影像校勘，不宣稱為所有歷史流派共通規則。"
+    },
+    {
+      "rule_id": "DAY-PILLAR-JDN-001",
+      "version": "1.0.0",
+      "domain": "day_pillar",
+      "label": "JDN連續六十甲子日序",
+      "operation_summary": "以公曆日期計算JDN，按 r=(JDN-10) mod 60 對照六十甲子；r=0對應第60位。",
+      "source_refs": [
+        "SRC-CWA-ASTRONOMICAL-CALENDAR-2022",
+        "SRC-USNO-JD-FORMULA"
+      ],
+      "project_spec": "docs/day-pillar-calculation.md",
+      "status": "implementation_candidate",
+      "test_witnesses": [
+        "CWA 2022 almanac p.6: JDN 2459863 -> 丙申",
+        "2022-10-09 乙未 / 2022-10-10 丙申 / 2022-10-11 丁酉"
+      ],
+      "note": "CWA supports the sexagenary-day anchor; USNO supports the date-to-JDN technical conversion. Neither alone establishes historical local-calendar usage."
+    },
+    {
+      "rule_id": "HOUR-PILLAR-WUSHUDUN-001",
+      "version": "1.0.0",
+      "domain": "hour_pillar",
+      "label": "五鼠遁日起時",
+      "operation_summary": "依日干確定子時起干：甲己甲子、乙庚丙子、丙辛戊子、丁壬庚子、戊癸壬子；再依時支順推天干。",
+      "source_refs": [
+        "SRC-YDHQ-SIKU-JUAN1-WUSHUDUN",
+        "SRC-QD-XJBF-JUAN1-WUSHUDUN"
+      ],
+      "project_spec": "docs/hour-pillar-calculation.md",
+      "status": "implementation_candidate",
+      "note": "兩個文本目前只登錄為獨立見證；尚未完成逐字異文、版次及標點校勘。"
+    },
+    {
+      "rule_id": "YEAR-MONTH-LIJIE-CANDIDATE-001",
+      "version": "0.1.0",
+      "domain": "year_month_boundary",
+      "label": "立春換年／十二節換月候選規則",
+      "operation_summary": "候選口徑：年柱以立春交節瞬間為界；月柱以十二節交節瞬間換月。",
+      "source_refs": [
+        "SRC-SMTH-JUAN2"
+      ],
+      "project_spec": "docs/solar-term-engine-research.md",
+      "status": "rule_extracted_candidate",
+      "note": "來源線索與工程候選已記錄，但尚不足以證明歷史子平流派普遍一致；必須補足原文影像定位、版本校勘及邊界測試後再決定是否進入正式規則包。"
+    }
+  ],
+  "integration_contract": {
+    "source_record_required_fields": [
+      "source_id",
+      "title",
+      "creator",
+      "source_type",
+      "edition_witness",
+      "locator",
+      "access_url",
+      "metadata_status",
+      "text_collation_status",
+      "rights_review_status"
+    ],
+    "rule_record_required_fields": [
+      "rule_id",
+      "version",
+      "domain",
+      "operation_summary",
+      "source_refs",
+      "status",
+      "project_spec"
+    ],
+    "implementation_gate": [
+      "source metadata reviewed",
+      "edition witness identified",
+      "text excerpt/transcription linked",
+      "variant comparison recorded",
+      "rule extraction reviewed",
+      "deterministic tests pass",
+      "rights review complete",
+      "module acceptance recorded"
+    ],
+    "unresolved_policy": "No rule may be promoted to accepted merely because it is cited in a project document or implemented in code."
+  }
+}
