@@ -135,25 +135,79 @@
     {
       "source_id": "SRC-QD-XJBF-JUAN1-WUSHUDUN",
       "title": "欽定協紀辨方書",
-      "creator": "清代官修；具體編纂責任及版本資訊待指定版本核對",
+      "creator": "清・允祿等奉敕撰",
       "source_type": "classical_text",
-      "edition_witness": "國家圖書館掃描本之線上影像見證；刊刻年代、冊次與頁碼需以影像版權頁及版心再核",
+      "edition_witness": "本條目須分開保存不同版本見證：四庫全書本卷一線上轉錄；另有乾隆六年（1741）武英殿刊本及內府朱墨套印本的館藏著錄，未完成逐葉異文校勘。",
       "locator": {
         "juan": "卷一",
-        "section": "本原・五鼠遁",
-        "scan_page": "PDF page 83（零／一基準須再確認）"
+        "section": "本原一・五鼠遁",
+        "text_location": "四庫本線上轉錄頁面約第205行；另一掃描轉錄頁面標示五鼠遁條"
       },
-      "access_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/NLC892-GBZX0301011955-284762_%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E4%B8%89%E十六卷_第1冊.pdf#page=83",
+      "access_url": "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)/卷01",
       "supports": [
-        "五組日干起子時干的對照，可作為另一文本見證"
+        "四庫本卷一目錄明列〈五鼠遁〉。",
+        "卷一轉錄正文列「甲己日起甲子時、乙庚日起丙子時、丙辛日起戊子時、丁壬日起庚子時、戊癸日起壬子時」。",
+        "同段以「○考原曰」引述《御定星曆考原》的推演說明，指出甲子日起甲子時，順數至次日子時得丙子，故乙日起丙子；並稱己日子時亦為甲子。"
       ],
       "does_not_establish": [
-        "Textual identity across editions without collation"
+        "五鼠遁最早起源或創制者",
+        "此書與《御定星曆考原》構成完全獨立的起源證據（本段明確引「考原曰」）",
+        "所有八字流派均採用此法",
+        "未經同版原葉核對的所有字形與標點"
       ],
       "project_witness": "docs/hour-pillar-calculation.md",
-      "metadata_status": "partial",
-      "text_collation_status": "source_witness_pending_collation",
-      "rights_review_status": "pending"
+      "metadata_status": "partial_review_completed",
+      "text_collation_status": "siku_transcription_located_print_edition_metadata_verified_image_collation_pending",
+      "rights_review_status": "pending",
+      "evidence_level": "B",
+      "review_status": "partial_review_completed",
+      "reviewed_on": "2026-12-23",
+      "additional_witnesses": [
+        {
+          "witness_id": "WIT-XJBF-SIKU-WIKISOURCE-JUAN1",
+          "institution": "維基文庫（數位轉錄平台）",
+          "witness_type": "digital_transcription",
+          "edition_description": "頁面標示《欽定四庫全書》本，卷一〈本原一〉。",
+          "access_url": "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)/卷01",
+          "locator": "正文轉錄約第205行；卷一目錄約第139行",
+          "limitation": "本次未取得該四庫本同版原葉影像逐字校勘。"
+        },
+        {
+          "witness_id": "WIT-XJBF-NPM-QIANLONG6-WUYINGDIAN",
+          "institution": "國立故宮博物院（經數位典藏與學習聯合目錄著錄）",
+          "witness_type": "catalogued_print_edition",
+          "edition_description": "清乾隆六年武英殿刊本；統一編號故殿005080–005111；著錄32冊。",
+          "catalog_url": "https://catalog.digitalarchives.tw/item/00/12/7b/d9.html",
+          "limitation": "本次核實版本著錄，未直接檢視五鼠遁所在原葉影像。"
+        },
+        {
+          "witness_id": "WIT-XJBF-NDL-QIANLONG6-ZHUMO",
+          "institution": "日本國立國會圖書館",
+          "witness_type": "digitized_print_edition_catalogue",
+          "edition_description": "乾隆六年（1741）內府刊朱墨套印本；著錄15冊；資料可於網路公開閱讀。",
+          "catalog_url": "https://ndlsearch.ndl.go.jp/en/books/R100000002-I000007567664",
+          "persistent_id": "info:ndljp/pid/2609626",
+          "iiif_manifest": "https://dl.ndl.go.jp/api/iiif/2609626/manifest.json",
+          "limitation": "已核實館藏版本與出版資料，尚未定位並檢視五鼠遁原葉；冊數與故宮目錄著錄不同，暫保留各館原始著錄，不自行調和。"
+        },
+        {
+          "witness_id": "WIT-XJBF-COMMONS-REDUCED-PRINT",
+          "institution": "Wikimedia Commons（掃描檔案託管）",
+          "witness_type": "digitized_reproduction_scan",
+          "edition_description": "《協紀辨方書》卷一至三縮版印板掃描；封面明標「縮版印板」，不可直接等同乾隆六年原刊本。",
+          "image_reference": "https://upload.wikimedia.org/wikipedia/commons/8/8f/SSID-12152595_%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_%E5%8D%B71-3.pdf#page=26",
+          "locator": "PDF頁面26附近可見卷一目錄與五鼠遁條目；本次文字擷取在約行838–849出現五鼠遁相關內容，但頁面標題與版面欄位次序存在OCR／排版對應疑點，暫不作為定本校勘依據。",
+          "limitation": "縮版印板影像可作輔助見證；須核對原始頁面影像及版面，不能僅依線性化文字抽取判定標題與正文的精確對應。"
+        }
+      ],
+      "review_findings": [
+        "四庫本卷一目錄將〈五鼠遁〉列為本原一條目。",
+        "四庫本轉錄正文明載五組日干起子時干：甲己日起甲子、乙庚日起丙子、丙辛日起戊子、丁壬日起庚子、戊癸日起壬子。",
+        "同段明確以「○考原曰」引用《御定星曆考原》的推演說明。因此兩書文字相合不能當作兩份完全獨立的起源證據；可視為後書收錄並引用前書解釋。",
+        "乾隆六年武英殿刊本及日本國立國會圖書館乾隆六年內府朱墨套印本均有館藏目錄著錄；兩館冊數著錄分別為32冊與15冊，可能涉及裝訂／編目單位差異，現階段不作推定。",
+        "另找到卷一至三縮版印板掃描，但不是已確認的乾隆原刊本；其文字抽取有標題與正文次序對應疑點，僅作輔助材料。",
+        "本次未完成四庫本、武英殿刊本、NDL刊本的同段原葉影像逐字比對。"
+      ]
     },
     {
       "source_id": "SRC-SMTH-JUAN2",
@@ -257,7 +311,7 @@
       ],
       "project_spec": "docs/hour-pillar-calculation.md",
       "status": "implementation_candidate",
-      "note": "四庫本線上轉錄已定位〈五鼠遁〉及五組起子時干歌訣；尚未以同版原葉影像校勘。轉錄原字有「甲巳」字樣，巳／己字形問題須保留為異文待核，不得靜默正規化。國家圖書館另有第一冊抄本掃描，但尚未定位該抄本對應頁。此證據不證明五鼠遁的最早起源或所有流派通用性。"
+      "note": "《御定星曆考原》四庫本轉錄與《欽定協紀辨方書》四庫本轉錄的五組起子時干對應相符；但《欽定協紀辨方書》同段明標「考原曰」引用前書推演，故不可視為完全獨立的起源證據。兩者原葉影像校勘及「巳／己」字形仍待核。"
     },
     {
       "rule_id": "YEAR-MONTH-LIJIE-CANDIDATE-001",
