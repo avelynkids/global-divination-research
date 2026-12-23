@@ -280,7 +280,7 @@
           "institution": "國家圖書館中文古籍聯合目錄；現藏普林斯頓大學葛思德東亞圖書館",
           "witness_type": "catalogued_repaired_print_edition",
           "edition_description": "清雍正十三年（1735）長蘆都轉鹽運使蔣氏修補金陵李氏刊本；十二卷、二十四冊。",
-          "catalogue_url": "https://rbook.ncl.edu.tw/NCLSearch/Search/SearchDetail?HasImage=&SourceID=1&item=94a039da41ac49f6adeb2878c4436346fDEyNDM3OQ2.3YmwactxuROfMn60_6V8G0sYql1LtZILVpJsbSmsxyc_&page=&sourceWhereString=&whereString=IChDcmVhdGVyX05hbWUgbGlrZSAnJeiQrOawkeiLsSUnIG9yIERvY3VtZW50X1dyaXRlciBsaWtlICcl6JCs5rCR6IuxJScgb3IgSm91cm5hbF9Xcml0ZXIg bGlrZSAnJeiQrOawkeiLsSUnICkg0.kCozK1ger_VDKjWLmYeI3_nb0xMenmNBgvJUAAV7WaE_",
+          "catalogue_url": "https://rbook.ncl.edu.tw/NCLSearch/Search/SearchDetail?SourceID=1&item=94a039da41ac49f6adeb2878c4436346fDEyNDM3OQ2.3YmwactxuROfMn60_6V8G0sYql1LtZILVpJsbSmsxyc_",
           "locator_status": "版本目錄已核實；未定位卷二相關原葉。",
           "rights_status": "待向現藏機構確認影像存取及再利用條款。"
         },
