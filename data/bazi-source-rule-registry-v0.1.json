@@ -85,25 +85,52 @@
     {
       "source_id": "SRC-YDHQ-SIKU-JUAN1-WUSHUDUN",
       "title": "御定星曆考原",
-      "creator": "清代官修；具體編纂責任及版本資訊待指定版本核對",
+      "creator": "清聖祖玄燁御定；李光地等奉敕編纂（《四庫全書總目》提要所載）；四庫本提要另載總纂官紀昀、陸錫熊、孫士毅，總校官陸費墀",
       "source_type": "classical_text",
-      "edition_witness": "四庫全書本（目前專案引用之線上轉錄見證；底本影像與版次仍待逐項確認）",
+      "edition_witness": "《欽定四庫全書》本之線上轉錄見證（維基文庫頁面明示底本為四庫全書本；本次未取得該轉錄所據葉面的同版影像逐字對讀）",
       "locator": {
         "juan": "卷一",
-        "section": "五鼠遁"
+        "section": "象數本要・五鼠遁",
+        "text_location": "Wikisource全覽頁段落；本次可定位於頁面文字行約264–266（非原書葉碼）"
       },
-      "access_url": "https://zh.wikisource.org/zh-hant/御定星厯考原_(四庫全書本)/卷1",
+      "access_url": "https://zh.wikisource.org/wiki/御定星厯考原_(四庫全書本)/全覽",
       "supports": [
-        "五組日干起子時干的歌訣及依時辰順推之規則"
+        "四庫全書本線上轉錄明列〈五鼠遁〉，並註明「從子算起以五陽干配五子位故名五鼠」。",
+        "該轉錄所載歌訣提供日干與子時起干的五組對應。",
+        "該轉錄按語以甲子日起甲子時、順數至次日子時得丙子，說明乙日起丙子之推演。"
       ],
       "does_not_establish": [
-        "All BaZi schools use only this version",
-        "Other hour-boundary/time-correction conventions"
+        "五鼠遁規則的最早起源或作者",
+        "所有八字流派均採用相同規則",
+        "其他時辰邊界、真太陽時或時區校正慣例",
+        "未經影像校勘的字形「巳／己」究竟何者為原本字形"
       ],
       "project_witness": "docs/hour-pillar-calculation.md",
-      "metadata_status": "verified_metadata",
-      "text_collation_status": "source_witness_pending_collation",
-      "rights_review_status": "pending"
+      "metadata_status": "partial_review_completed",
+      "text_collation_status": "digital_transcription_located_image_collation_pending",
+      "rights_review_status": "pending",
+      "additional_witnesses": [
+        {
+          "witness_id": "WIT-YDHQ-NLC-MANUSCRIPT-VOL1",
+          "institution": "中國國家圖書館",
+          "witness_type": "digitized_manuscript_scan",
+          "edition_description": "《御定星曆考原》第一冊，抄本；Commons檔案頁著錄為卷首、卷一，8行20字、無格。",
+          "shelfmark": "善本書號 A02721（依Commons所載國家圖書館資料）",
+          "image_reference": "https://commons.wikimedia.org/wiki/File:NLC892-412000003528-227963_%E5%BE%A1%E5%AE%9A%E6%98%9F%E6%9B%86%E8%80%83%E5%8E%9F_%E7%AC%AC1%E5%86%8A.pdf",
+          "locator_status": "尚未定位本抄本中〈五鼠遁〉所在影像頁；不得與四庫本轉錄視為同一版本",
+          "rights_status": "Commons頁面標示為公有領域掃描；網站再利用仍須保留來源並另行檢查平台條款"
+        }
+      ],
+      "evidence_level": "B",
+      "review_status": "partial_review_completed",
+      "reviewed_on": "2026-12-23",
+      "review_findings": [
+        "四庫全書本線上轉錄的書名頁及提要標示《欽定四庫全書》、子部術數類，並載康熙五十二年御定；提要敘及李光地等奉敕重為考定及四庫館臣校纂資訊。",
+        "卷一〈五鼠遁〉文字已在四庫本線上轉錄中定位；轉錄註明從子算起，以五陽干配五子位。",
+        "轉錄歌訣字面含「甲巳還加甲」；其按語亦出現「從甲至巳」字樣。巳與己不可在未核對同版影像前自行正規化。",
+        "另找到國家圖書館第一冊抄本數位掃描，該檔案描述含卷首及卷一；但本次尚未定位抄本中的五鼠遁頁面，也未完成與四庫本逐字比對。",
+        "因此本筆僅能確認四庫本數位轉錄中的規則文本存在，不能宣稱已完成原葉影像校勘或版本異文比對。"
+      ]
     },
     {
       "source_id": "SRC-QD-XJBF-JUAN1-WUSHUDUN",
@@ -230,7 +257,7 @@
       ],
       "project_spec": "docs/hour-pillar-calculation.md",
       "status": "implementation_candidate",
-      "note": "兩個文本目前只登錄為獨立見證；尚未完成逐字異文、版次及標點校勘。"
+      "note": "四庫本線上轉錄已定位〈五鼠遁〉及五組起子時干歌訣；尚未以同版原葉影像校勘。轉錄原字有「甲巳」字樣，巳／己字形問題須保留為異文待核，不得靜默正規化。國家圖書館另有第一冊抄本掃描，但尚未定位該抄本對應頁。此證據不證明五鼠遁的最早起源或所有流派通用性。"
     },
     {
       "rule_id": "YEAR-MONTH-LIJIE-CANDIDATE-001",
