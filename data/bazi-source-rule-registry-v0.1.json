@@ -214,32 +214,134 @@
       "title": "三命通會",
       "creator": "明・萬民英",
       "source_type": "classical_text",
-      "edition_witness": "四庫全書本線上轉錄及掃描影像；本資料集未鎖定單一底本版本",
+      "edition_witness": "尚未鎖定單一底本。已核實至少四組不同見證：國家圖書館明萬曆六年（1578）刊本書目；國家圖書館清雍正十三年（1735）修補刊本書目；國立故宮博物院清乾隆間寫文淵閣四庫全書本書目；四庫本卷二數位掃描（CADAL／浙江大學）及維基文庫四庫本轉錄。另有國家圖書館民國十五年（1926）秦慎安校勘、文明書局發行本掃描，須與明刊本及四庫本分開保存。",
       "locator": {
         "juan": "卷二",
         "sections": [
+          "論四時節氣",
           "論遁月時",
           "論年月日時",
-          "論四時節氣",
           "論時刻"
-        ]
+        ],
+        "transcription_locator": "維基文庫四庫本卷二：論四時節氣約行253–257；論遁月時約行266–276；論年月日時約行277–285。",
+        "time_section_locator": "論時刻見於另行整理的四庫原文／古刊本數位轉錄；維基文庫卷二轉錄目次及正文未見該節，須以指定版本影像定位。",
+        "scan_page_locator_status": "未完成明刊本或四庫本影像中各相關章節的原葉頁碼定位；既有NLC 1926掃描URL的#page=101尚未證實對應論時刻原葉。"
       },
       "access_url": "https://zh.wikisource.org/zh-hant/三命通會/卷二",
-      "scan_access_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/NLC416-13jh000156-94145_三命通會.pdf#page=101",
+      "scan_access_url": "https://commons.wikimedia.org/wiki/File:CADAL06066038_三命通會·卷二.djvu",
       "supports": [
-        "專案研究中引用的年月日時、節氣、時刻相關文本線索"
+        "維基文庫四庫本卷二〈論遁月時〉明言遁月從年、遁時從日，並列五組五虎遁月干歌訣及五鼠遁時干歌訣；可支持該轉錄見證所載的起月干、起時干對應。",
+        "同卷〈論年月日時〉以年、月、日、時論四柱，並稱時有八刻、初正末氣不同；可支持其對時刻細分的傳統論述。",
+        "維基文庫四庫本卷二〈論四時節氣〉解說二十四節氣的名稱、季節意義及部分節氣先後關係。",
+        "另一個標示四庫原文／古刊本的〈論時刻〉數位轉錄載子時上半時在夜半前屬昨日、下半時在夜半後屬今日；此為另一數位文本見證，尚未與已鎖定的明萬曆刊本原葉逐字校勘。",
+        "國家圖書館著錄明萬曆六年（1578）刊本，作者萬民英，十二卷十二冊；可作為優先鎖定的早期刊本版本見證。"
       ],
       "does_not_establish": [
-        "All schools share a single year/month/day boundary",
-        "A fully collated executable rule without edition-level transcription"
+        "五虎遁月干或五鼠遁時干的最早起源、創制者或始見年代",
+        "所有子平／八字流派均採用相同年界、月界或換日界線",
+        "僅憑〈論四時節氣〉即可推出年柱必以立春交節瞬間換年、月柱必以十二節交節瞬間換月的完整演算法",
+        "僅憑〈論時刻〉的夜半前後分屬昨日／今日，即可將古代百刻／初正刻制度直接換算為現代民用時間00:00、23:00或現代時區規則",
+        "現代出生地時區、夏令時間、真太陽時或地方平太陽時校正規則",
+        "未經指定版本原葉影像校勘的字形、標點及各數位轉錄之間的異文定案"
       ],
       "project_witnesses": [
         "docs/solar-term-engine-research.md",
         "docs/day-boundary.md"
       ],
-      "metadata_status": "partial",
-      "text_collation_status": "source_witness_pending_collation",
-      "rights_review_status": "pending"
+      "metadata_status": "partial_review_completed",
+      "text_collation_status": "multiple_digital_transcriptions_and_catalogued_scans_located_image_collation_pending",
+      "rights_review_status": "pending",
+      "evidence_level": "B",
+      "review_status": "partial_review_completed",
+      "reviewed_on": "2026-12-23",
+      "additional_witnesses": [
+        {
+          "witness_id": "WIT-SMTH-NCL-MING-WANLI6-1578-06589",
+          "institution": "國家圖書館（臺灣）",
+          "witness_type": "catalogued_original_print_edition",
+          "edition_description": "明萬曆戊寅六年（1578）刊本；十二卷、十二冊；10行、行22字、雙欄、版心白口、單魚尾；版心上方題「三命會通」；序跋記萬曆六年戊寅季秋，署萬民英。",
+          "catalogue_url": "https://rbook.ncl.edu.tw/NCLSearch/Search/SearchDetail?SourceID=1&item=69577a07b3444caf9b20e35e84a103e0fDcyODE10.578_oDtdzxby6wX5_W8cCvt1j5rqk4Hzy3GeKFoIIHA_&page=2&whereString=IChEYXRlX0NyZWF0ZWQgbGlrZSAnJTE1NzglJyBvciBEb2N1bWVudF9ZZWFyIGxpa2UgJyUxNTc4JScgKSA1.IuMldaBSQarjxhBn_BeTs0yAImbyvOSAYg5y7FFSAGw_",
+          "shelfmark": "306.5 06589",
+          "locator_status": "館藏書目與版本資訊已核實；本次未完成卷二相關原葉影像定位及逐字校勘。",
+          "rights_status": "國家圖書館頁面提供影像瀏覽／數位授權流程；實際影像下載與網站再利用權利待審。"
+        },
+        {
+          "witness_id": "WIT-SMTH-NCL-MING-WANLI6-1578-06590",
+          "institution": "國家圖書館（臺灣）",
+          "witness_type": "catalogued_original_print_edition_duplicate_copy",
+          "edition_description": "同為明萬曆六年（1578）刊本，十二卷十二冊；另一館藏登錄號06590。須與06589副本分別記錄，不能假定影像完全相同。",
+          "catalogue_url": "https://catalog.digitalarchives.tw/item/00/19/3c/14.html",
+          "shelfmark": "306.5 06590",
+          "locator_status": "館藏版本著錄已核實；本次未檢視相關原葉影像。",
+          "rights_status": "目錄資料與影像授權須分別處理。"
+        },
+        {
+          "witness_id": "WIT-SMTH-NCL-QING-YONGZHENG13-1735",
+          "institution": "國家圖書館中文古籍聯合目錄；現藏普林斯頓大學葛思德東亞圖書館",
+          "witness_type": "catalogued_repaired_print_edition",
+          "edition_description": "清雍正十三年（1735）長蘆都轉鹽運使蔣氏修補金陵李氏刊本；十二卷、二十四冊。",
+          "catalogue_url": "https://rbook.ncl.edu.tw/NCLSearch/Search/SearchDetail?HasImage=&SourceID=1&item=94a039da41ac49f6adeb2878c4436346fDEyNDM3OQ2.3YmwactxuROfMn60_6V8G0sYql1LtZILVpJsbSmsxyc_&page=&sourceWhereString=&whereString=IChDcmVhdGVyX05hbWUgbGlrZSAnJeiQrOawkeiLsSUnIG9yIERvY3VtZW50X1dyaXRlciBsaWtlICcl6JCs5rCR6IuxJScgb3IgSm91cm5hbF9Xcml0ZXIg bGlrZSAnJeiQrOawkeiLsSUnICkg0.kCozK1ger_VDKjWLmYeI3_nb0xMenmNBgvJUAAV7WaE_",
+          "locator_status": "版本目錄已核實；未定位卷二相關原葉。",
+          "rights_status": "待向現藏機構確認影像存取及再利用條款。"
+        },
+        {
+          "witness_id": "WIT-SMTH-NPM-QIANLONG-WENYUANGE-SIKU",
+          "institution": "國立故宮博物院（經數位典藏與學習聯合目錄著錄）",
+          "witness_type": "catalogued_siku_manuscript_edition",
+          "edition_description": "清乾隆間寫文淵閣《四庫全書》本；十二卷、十二冊。",
+          "catalogue_url": "https://catalog.digitalarchives.tw/item/00/12/69/21.html",
+          "locator_status": "館藏版本著錄已核實；本次未直接檢視卷二原葉。",
+          "rights_status": "故宮明列圖像授權與出版授權申請窗口，未完成授權審查。"
+        },
+        {
+          "witness_id": "WIT-SMTH-CADAL-SIKU-JUAN2-06066038",
+          "institution": "大學數字圖書館國際合作計畫；浙江大學",
+          "witness_type": "digitized_siku_volume_scan",
+          "edition_description": "《三命通會》卷二四庫全書本數位掃描，檔案232頁；Commons頁標示來源編號06066038。",
+          "image_reference": "https://commons.wikimedia.org/wiki/File:CADAL06066038_三命通會·卷二.djvu",
+          "locator_status": "已確認卷二掃描檔存在；本次未定位論遁月時、論年月日時及論時刻各自原葉頁碼。",
+          "rights_status": "Commons標示Public Domain Mark；仍須核實原始影像來源條款及網站使用政策。"
+        },
+        {
+          "witness_id": "WIT-SMTH-CADAL-SIKU-JUAN2-06056478",
+          "institution": "大學數字圖書館國際合作計畫；浙江大學",
+          "witness_type": "digitized_siku_volume_scan",
+          "edition_description": "另一《三命通會》卷二四庫全書本數位掃描，檔案236頁；Commons頁標示來源編號06056478，與06066038分開保存。",
+          "image_reference": "https://commons.wikimedia.org/wiki/File:CADAL06056478_三命通會·卷二.djvu",
+          "locator_status": "掃描檔存在；尚未逐葉核對與06066038是否為同一抄本、不同副本或不同影像批次。",
+          "rights_status": "Commons標示Public Domain Mark；仍須核實原始影像來源條款及網站使用政策。"
+        },
+        {
+          "witness_id": "WIT-SMTH-NLC-REPUBLIC-1926-QIN-SHENAN",
+          "institution": "中國國家圖書館（經Wikimedia Commons託管掃描）",
+          "witness_type": "digitized_republican_era_collated_print",
+          "edition_description": "民國十五年（1926）秦慎安校勘、文明書局發行本；十二卷，館藏著錄二冊；Commons PDF 455頁。此為民國校勘／印行本，不可當作明萬曆原刊或四庫抄本。",
+          "image_reference": "https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf",
+          "locator_status": "已核實掃描檔及出版著錄；既有專案連結#page=101尚未證實對應卷二〈論時刻〉，不得當作已定位頁碼。",
+          "rights_status": "Commons頁面有公有領域及掃描權利標記；需分別審核底本、校勘成果與平台條款。"
+        },
+        {
+          "witness_id": "WIT-SMTH-WIKISOURCE-SIKU-JUAN2",
+          "institution": "維基文庫（數位轉錄平台）",
+          "witness_type": "digital_transcription",
+          "edition_description": "頁面標示《三命通會》四庫本卷二；可讀到〈論四時節氣〉、〈論遁月時〉、〈論年月日時〉。",
+          "access_url": "https://zh.wikisource.org/zh-hant/三命通會/卷二",
+          "locator": "〈論四時節氣〉約行253–257；〈論遁月時〉約行266–276；〈論年月日時〉約行277–285。",
+          "limitation": "此頁目次與正文未見〈論日刻〉、〈論時刻〉兩節；不得用它單獨支持〈論時刻〉引文。"
+        }
+      ],
+      "review_findings": [
+        "國家圖書館古籍目錄核實《三命通會》作者為明萬民英，並著錄明萬曆六年（1578）刊本、十二卷十二冊；書目另記序跋者萬民英及萬曆六年戊寅季秋題記。這是目前找到的優先版本見證，但本次未檢視卷二原葉。",
+        "另核實國家圖書館所藏清雍正十三年（1735）長蘆蔣氏修補金陵李氏刊本，以及故宮所藏清乾隆間寫文淵閣四庫全書本。這些版本必須分開保存，不得以四庫本轉錄冒充明萬曆刊本。",
+        "四庫本卷二數位掃描至少找到兩個CADAL影像檔案編號（06066038、06056478）；兩者頁數不同，尚未比對是否同一底本或不同副本。",
+        "維基文庫四庫本卷二轉錄可定位〈論遁月時〉及〈論年月日時〉。〈論遁月時〉明言「遁月從年，遁時從日」，列五虎遁月干及五鼠遁時干歌訣；這可支持起月干與起時干規則的文本見證。",
+        "維基文庫〈論年月日時〉論四柱年月日時及時刻細分；但此段未明確給出現代民用鐘錶時間、時區或夏令時間換算規則。",
+        "維基文庫〈論四時節氣〉解釋節氣名稱與季節次序；本次所核段落不足以單獨證明專案採用的「立春瞬間換年、十二節瞬間換月」完整邊界演算法。",
+        "維基文庫卷二頁面目次及正文未見〈論日刻〉、〈論時刻〉。另有標示四庫原文／古刊本的獨立數位轉錄收錄〈論時刻〉，其文稱子時上半時在夜半前屬昨日、下半時在夜半後屬今日；但該文字尚未與明萬曆六年刊本或指定四庫本原葉影像逐字校勘。",
+        "〈論時刻〉的「上半時／下半時」與「百刻、初刻、正刻」處於古代時刻制度語境；不能不經版本與制度換算，就直接等同現代23:00–00:59、民用00:00換日或特定時區規則。",
+        "國家圖書館民國十五年（1926）秦慎安校勘本的掃描檔為獨立後出版本；既有專案引用其PDF第101頁的連結尚未核實章節頁碼，故已標示為未定位，不作原葉校勘證據。",
+        "權利方面：館藏影像可能有獨立授權條款；即使古籍原文屬公有領域，也不能由此推定館方數位影像、校勘成果或平台資料可任意批次再利用。"
+      ]
     },
     {
       "source_id": "SRC-MYK-NAMEYI-KAO-YEZISHI",
@@ -279,7 +381,7 @@
       ],
       "project_spec": "docs/day-boundary.md",
       "status": "implementation_candidate",
-      "note": "本規則是專案第一版產品決策；原典版本及引文仍待影像校勘，不宣稱為所有歷史流派共通規則。"
+      "note": "本規則是專案第一版產品決策，不宣稱為所有歷史流派共通規則。《三命通會》卷二〈論時刻〉的另一數位轉錄載子時上半時屬昨日、下半時屬今日，但該文本尚未與指定明刊本／四庫本原葉逐字校勘；古代百刻、初正刻制度亦不能未經論證直接換算為現代民用00:00分界。"
     },
     {
       "rule_id": "DAY-PILLAR-JDN-001",
@@ -324,7 +426,7 @@
       ],
       "project_spec": "docs/solar-term-engine-research.md",
       "status": "rule_extracted_candidate",
-      "note": "來源線索與工程候選已記錄，但尚不足以證明歷史子平流派普遍一致；必須補足原文影像定位、版本校勘及邊界測試後再決定是否進入正式規則包。"
+      "note": "《三命通會》卷二〈論遁月時〉支持遁月從年及五虎遁月干對應；〈論四時節氣〉說明節氣名稱與季節次序。但本次所核文本未明確給出「立春交節瞬間換年、十二節交節瞬間換月」的完整邊界演算法。該口徑仍是專案候選／產品規格假說，須另找直接規則文本、指定版本原葉及邊界測試，不得將本來源列作已證明此演算法。"
     }
   ],
   "integration_contract": {
