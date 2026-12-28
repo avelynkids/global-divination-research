@@ -1,0 +1,197 @@
+{
+  "fixture_version": "0.1.0",
+  "rule_id": "DAY-PILLAR-JDN-001",
+  "rule_version": "1.0.0",
+  "calendar": "proleptic_gregorian",
+  "supported_date_range": {
+    "start": "1801-01-01",
+    "end": "2149-12-31",
+    "basis": "existing project implementation policy; not the validity range of the USNO simplified formula"
+  },
+  "mapping": {
+    "formula": "r=(JDN-10) mod 60; r=0 means position 60",
+    "sequence_start": "甲子",
+    "sequence_end": "癸亥"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-CWA-ASTRONOMICAL-CALENDAR-2022",
+      "role": "direct_sexagenary_anchor",
+      "locator": "印刷頁6／PDF頁11",
+      "url": "https://www.cwa.gov.tw/Data/service/notice/download/Publish_20211102103527.pdf"
+    },
+    {
+      "source_id": "SRC-USNO-JD-FORMULA",
+      "role": "technical_conversion_reference",
+      "locator": "Introduction; Formula for Conversion; Sample Code for Conversion",
+      "url": "https://aa.usno.navy.mil/faq/JD_formula.html"
+    }
+  ],
+  "vectors": [
+    {
+      "case_id": "DP-JDN-000",
+      "date": "1801-01-01",
+      "expected_jdn": 2378862,
+      "expected_day": "乙未",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; range lower bound"
+    },
+    {
+      "case_id": "DP-JDN-010",
+      "date": "1900-02-28",
+      "expected_jdn": 2415079,
+      "expected_day": "壬申",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; non-leap century"
+    },
+    {
+      "case_id": "DP-JDN-011",
+      "date": "1900-03-01",
+      "expected_jdn": 2415080,
+      "expected_day": "癸酉",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; day after non-leap century February"
+    },
+    {
+      "case_id": "DP-JDN-020",
+      "date": "2000-02-28",
+      "expected_jdn": 2451603,
+      "expected_day": "丙辰",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; leap century"
+    },
+    {
+      "case_id": "DP-JDN-021",
+      "date": "2000-02-29",
+      "expected_jdn": 2451604,
+      "expected_day": "丁巳",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; leap day"
+    },
+    {
+      "case_id": "DP-JDN-022",
+      "date": "2000-03-01",
+      "expected_jdn": 2451605,
+      "expected_day": "戊午",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; day after leap day"
+    },
+    {
+      "case_id": "DP-JDN-001",
+      "date": "2022-10-09",
+      "expected_jdn": 2459862,
+      "expected_day": "乙未",
+      "expected_basis": "derived_adjacent_day_cycle; not a separate CWA anchor"
+    },
+    {
+      "case_id": "DP-JDN-002",
+      "date": "2022-10-10",
+      "expected_jdn": 2459863,
+      "expected_day": "丙申",
+      "expected_basis": "direct_CWA_anchor"
+    },
+    {
+      "case_id": "DP-JDN-003",
+      "date": "2022-10-11",
+      "expected_jdn": 2459864,
+      "expected_day": "丁酉",
+      "expected_basis": "derived_adjacent_day_cycle; not a separate CWA anchor"
+    },
+    {
+      "case_id": "DP-JDN-030",
+      "date": "2024-02-28",
+      "expected_jdn": 2460369,
+      "expected_day": "壬戌",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; leap year"
+    },
+    {
+      "case_id": "DP-JDN-031",
+      "date": "2024-02-29",
+      "expected_jdn": 2460370,
+      "expected_day": "癸亥",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; leap day"
+    },
+    {
+      "case_id": "DP-JDN-032",
+      "date": "2024-03-01",
+      "expected_jdn": 2460371,
+      "expected_day": "甲子",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; cycle rollover"
+    },
+    {
+      "case_id": "DP-JDN-040",
+      "date": "2100-01-01",
+      "expected_jdn": 2488070,
+      "expected_day": "癸卯",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; post-2099 project range"
+    },
+    {
+      "case_id": "DP-JDN-099",
+      "date": "2149-12-31",
+      "expected_jdn": 2506331,
+      "expected_day": "甲子",
+      "expected_basis": "independent_proleptic_gregorian_ordinal_oracle; range upper bound"
+    }
+  ],
+  "cycle_check": {
+    "start_date": "2022-10-10",
+    "expected_days": [
+      "丙申",
+      "丁酉",
+      "戊戌",
+      "己亥",
+      "庚子",
+      "辛丑",
+      "壬寅",
+      "癸卯",
+      "甲辰",
+      "乙巳",
+      "丙午",
+      "丁未",
+      "戊申",
+      "己酉",
+      "庚戌",
+      "辛亥",
+      "壬子",
+      "癸丑",
+      "甲寅",
+      "乙卯",
+      "丙辰",
+      "丁巳",
+      "戊午",
+      "己未",
+      "庚申",
+      "辛酉",
+      "壬戌",
+      "癸亥",
+      "甲子",
+      "乙丑",
+      "丙寅",
+      "丁卯",
+      "戊辰",
+      "己巳",
+      "庚午",
+      "辛未",
+      "壬申",
+      "癸酉",
+      "甲戌",
+      "乙亥",
+      "丙子",
+      "丁丑",
+      "戊寅",
+      "己卯",
+      "庚辰",
+      "辛巳",
+      "壬午",
+      "癸未",
+      "甲申",
+      "乙酉",
+      "丙戌",
+      "丁亥",
+      "戊子",
+      "己丑",
+      "庚寅",
+      "辛卯",
+      "壬辰",
+      "癸巳",
+      "甲午",
+      "乙未"
+    ],
+    "basis": "CWA direct anchor plus fixed 60-day cycle rule; one complete cycle is tested as a static expected sequence"
+  },
+  "oracle_note": "The independent JDN cross-check in the test suite uses Python's Gregorian date ordinal plus the documented constant 1721425 (proleptic Gregorian 0001-01-01 maps to JDN 1721426). This is an independent implementation path from engine/sexagenary_day.py's arithmetic formula, not an additional historical calendar witness. The CWA anchor remains the direct source for the sexagenary offset."
+}
