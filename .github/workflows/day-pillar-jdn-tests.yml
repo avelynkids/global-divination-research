@@ -1,0 +1,29 @@
+name: DAY-PILLAR-JDN deterministic tests
+
+on:
+  push:
+    branches:
+      - test/day-pillar-jdn-v0.1
+
+permissions:
+  contents: read
+
+jobs:
+  day-pillar-jdn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run complete unit test suite
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee day-pillar-jdn-test.log
+      - name: Preserve test execution log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-pillar-jdn-test-log
+          path: day-pillar-jdn-test.log
+          if-no-files-found: warn
