@@ -346,23 +346,99 @@
     {
       "source_id": "SRC-MYK-NAMEYI-KAO-YEZISHI",
       "title": "名義考",
-      "creator": "周祈",
+      "creator": "明・周祈撰",
       "source_type": "classical_text",
-      "edition_witness": "尚未指定可核對版本",
+      "edition_witness": "至少分開保存四庫全書本卷二數位轉錄、識典古籍所載《名義考》卷二數位文本，以及明萬曆黃中色刊本的館藏書目見證。現有書目線索對黃中色刊本年代有萬曆十二年（1584）與萬曆十七年（1589）兩種著錄；未檢視兩版原葉及牌記前，不合併為同一印次，也不裁定哪一著錄正確。四庫本提要記有萬曆癸未（1603）袁昌祚重刻序、萬曆甲申（1604）劉如寵序。",
       "locator": {
-        "section": "夜子時"
+        "juan": "卷二",
+        "section": "天部・夜子時",
+        "adjacent_section": "天部・歲本；天部・百刻",
+        "wikisource_locator": "四庫全書本卷二正文行約174–177（頁面顯示卷二；〈夜子時〉約行175）",
+        "text_witness_locator": "識典古籍《名義考》卷二〈夜子時〉獨立文本頁；全文可定位。",
+        "original_leaf_locator_status": "尚未定位1584／1589黃中色刊本及文淵閣四庫本中〈歲本〉、〈夜子時〉、〈百刻〉三條的原葉影像頁碼。"
       },
-      "access_url": null,
+      "access_url": "https://zh.wikisource.org/zh-hant/名義考_(四庫全書本)/卷02",
       "supports": [
-        "專案日界研究紀錄所引述的另一種子時日柱歸屬記載線索"
+        "四庫本卷二〈夜子時〉明載：本日夜子初初刻、初一、初二、初三、初四刻尚屬本日；正初以後四刻則為來日。此為古代時刻刻度語境中的日界分段文本。",
+        "同條舉三月夜子時遇立夏、立秋、立冬，以及十二月夜子時遇立春的例子，指出月將或太歲已改，而日仍屬本日；可見作者將年／月節令界線與日界分開討論。",
+        "同條末句提及子時出生者不論夜與否皆以來日之日為日，並以「似有遺論也」作評語；此句至少顯示作者對不分夜子、概以來日定日的處理有所保留或批評，具體語法指涉仍應對讀原葉及校勘本。",
+        "前一條〈歲本〉討論胡汝嘉「今夜子時即是來日」之說，並以歲首、月建及子位的關係提出反駁；需與〈夜子時〉合讀，不宜只摘取單句。",
+        "緊接的〈百刻〉說明每日百刻、十二時、每時初正刻的分配；可作理解〈夜子時〉所用刻制的上下文，不能未經換算直接套用現代鐘錶分鐘。",
+        "四庫本提要載《名義考》十二卷，明周祈撰；提要記有萬曆癸未袁昌祚重刻序及萬曆甲申劉如寵序。"
       ],
       "does_not_establish": [
-        "精確原文、版本差異及完整操作規則（尚待原本核對）"
+        "「初初至初四刻／正初以後四刻」可直接等同現代民用時間23:00–23:59與00:00–00:59",
+        "所有子平八字流派一致採用此一夜子時日界",
+        "作者已提供適用於現代時區、夏令時間、真太陽時或地方平太陽時的完整換算方法",
+        "末句「其子時生人……似有遺論也」的唯一確定句法解釋，尚待不同版本原葉與校勘本對讀",
+        "萬曆十二年（1584）與萬曆十七年（1589）黃中色刊本書目著錄究竟是不同印次、不同版本或目錄誤差",
+        "子初／正初日界的科學預測效力"
       ],
       "project_witness": "docs/day-boundary.md",
-      "metadata_status": "partial",
-      "text_collation_status": "source_witness_pending_collation",
-      "rights_review_status": "pending"
+      "metadata_status": "partial_review_completed",
+      "text_collation_status": "siku_transcription_and_separate_digital_text_located_original_print_leaf_collation_pending",
+      "rights_review_status": "pending",
+      "evidence_level": "B",
+      "review_status": "partial_review_completed",
+      "reviewed_on": "2026-12-28",
+      "additional_witnesses": [
+        {
+          "witness_id": "WIT-MYK-SIKU-WIKISOURCE-JUAN2",
+          "institution": "維基文庫（數位轉錄平台）",
+          "witness_type": "digital_transcription",
+          "edition_description": "《欽定四庫全書》本《名義考》卷二；頁首明示四庫全書本、明周祈撰。",
+          "access_url": "https://zh.wikisource.org/zh-hant/名義考_(四庫全書本)/卷02",
+          "locator": "〈歲本〉約行173；〈夜子時〉約行175；〈百刻〉約行177。",
+          "limitation": "數位轉錄尚未與文淵閣四庫本原葉影像逐字校勘。"
+        },
+        {
+          "witness_id": "WIT-MYK-SHIDIAN-MINGTEXT-JUAN2",
+          "institution": "識典古籍",
+          "witness_type": "digital_text_witness",
+          "edition_description": "網站另列《名義考》明周祈撰之卷二文本，章節〈夜子時〉文字與四庫本轉錄高度相合；頁面未在本次可見資料中提供足以唯一鎖定實體底本的完整版本說明。",
+          "access_url": "https://www.shidianguji.com/zh/book/SK1820/chapter/1m11wv3s70bae",
+          "locator": "卷二〈夜子時〉全文。",
+          "limitation": "在取得該平台底本版本與影像說明前，只作另一數位文本見證，不宣稱獨立古刊本影像校勘。"
+        },
+        {
+          "witness_id": "WIT-MYK-MING-WANLI12-HUANGZHONGSE",
+          "institution": "國家圖書館（書目線索經古籍目錄彙整頁轉載）",
+          "witness_type": "catalogued_print_edition",
+          "edition_description": "明萬曆十二年（1584）黃中色刻本；著錄十二卷，冊數有四冊與六冊兩種館藏描述。",
+          "catalogue_reference": "https://www.guoxuedashi.com/shumu/gj-762490ro.html",
+          "additional_catalogue_reference": "https://www.guoxuedashi.com/shumu/203209b.html",
+          "limitation": "本次取得的是書目彙整線索，尚未直接核對國家圖書館原始館藏記錄及卷二影像。冊數差異先保留。"
+        },
+        {
+          "witness_id": "WIT-MYK-MING-WANLI17-HUANGZHONGSE",
+          "institution": "《中國古籍善本書目》及多館藏書目線索",
+          "witness_type": "catalogued_print_edition",
+          "edition_description": "明萬曆十七年（1589）黃中色刻本；書目線索列北京大學圖書館等收藏。",
+          "catalogue_reference": "https://www.guoxuedashi.com/shumu/1727265dj.html",
+          "independent_catalogue_scan": "https://upload.wikimedia.org/wikipedia/commons/4/4d/SSID-13990658_%E4%B8%AD%E5%9C%8B%E5%8F%A4%E7%B1%8D%E5%96%84%E6%9C%AC%E6%9B%B8%E7%9B%AE_%E5%AD%90%E9%83%A8_4.pdf#page=132",
+          "limitation": "善本書目掃描可支持有此版本著錄，但尚未取得該刊本〈夜子時〉原葉影像；與1584年著錄的版本關係未解。"
+        },
+        {
+          "witness_id": "WIT-MYK-SIKU-CATALOGUE-PREFACES",
+          "institution": "《欽定四庫全書總目》提要／維基文庫四庫本數位文本",
+          "witness_type": "catalogue_preface_text",
+          "edition_description": "四庫本提要記《名義考》十二卷、明周祈撰；並記萬曆癸未袁昌祚重刻序及萬曆甲申劉如寵序。",
+          "access_url": "https://zh.wikisource.org/wiki/名義考_(四庫全書本)",
+          "limitation": "提要及序跋年代不等於本次已核實明刊本印次；須分開保存。"
+        }
+      ],
+      "review_findings": [
+        "四庫全書本卷二〈夜子時〉全文已定位，正文說本日夜子初初刻、初一、初二、初三、初四刻尚屬本日，正初以後四刻則為來日。這是明確的分段描述，但使用古代刻制。",
+        "〈夜子時〉舉立夏、立秋、立冬、立春交節落在夜子時的例子，說明月將或太歲可以先改，而日仍屬本日；因此作者把年／月節令界線與日界分開討論。",
+        "同條末句「其子時生人，不復論夜與否，皆以來日之日為日，似有遺論也」不是可以忽略的附帶語。它對不分夜與否、一律以來日定日的做法提出保留或批評；但確切指涉及語氣仍須不同版本原葉和校勘本對讀。",
+        "前一條〈歲本〉先討論胡汝嘉「今夜子時即是來日」之說，並以歲首、月建及子位關係反駁；若只抽出〈夜子時〉一段，會漏掉作者對日、月、年三種界線分別處理的論證脈絡。",
+        "緊接的〈百刻〉條說明每日百刻、十二時及每時初正刻的分配。這證明〈夜子時〉的初／正刻用語須放回古代刻漏制度理解，不可直接換成現代分鐘數。",
+        "識典古籍另提供〈夜子時〉全文，文字與四庫本轉錄相合；但本次可見頁面未充分說明其實體底本版本，故只登記為另一數位文本見證，不宣稱已取得獨立版本原葉。",
+        "找到明萬曆黃中色刊本的兩種書目年代線索：萬曆十二年（1584）與萬曆十七年（1589）。《中國古籍善本書目》掃描可支持1589年刊本著錄；另一書目彙整頁列國家圖書館1584年刊本，冊數亦有四冊、六冊差異。現階段不將兩者合併或裁定其版本關係。",
+        "四庫本提要記萬曆癸未（1603）袁昌祚重刻序、萬曆甲申（1604）劉如寵序。序跋日期、刊本年代及四庫抄本年代是不同書目欄位，不可混用。",
+        "目前沒有完成明刊本、四庫本原葉的影像逐字校勘，也沒有證據把古代初／正刻換算成現代23:00、00:00或時區規則。",
+        "權利審查仍待辦；古籍原文、館藏掃描、平台轉錄與校勘成果須分別確認再利用條款。"
+      ]
     }
   ],
   "rules": [
@@ -381,7 +457,7 @@
       ],
       "project_spec": "docs/day-boundary.md",
       "status": "implementation_candidate",
-      "note": "本規則是專案第一版產品決策，不宣稱為所有歷史流派共通規則。《三命通會》卷二〈論時刻〉的另一數位轉錄載子時上半時屬昨日、下半時屬今日，但該文本尚未與指定明刊本／四庫本原葉逐字校勘；古代百刻、初正刻制度亦不能未經論證直接換算為現代民用00:00分界。"
+      "note": "本規則仍是專案第一版產品決策，不宣稱為所有歷史流派共通規則。《名義考》四庫本卷二〈夜子時〉明載夜子初初刻至初四刻屬本日、正初以後四刻屬來日；同條並對子時出生不分夜與否一律以來日作日提出「似有遺論也」的批評或保留。此處使用古代初／正刻制，不能直接換算為現代民用00:00分界；尚待明刊本原葉校勘及古代刻制研究。"
     },
     {
       "rule_id": "DAY-PILLAR-JDN-001",
