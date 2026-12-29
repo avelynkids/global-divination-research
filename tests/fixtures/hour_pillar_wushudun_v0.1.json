@@ -1,0 +1,795 @@
+{
+  "fixture_version": "0.1.0",
+  "rule_id": "HOUR-PILLAR-WUSHUDUN-001",
+  "rule_version": "1.0.0-candidate",
+  "status": "implementation_candidate",
+  "scope": "Five Rat Dun hour-stem assignment only; day-stem selection and local-time/day-boundary resolution are separate upstream responsibilities.",
+  "source_basis": [
+    {
+      "source_id": "SRC-YDHQ-SIKU-JUAN1-WUSHUDUN",
+      "work": "《御定星曆考原》卷一",
+      "witness": "四庫全書本數位轉錄",
+      "transcription_note": "轉錄存在「甲巳」字樣；不可未經原葉影像校勘逕改為「甲己」。"
+    },
+    {
+      "source_id": "SRC-QD-XJBF-JUAN1-WUSHUDUN",
+      "work": "《欽定協紀辨方書》卷一",
+      "witness": "四庫全書本數位轉錄",
+      "transcription_note": "正文列「甲己日起甲子時」等五組；同節引《考原》處仍見「從甲至巳」字樣。此處引文關係不構成獨立起源證據。"
+    }
+  ],
+  "five_rat_start_stems": [
+    {
+      "day_stems": [
+        "甲",
+        "己"
+      ],
+      "zi_hour_stem": "甲"
+    },
+    {
+      "day_stems": [
+        "乙",
+        "庚"
+      ],
+      "zi_hour_stem": "丙"
+    },
+    {
+      "day_stems": [
+        "丙",
+        "辛"
+      ],
+      "zi_hour_stem": "戊"
+    },
+    {
+      "day_stems": [
+        "丁",
+        "壬"
+      ],
+      "zi_hour_stem": "庚"
+    },
+    {
+      "day_stems": [
+        "戊",
+        "癸"
+      ],
+      "zi_hour_stem": "壬"
+    }
+  ],
+  "hour_branch_order": [
+    "子",
+    "丑",
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥"
+  ],
+  "vectors": [
+    {
+      "case_id": "HP-WSD-甲-01",
+      "day_stem": "甲",
+      "hour_branch": "子",
+      "expected_hour_pillar": "甲子"
+    },
+    {
+      "case_id": "HP-WSD-甲-02",
+      "day_stem": "甲",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "乙丑"
+    },
+    {
+      "case_id": "HP-WSD-甲-03",
+      "day_stem": "甲",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "丙寅"
+    },
+    {
+      "case_id": "HP-WSD-甲-04",
+      "day_stem": "甲",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "丁卯"
+    },
+    {
+      "case_id": "HP-WSD-甲-05",
+      "day_stem": "甲",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "戊辰"
+    },
+    {
+      "case_id": "HP-WSD-甲-06",
+      "day_stem": "甲",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "己巳"
+    },
+    {
+      "case_id": "HP-WSD-甲-07",
+      "day_stem": "甲",
+      "hour_branch": "午",
+      "expected_hour_pillar": "庚午"
+    },
+    {
+      "case_id": "HP-WSD-甲-08",
+      "day_stem": "甲",
+      "hour_branch": "未",
+      "expected_hour_pillar": "辛未"
+    },
+    {
+      "case_id": "HP-WSD-甲-09",
+      "day_stem": "甲",
+      "hour_branch": "申",
+      "expected_hour_pillar": "壬申"
+    },
+    {
+      "case_id": "HP-WSD-甲-10",
+      "day_stem": "甲",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "癸酉"
+    },
+    {
+      "case_id": "HP-WSD-甲-11",
+      "day_stem": "甲",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "甲戌"
+    },
+    {
+      "case_id": "HP-WSD-甲-12",
+      "day_stem": "甲",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "乙亥"
+    },
+    {
+      "case_id": "HP-WSD-乙-01",
+      "day_stem": "乙",
+      "hour_branch": "子",
+      "expected_hour_pillar": "丙子"
+    },
+    {
+      "case_id": "HP-WSD-乙-02",
+      "day_stem": "乙",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "丁丑"
+    },
+    {
+      "case_id": "HP-WSD-乙-03",
+      "day_stem": "乙",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "戊寅"
+    },
+    {
+      "case_id": "HP-WSD-乙-04",
+      "day_stem": "乙",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "己卯"
+    },
+    {
+      "case_id": "HP-WSD-乙-05",
+      "day_stem": "乙",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "庚辰"
+    },
+    {
+      "case_id": "HP-WSD-乙-06",
+      "day_stem": "乙",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "辛巳"
+    },
+    {
+      "case_id": "HP-WSD-乙-07",
+      "day_stem": "乙",
+      "hour_branch": "午",
+      "expected_hour_pillar": "壬午"
+    },
+    {
+      "case_id": "HP-WSD-乙-08",
+      "day_stem": "乙",
+      "hour_branch": "未",
+      "expected_hour_pillar": "癸未"
+    },
+    {
+      "case_id": "HP-WSD-乙-09",
+      "day_stem": "乙",
+      "hour_branch": "申",
+      "expected_hour_pillar": "甲申"
+    },
+    {
+      "case_id": "HP-WSD-乙-10",
+      "day_stem": "乙",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "乙酉"
+    },
+    {
+      "case_id": "HP-WSD-乙-11",
+      "day_stem": "乙",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "丙戌"
+    },
+    {
+      "case_id": "HP-WSD-乙-12",
+      "day_stem": "乙",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "丁亥"
+    },
+    {
+      "case_id": "HP-WSD-丙-01",
+      "day_stem": "丙",
+      "hour_branch": "子",
+      "expected_hour_pillar": "戊子"
+    },
+    {
+      "case_id": "HP-WSD-丙-02",
+      "day_stem": "丙",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "己丑"
+    },
+    {
+      "case_id": "HP-WSD-丙-03",
+      "day_stem": "丙",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "庚寅"
+    },
+    {
+      "case_id": "HP-WSD-丙-04",
+      "day_stem": "丙",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "辛卯"
+    },
+    {
+      "case_id": "HP-WSD-丙-05",
+      "day_stem": "丙",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "壬辰"
+    },
+    {
+      "case_id": "HP-WSD-丙-06",
+      "day_stem": "丙",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "癸巳"
+    },
+    {
+      "case_id": "HP-WSD-丙-07",
+      "day_stem": "丙",
+      "hour_branch": "午",
+      "expected_hour_pillar": "甲午"
+    },
+    {
+      "case_id": "HP-WSD-丙-08",
+      "day_stem": "丙",
+      "hour_branch": "未",
+      "expected_hour_pillar": "乙未"
+    },
+    {
+      "case_id": "HP-WSD-丙-09",
+      "day_stem": "丙",
+      "hour_branch": "申",
+      "expected_hour_pillar": "丙申"
+    },
+    {
+      "case_id": "HP-WSD-丙-10",
+      "day_stem": "丙",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "丁酉"
+    },
+    {
+      "case_id": "HP-WSD-丙-11",
+      "day_stem": "丙",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "戊戌"
+    },
+    {
+      "case_id": "HP-WSD-丙-12",
+      "day_stem": "丙",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "己亥"
+    },
+    {
+      "case_id": "HP-WSD-丁-01",
+      "day_stem": "丁",
+      "hour_branch": "子",
+      "expected_hour_pillar": "庚子"
+    },
+    {
+      "case_id": "HP-WSD-丁-02",
+      "day_stem": "丁",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "辛丑"
+    },
+    {
+      "case_id": "HP-WSD-丁-03",
+      "day_stem": "丁",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "壬寅"
+    },
+    {
+      "case_id": "HP-WSD-丁-04",
+      "day_stem": "丁",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "癸卯"
+    },
+    {
+      "case_id": "HP-WSD-丁-05",
+      "day_stem": "丁",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "甲辰"
+    },
+    {
+      "case_id": "HP-WSD-丁-06",
+      "day_stem": "丁",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "乙巳"
+    },
+    {
+      "case_id": "HP-WSD-丁-07",
+      "day_stem": "丁",
+      "hour_branch": "午",
+      "expected_hour_pillar": "丙午"
+    },
+    {
+      "case_id": "HP-WSD-丁-08",
+      "day_stem": "丁",
+      "hour_branch": "未",
+      "expected_hour_pillar": "丁未"
+    },
+    {
+      "case_id": "HP-WSD-丁-09",
+      "day_stem": "丁",
+      "hour_branch": "申",
+      "expected_hour_pillar": "戊申"
+    },
+    {
+      "case_id": "HP-WSD-丁-10",
+      "day_stem": "丁",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "己酉"
+    },
+    {
+      "case_id": "HP-WSD-丁-11",
+      "day_stem": "丁",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "庚戌"
+    },
+    {
+      "case_id": "HP-WSD-丁-12",
+      "day_stem": "丁",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "辛亥"
+    },
+    {
+      "case_id": "HP-WSD-戊-01",
+      "day_stem": "戊",
+      "hour_branch": "子",
+      "expected_hour_pillar": "壬子"
+    },
+    {
+      "case_id": "HP-WSD-戊-02",
+      "day_stem": "戊",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "癸丑"
+    },
+    {
+      "case_id": "HP-WSD-戊-03",
+      "day_stem": "戊",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "甲寅"
+    },
+    {
+      "case_id": "HP-WSD-戊-04",
+      "day_stem": "戊",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "乙卯"
+    },
+    {
+      "case_id": "HP-WSD-戊-05",
+      "day_stem": "戊",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "丙辰"
+    },
+    {
+      "case_id": "HP-WSD-戊-06",
+      "day_stem": "戊",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "丁巳"
+    },
+    {
+      "case_id": "HP-WSD-戊-07",
+      "day_stem": "戊",
+      "hour_branch": "午",
+      "expected_hour_pillar": "戊午"
+    },
+    {
+      "case_id": "HP-WSD-戊-08",
+      "day_stem": "戊",
+      "hour_branch": "未",
+      "expected_hour_pillar": "己未"
+    },
+    {
+      "case_id": "HP-WSD-戊-09",
+      "day_stem": "戊",
+      "hour_branch": "申",
+      "expected_hour_pillar": "庚申"
+    },
+    {
+      "case_id": "HP-WSD-戊-10",
+      "day_stem": "戊",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "辛酉"
+    },
+    {
+      "case_id": "HP-WSD-戊-11",
+      "day_stem": "戊",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "壬戌"
+    },
+    {
+      "case_id": "HP-WSD-戊-12",
+      "day_stem": "戊",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "癸亥"
+    },
+    {
+      "case_id": "HP-WSD-己-01",
+      "day_stem": "己",
+      "hour_branch": "子",
+      "expected_hour_pillar": "甲子"
+    },
+    {
+      "case_id": "HP-WSD-己-02",
+      "day_stem": "己",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "乙丑"
+    },
+    {
+      "case_id": "HP-WSD-己-03",
+      "day_stem": "己",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "丙寅"
+    },
+    {
+      "case_id": "HP-WSD-己-04",
+      "day_stem": "己",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "丁卯"
+    },
+    {
+      "case_id": "HP-WSD-己-05",
+      "day_stem": "己",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "戊辰"
+    },
+    {
+      "case_id": "HP-WSD-己-06",
+      "day_stem": "己",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "己巳"
+    },
+    {
+      "case_id": "HP-WSD-己-07",
+      "day_stem": "己",
+      "hour_branch": "午",
+      "expected_hour_pillar": "庚午"
+    },
+    {
+      "case_id": "HP-WSD-己-08",
+      "day_stem": "己",
+      "hour_branch": "未",
+      "expected_hour_pillar": "辛未"
+    },
+    {
+      "case_id": "HP-WSD-己-09",
+      "day_stem": "己",
+      "hour_branch": "申",
+      "expected_hour_pillar": "壬申"
+    },
+    {
+      "case_id": "HP-WSD-己-10",
+      "day_stem": "己",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "癸酉"
+    },
+    {
+      "case_id": "HP-WSD-己-11",
+      "day_stem": "己",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "甲戌"
+    },
+    {
+      "case_id": "HP-WSD-己-12",
+      "day_stem": "己",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "乙亥"
+    },
+    {
+      "case_id": "HP-WSD-庚-01",
+      "day_stem": "庚",
+      "hour_branch": "子",
+      "expected_hour_pillar": "丙子"
+    },
+    {
+      "case_id": "HP-WSD-庚-02",
+      "day_stem": "庚",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "丁丑"
+    },
+    {
+      "case_id": "HP-WSD-庚-03",
+      "day_stem": "庚",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "戊寅"
+    },
+    {
+      "case_id": "HP-WSD-庚-04",
+      "day_stem": "庚",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "己卯"
+    },
+    {
+      "case_id": "HP-WSD-庚-05",
+      "day_stem": "庚",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "庚辰"
+    },
+    {
+      "case_id": "HP-WSD-庚-06",
+      "day_stem": "庚",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "辛巳"
+    },
+    {
+      "case_id": "HP-WSD-庚-07",
+      "day_stem": "庚",
+      "hour_branch": "午",
+      "expected_hour_pillar": "壬午"
+    },
+    {
+      "case_id": "HP-WSD-庚-08",
+      "day_stem": "庚",
+      "hour_branch": "未",
+      "expected_hour_pillar": "癸未"
+    },
+    {
+      "case_id": "HP-WSD-庚-09",
+      "day_stem": "庚",
+      "hour_branch": "申",
+      "expected_hour_pillar": "甲申"
+    },
+    {
+      "case_id": "HP-WSD-庚-10",
+      "day_stem": "庚",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "乙酉"
+    },
+    {
+      "case_id": "HP-WSD-庚-11",
+      "day_stem": "庚",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "丙戌"
+    },
+    {
+      "case_id": "HP-WSD-庚-12",
+      "day_stem": "庚",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "丁亥"
+    },
+    {
+      "case_id": "HP-WSD-辛-01",
+      "day_stem": "辛",
+      "hour_branch": "子",
+      "expected_hour_pillar": "戊子"
+    },
+    {
+      "case_id": "HP-WSD-辛-02",
+      "day_stem": "辛",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "己丑"
+    },
+    {
+      "case_id": "HP-WSD-辛-03",
+      "day_stem": "辛",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "庚寅"
+    },
+    {
+      "case_id": "HP-WSD-辛-04",
+      "day_stem": "辛",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "辛卯"
+    },
+    {
+      "case_id": "HP-WSD-辛-05",
+      "day_stem": "辛",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "壬辰"
+    },
+    {
+      "case_id": "HP-WSD-辛-06",
+      "day_stem": "辛",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "癸巳"
+    },
+    {
+      "case_id": "HP-WSD-辛-07",
+      "day_stem": "辛",
+      "hour_branch": "午",
+      "expected_hour_pillar": "甲午"
+    },
+    {
+      "case_id": "HP-WSD-辛-08",
+      "day_stem": "辛",
+      "hour_branch": "未",
+      "expected_hour_pillar": "乙未"
+    },
+    {
+      "case_id": "HP-WSD-辛-09",
+      "day_stem": "辛",
+      "hour_branch": "申",
+      "expected_hour_pillar": "丙申"
+    },
+    {
+      "case_id": "HP-WSD-辛-10",
+      "day_stem": "辛",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "丁酉"
+    },
+    {
+      "case_id": "HP-WSD-辛-11",
+      "day_stem": "辛",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "戊戌"
+    },
+    {
+      "case_id": "HP-WSD-辛-12",
+      "day_stem": "辛",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "己亥"
+    },
+    {
+      "case_id": "HP-WSD-壬-01",
+      "day_stem": "壬",
+      "hour_branch": "子",
+      "expected_hour_pillar": "庚子"
+    },
+    {
+      "case_id": "HP-WSD-壬-02",
+      "day_stem": "壬",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "辛丑"
+    },
+    {
+      "case_id": "HP-WSD-壬-03",
+      "day_stem": "壬",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "壬寅"
+    },
+    {
+      "case_id": "HP-WSD-壬-04",
+      "day_stem": "壬",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "癸卯"
+    },
+    {
+      "case_id": "HP-WSD-壬-05",
+      "day_stem": "壬",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "甲辰"
+    },
+    {
+      "case_id": "HP-WSD-壬-06",
+      "day_stem": "壬",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "乙巳"
+    },
+    {
+      "case_id": "HP-WSD-壬-07",
+      "day_stem": "壬",
+      "hour_branch": "午",
+      "expected_hour_pillar": "丙午"
+    },
+    {
+      "case_id": "HP-WSD-壬-08",
+      "day_stem": "壬",
+      "hour_branch": "未",
+      "expected_hour_pillar": "丁未"
+    },
+    {
+      "case_id": "HP-WSD-壬-09",
+      "day_stem": "壬",
+      "hour_branch": "申",
+      "expected_hour_pillar": "戊申"
+    },
+    {
+      "case_id": "HP-WSD-壬-10",
+      "day_stem": "壬",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "己酉"
+    },
+    {
+      "case_id": "HP-WSD-壬-11",
+      "day_stem": "壬",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "庚戌"
+    },
+    {
+      "case_id": "HP-WSD-壬-12",
+      "day_stem": "壬",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "辛亥"
+    },
+    {
+      "case_id": "HP-WSD-癸-01",
+      "day_stem": "癸",
+      "hour_branch": "子",
+      "expected_hour_pillar": "壬子"
+    },
+    {
+      "case_id": "HP-WSD-癸-02",
+      "day_stem": "癸",
+      "hour_branch": "丑",
+      "expected_hour_pillar": "癸丑"
+    },
+    {
+      "case_id": "HP-WSD-癸-03",
+      "day_stem": "癸",
+      "hour_branch": "寅",
+      "expected_hour_pillar": "甲寅"
+    },
+    {
+      "case_id": "HP-WSD-癸-04",
+      "day_stem": "癸",
+      "hour_branch": "卯",
+      "expected_hour_pillar": "乙卯"
+    },
+    {
+      "case_id": "HP-WSD-癸-05",
+      "day_stem": "癸",
+      "hour_branch": "辰",
+      "expected_hour_pillar": "丙辰"
+    },
+    {
+      "case_id": "HP-WSD-癸-06",
+      "day_stem": "癸",
+      "hour_branch": "巳",
+      "expected_hour_pillar": "丁巳"
+    },
+    {
+      "case_id": "HP-WSD-癸-07",
+      "day_stem": "癸",
+      "hour_branch": "午",
+      "expected_hour_pillar": "戊午"
+    },
+    {
+      "case_id": "HP-WSD-癸-08",
+      "day_stem": "癸",
+      "hour_branch": "未",
+      "expected_hour_pillar": "己未"
+    },
+    {
+      "case_id": "HP-WSD-癸-09",
+      "day_stem": "癸",
+      "hour_branch": "申",
+      "expected_hour_pillar": "庚申"
+    },
+    {
+      "case_id": "HP-WSD-癸-10",
+      "day_stem": "癸",
+      "hour_branch": "酉",
+      "expected_hour_pillar": "辛酉"
+    },
+    {
+      "case_id": "HP-WSD-癸-11",
+      "day_stem": "癸",
+      "hour_branch": "戌",
+      "expected_hour_pillar": "壬戌"
+    },
+    {
+      "case_id": "HP-WSD-癸-12",
+      "day_stem": "癸",
+      "hour_branch": "亥",
+      "expected_hour_pillar": "癸亥"
+    }
+  ],
+  "oracle_note": "Expected values are frozen test vectors derived from the explicit five-group starting-stem table and ten-stem progression across the twelve branches. They are not generated by calling the engine under test. Passing these tests verifies implementation consistency with this candidate rule, not the disputed source transcription or historical universality."
+}
