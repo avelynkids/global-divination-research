@@ -1,0 +1,37 @@
+name: DAY-BOUNDARY-ZI-ZHENG deterministic tests
+
+on:
+  push:
+    branches:
+      - test/day-boundary-zi-zheng-v0.1
+
+permissions:
+  contents: read
+
+jobs:
+  day-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Record timezone database version
+        run: |
+          python - <<'PY' | tee day-boundary-environment.log
+          from engine.birth_time import timezone_database_version
+          print("tzdb_version=" + timezone_database_version())
+          PY
+      - name: Run complete unit test suite
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee day-boundary-test.log
+      - name: Preserve execution logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-boundary-test-logs
+          path: |
+            day-boundary-test.log
+            day-boundary-environment.log
+          if-no-files-found: warn
