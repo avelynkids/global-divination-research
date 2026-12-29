@@ -31,14 +31,32 @@
 3. 《協紀辨方書》此處明確引述《考原》，不能視為兩個互不相關的起源證據。
 4. 本測試只證明程式符合已明確列出的候選表，不證明該候選表為所有時代、地域或流派的唯一傳統規則。
 
-## 5. 執行結果
+## 5. CI 執行結果
 
-- 狀態：待 CI 實際執行。
-- CI workflow：`.github/workflows/hour-pillar-tests.yml`
-- 不得在未取得實際執行日誌前標示 PASS。
-- 本次不修改 `engine/hour_pillar.py` 或其他引擎程式，不更新規則正式驗收狀態。
+- Workflow：`HOUR-PILLAR-WUSHUDUN deterministic candidate tests`
+- Run ID：`52434483012`
+- Job ID：`162201985309`
+- 分支：`test/hour-pillar-wushudun-v0.1`
+- 執行結果：**成功**
+- 測試總數：62
+- 執行時間：0.030 秒
+- 結果：62 tests，0 failures，0 errors，0 skipped/blocked。
+- 日誌 Artifact ID：`18108690985`
+- Artifact SHA-256：`f8880000013c8e7e278d658dbf8fb5ac5a27665dae2b99d9f441d9e23db2e830`
+- Run：https://github.com/avelynkids/global-divination-research/actions/runs/52434483012
+- Artifact：https://github.com/avelynkids/global-divination-research/actions/runs/52434483012/artifacts/18108690985
 
-## 6. 後續校勘工作
+測試包含既有完整套件及本次新增測試：120 個固定日干／時支組合、五組子時起干、十二時支天干遞進、時間映射邊界、無效輸入及來源異文註記檢查。
+
+## 6. 驗收界線
+
+- **程式一致性測試：通過（本次 CI 範圍）。**
+- **古籍字形／版本校勘：未完成。**
+- **歷史規則普遍性：未證明。**
+- **正式規則驗收：未通過／維持 implementation_candidate。**
+- 本次不修改 `engine/hour_pillar.py` 或其他引擎程式，不更新規則正式驗收狀態，不建立 PR、不合併分支。
+
+## 7. 後續校勘工作
 
 - 對《御定星曆考原》與《欽定協紀辨方書》相關葉逐字影像校勘，記錄版本、卷次、葉碼及圖像定位。
 - 保留「巳／己」異文及其版本來源，不以程式測試結果替代版本學判斷。
