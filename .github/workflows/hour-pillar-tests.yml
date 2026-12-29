@@ -1,0 +1,29 @@
+name: HOUR-PILLAR-WUSHUDUN deterministic candidate tests
+
+on:
+  push:
+    branches:
+      - test/hour-pillar-wushudun-v0.1
+
+permissions:
+  contents: read
+
+jobs:
+  hour-pillar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run complete unit test suite
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee hour-pillar-test.log
+      - name: Preserve execution logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hour-pillar-test-logs
+          path: hour-pillar-test.log
+          if-no-files-found: warn
