@@ -1,0 +1,135 @@
+{
+  "fixture_version": "0.1.0",
+  "rule_id": "DAY-BOUNDARY-ZI-ZHENG-001",
+  "rule_version": "1.0.0",
+  "policy": {
+    "default": "zi_zheng",
+    "description": "當地民用日期 00:00:00 換日；23:00:00–23:59:59 仍屬當日。時支子時跨 23:00–00:59。",
+    "separate_comparison_rule": "zi_chu"
+  },
+  "vectors": [
+    {
+      "case_id": "DB-ZZ-001",
+      "local_date": "2024-01-01",
+      "local_time": "22:59:59",
+      "expected_effective_date": "2024-01-01",
+      "expected_hour_branch": "亥",
+      "expected_zi_chu_date": "2024-01-01"
+    },
+    {
+      "case_id": "DB-ZZ-002",
+      "local_date": "2024-01-01",
+      "local_time": "23:00:00",
+      "expected_effective_date": "2024-01-01",
+      "expected_hour_branch": "子",
+      "expected_zi_chu_date": "2024-01-02"
+    },
+    {
+      "case_id": "DB-ZZ-003",
+      "local_date": "2024-01-01",
+      "local_time": "23:59:59",
+      "expected_effective_date": "2024-01-01",
+      "expected_hour_branch": "子",
+      "expected_zi_chu_date": "2024-01-02"
+    },
+    {
+      "case_id": "DB-ZZ-004",
+      "local_date": "2024-01-02",
+      "local_time": "00:00:00",
+      "expected_effective_date": "2024-01-02",
+      "expected_hour_branch": "子",
+      "expected_zi_chu_date": "2024-01-02"
+    },
+    {
+      "case_id": "DB-ZZ-005",
+      "local_date": "2024-01-02",
+      "local_time": "00:59:59",
+      "expected_effective_date": "2024-01-02",
+      "expected_hour_branch": "子",
+      "expected_zi_chu_date": "2024-01-02"
+    },
+    {
+      "case_id": "DB-ZZ-006",
+      "local_date": "2024-01-02",
+      "local_time": "01:00:00",
+      "expected_effective_date": "2024-01-02",
+      "expected_hour_branch": "丑",
+      "expected_zi_chu_date": "2024-01-02"
+    }
+  ],
+  "timezone_cases": [
+    {
+      "case_id": "DB-TZ-001",
+      "zone": "Asia/Taipei",
+      "local_date": "2024-01-01",
+      "local_time": "23:59:59",
+      "expected_utc": "2024-01-01T15:59:59+00:00",
+      "expected_local_date": "2024-01-01",
+      "expected_effective_date": "2024-01-01"
+    },
+    {
+      "case_id": "DB-TZ-002",
+      "zone": "Asia/Taipei",
+      "local_date": "2024-01-02",
+      "local_time": "00:00:00",
+      "expected_utc": "2024-01-01T16:00:00+00:00",
+      "expected_local_date": "2024-01-02",
+      "expected_effective_date": "2024-01-02"
+    },
+    {
+      "case_id": "DB-TZ-003",
+      "zone": "America/New_York",
+      "local_date": "2024-03-10",
+      "local_time": "01:59:59",
+      "expected_utc": "2024-03-10T06:59:59+00:00",
+      "expected_local_date": "2024-03-10",
+      "expected_effective_date": "2024-03-10"
+    },
+    {
+      "case_id": "DB-TZ-004",
+      "zone": "America/New_York",
+      "local_date": "2024-03-10",
+      "local_time": "03:00:00",
+      "expected_utc": "2024-03-10T07:00:00+00:00",
+      "expected_local_date": "2024-03-10",
+      "expected_effective_date": "2024-03-10"
+    },
+    {
+      "case_id": "DB-TZ-005",
+      "zone": "America/New_York",
+      "local_date": "2024-11-03",
+      "local_time": "01:30:00",
+      "fold": 0,
+      "expected_utc": "2024-11-03T05:30:00+00:00",
+      "expected_local_date": "2024-11-03",
+      "expected_effective_date": "2024-11-03"
+    },
+    {
+      "case_id": "DB-TZ-006",
+      "zone": "America/New_York",
+      "local_date": "2024-11-03",
+      "local_time": "01:30:00",
+      "fold": 1,
+      "expected_utc": "2024-11-03T06:30:00+00:00",
+      "expected_local_date": "2024-11-03",
+      "expected_effective_date": "2024-11-03"
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case_id": "DB-TZ-007",
+      "zone": "America/New_York",
+      "local_date": "2024-03-10",
+      "local_time": "02:30:00",
+      "expected": "reject_nonexistent_local_time"
+    },
+    {
+      "case_id": "DB-TZ-008",
+      "zone": "America/New_York",
+      "local_date": "2024-11-03",
+      "local_time": "01:30:00",
+      "expected": "reject_ambiguous_without_fold"
+    }
+  ],
+  "evidence_note": "本 fixture 測試的是產品所選民用日界政策及 IANA 時區轉換行為，不主張 00:00 子正是所有歷史八字流派的共同規則。歷史典籍中的夜子時刻制度尚需另行校勘，不能直接等同現代鐘錶時間。tzdb 版本由執行環境記錄，不固定假設某一版本。"
+}
