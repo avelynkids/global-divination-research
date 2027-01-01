@@ -80,7 +80,7 @@
 - 若影像解析度、焦距、墨色、套印重影或壓縮造成筆畫不足以辨識：結果為 `undetermined`，並寫明 `undetermined_reason: image_quality`。
 - 若影像清晰，且同葉及相鄰葉中多個「己／巳」對照實例均顯示穩定、無系統性字形區別：可判 `glyph_not_distinguished`，但範圍只限這一份抄本／掃描見證，不可推廣到所有四庫本。
 - 若目標字穩定歸入己組或巳組，且至少有可複核的同葉對照實例：只對這一份見證中的這一個目標字定案，附上裁切、座標、倍率、對照數量與出處。
-- 本次沒有取得可讀原葉像素，故本欄目前不能選擇以上三種最終字形結果中的任何一種；本次未取得原葉影像，故尚未進入使用者指定的二分判定程序；紀錄為 `assessment_status: blocked_before_image_review`、`glyph_result: not_assessed`。這不是最終字形判定，也不新增第三種字形結果。不得以 OCR、錄文或傳統通行歌訣替代。
+- 本次未取得可讀原葉影像，故尚未進入使用者指定的二分判定程序；紀錄為 `assessment_status: blocked_before_image_review`、`glyph_result: not_assessed`。這不是最終字形判定，也不新增第三種字形結果。不得以 OCR、錄文或傳統通行歌訣替代。
 
 ### B. 乾隆內府本《欽定協紀辨方書》
 
