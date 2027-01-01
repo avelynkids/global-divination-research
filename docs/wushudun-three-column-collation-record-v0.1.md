@@ -80,7 +80,7 @@
 - 若影像解析度、焦距、墨色、套印重影或壓縮造成筆畫不足以辨識：結果為 `undetermined`，並寫明 `undetermined_reason: image_quality`。
 - 若影像清晰，且同葉及相鄰葉中多個「己／巳」對照實例均顯示穩定、無系統性字形區別：可判 `glyph_not_distinguished`，但範圍只限這一份抄本／掃描見證，不可推廣到所有四庫本。
 - 若目標字穩定歸入己組或巳組，且至少有可複核的同葉對照實例：只對這一份見證中的這一個目標字定案，附上裁切、座標、倍率、對照數量與出處。
-- 本次沒有取得可讀原葉像素，故本欄目前不能選擇以上三種最終字形結果中的任何一種；結果維持 \`undetermined\`，\`undetermined_reason: image_not_acquired\`。不得以 OCR、錄文或傳統通行歌訣替代。
+- 本次沒有取得可讀原葉像素，故本欄目前不能選擇以上三種最終字形結果中的任何一種；本次未取得原葉影像，故尚未進入使用者指定的二分判定程序；紀錄為 `assessment_status: blocked_before_image_review`、`glyph_result: not_assessed`。這不是最終字形判定，也不新增第三種字形結果。不得以 OCR、錄文或傳統通行歌訣替代。
 
 ### B. 乾隆內府本《欽定協紀辨方書》
 
@@ -114,7 +114,7 @@
 | 朱墨套印 | 書誌明載朱墨套印 | 目標葉是否呈現朱墨、套印位置與色彩狀態：undetermined |
 | 行款 | 尚待卷一目標葉影像測量 | undetermined |
 | 版心／書口 | 尚待目標葉影像檢查 | undetermined |
-| 五鼠遁目標字 | 不可由書誌推定 | undetermined；\`undetermined_reason: image_not_acquired\` |
+| 五鼠遁目標字 | 不可由書誌推定 | 未進入字形二分判定；`assessment_status: blocked_before_image_review` |
 | 影像編號 | NDL pid/2609626；卷冊 [1] 另有 NDL2574119 part1/part2 線索 | 需補具體影像頁／image sequence ID |
 
 任何新掃描或新文獻要歸入本欄，必須先比對朱墨套印與行款指紋；只因書名、乾隆六年序或「內府」字樣相同，不足以確認同版。
@@ -143,7 +143,7 @@
 | 版心／書口 | undetermined |
 | 行款 | 目錄著錄九行二十字；目標葉實際版式未核讀 |
 | 葉碼 | undetermined |
-| 「甲巳／甲己」字形 | undetermined；\`undetermined_reason: image_not_acquired\` |
+| 「甲巳／甲己」字形 | 未進入字形二分判定；`assessment_status: blocked_before_image_review` |
 | 四庫本轉錄異文 | 「甲巳」；僅屬四庫本轉錄層，不可替代本欄原刻見證 |
 
 ## 三、三份單葉數位化申請稿（僅備稿，不送出）
